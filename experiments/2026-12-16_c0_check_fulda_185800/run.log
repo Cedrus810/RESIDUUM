@@ -1,0 +1,129 @@
+2026-12-16T18:58:01+0900 START --check
+2026-12-16T18:58:01+0900 name, driver_version, pci.bus_id, memory.free [MiB]
+2026-12-16T18:58:01+0900 NVIDIA GeForce RTX 5090, 615.71.09, 00000000:02:00.0, 21933 MiB
+2026-12-16T18:58:01+0900 nvcc: NVIDIA (R) Cuda compiler driver
+2026-12-16T18:58:01+0900 Copyright (c) 2005-2026 NVIDIA Corporation
+2026-12-16T18:58:01+0900 Built on Tue_Sep_01_08:45:21_PDT_2026
+2026-12-16T18:58:01+0900 Cuda compilation tools, release 13.4, V13.4.92
+2026-12-16T18:58:01+0900 Build cuda_13.4.r13.4/compiler.38855100_0
+2026-12-16T18:58:33+0900 ptxas info    : 0 bytes gmem
+2026-12-16T18:58:33+0900 ptxas info    : Compiling entry function '_Z6kernelILi15EEvP6Recordijj' for 'sm_120'
+2026-12-16T18:58:33+0900 ptxas info    : Function properties for _Z6kernelILi15EEvP6Recordijj
+2026-12-16T18:58:33+0900     0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+2026-12-16T18:58:33+0900 ptxas info    : Used 30 registers, used 0 barriers
+2026-12-16T18:58:33+0900 ptxas info    : Compile time = 20.564 ms
+2026-12-16T18:58:33+0900 ptxas info    : Compiling entry function '_Z6kernelILi14EEvP6Recordijj' for 'sm_120'
+2026-12-16T18:58:33+0900 ptxas info    : Function properties for _Z6kernelILi14EEvP6Recordijj
+2026-12-16T18:58:33+0900     0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+2026-12-16T18:58:33+0900 ptxas info    : Used 30 registers, used 0 barriers
+2026-12-16T18:58:33+0900 ptxas info    : Compile time = 17.702 ms
+2026-12-16T18:58:33+0900 ptxas info    : Compiling entry function '_Z6kernelILi13EEvP6Recordijj' for 'sm_120'
+2026-12-16T18:58:33+0900 ptxas info    : Function properties for _Z6kernelILi13EEvP6Recordijj
+2026-12-16T18:58:33+0900     0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+2026-12-16T18:58:33+0900 ptxas info    : Used 10 registers, used 0 barriers
+2026-12-16T18:58:33+0900 ptxas info    : Compile time = 5.262 ms
+2026-12-16T18:58:33+0900 ptxas info    : Compiling entry function '_Z6kernelILi12EEvP6Recordijj' for 'sm_120'
+2026-12-16T18:58:33+0900 ptxas info    : Function properties for _Z6kernelILi12EEvP6Recordijj
+2026-12-16T18:58:33+0900     0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+2026-12-16T18:58:33+0900 ptxas info    : Used 10 registers, used 0 barriers
+2026-12-16T18:58:33+0900 ptxas info    : Compile time = 5.835 ms
+2026-12-16T18:58:33+0900 ptxas info    : Compiling entry function '_Z6kernelILi11EEvP6Recordijj' for 'sm_120'
+2026-12-16T18:58:33+0900 ptxas info    : Function properties for _Z6kernelILi11EEvP6Recordijj
+2026-12-16T18:58:33+0900     0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+2026-12-16T18:58:33+0900 ptxas info    : Used 10 registers, used 0 barriers
+2026-12-16T18:58:33+0900 ptxas info    : Compile time = 4.152 ms
+2026-12-16T18:58:33+0900 ptxas info    : Compiling entry function '_Z6kernelILi10EEvP6Recordijj' for 'sm_120'
+2026-12-16T18:58:33+0900 ptxas info    : Function properties for _Z6kernelILi10EEvP6Recordijj
+2026-12-16T18:58:33+0900     0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+2026-12-16T18:58:33+0900 ptxas info    : Used 12 registers, used 0 barriers
+2026-12-16T18:58:33+0900 ptxas info    : Compile time = 1.856 ms
+2026-12-16T18:58:33+0900 ptxas info    : Compiling entry function '_Z6kernelILi9EEvP6Recordijj' for 'sm_120'
+2026-12-16T18:58:33+0900 ptxas info    : Function properties for _Z6kernelILi9EEvP6Recordijj
+2026-12-16T18:58:33+0900     0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+2026-12-16T18:58:33+0900 ptxas info    : Used 22 registers, used 0 barriers
+2026-12-16T18:58:33+0900 ptxas info    : Compile time = 3.832 ms
+2026-12-16T18:58:33+0900 ptxas info    : Compiling entry function '_Z6kernelILi8EEvP6Recordijj' for 'sm_120'
+2026-12-16T18:58:33+0900 ptxas info    : Function properties for _Z6kernelILi8EEvP6Recordijj
+2026-12-16T18:58:33+0900     0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+2026-12-16T18:58:33+0900 ptxas info    : Used 10 registers, used 0 barriers
+2026-12-16T18:58:33+0900 ptxas info    : Compile time = 3.775 ms
+2026-12-16T18:58:33+0900 ptxas info    : Compiling entry function '_Z6kernelILi7EEvP6Recordijj' for 'sm_120'
+2026-12-16T18:58:33+0900 ptxas info    : Function properties for _Z6kernelILi7EEvP6Recordijj
+2026-12-16T18:58:33+0900     0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+2026-12-16T18:58:33+0900 ptxas info    : Used 40 registers, used 0 barriers
+2026-12-16T18:58:33+0900 ptxas info    : Compile time = 19.929 ms
+2026-12-16T18:58:33+0900 ptxas info    : Compiling entry function '_Z6kernelILi6EEvP6Recordijj' for 'sm_120'
+2026-12-16T18:58:33+0900 ptxas info    : Function properties for _Z6kernelILi6EEvP6Recordijj
+2026-12-16T18:58:33+0900     0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+2026-12-16T18:58:33+0900 ptxas info    : Used 26 registers, used 0 barriers
+2026-12-16T18:58:33+0900 ptxas info    : Compile time = 10.072 ms
+2026-12-16T18:58:33+0900 ptxas info    : Compiling entry function '_Z6kernelILi5EEvP6Recordijj' for 'sm_120'
+2026-12-16T18:58:33+0900 ptxas info    : Function properties for _Z6kernelILi5EEvP6Recordijj
+2026-12-16T18:58:33+0900     0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+2026-12-16T18:58:33+0900 ptxas info    : Used 26 registers, used 0 barriers
+2026-12-16T18:58:33+0900 ptxas info    : Compile time = 9.767 ms
+2026-12-16T18:58:33+0900 ptxas info    : Compiling entry function '_Z6kernelILi4EEvP6Recordijj' for 'sm_120'
+2026-12-16T18:58:33+0900 ptxas info    : Function properties for _Z6kernelILi4EEvP6Recordijj
+2026-12-16T18:58:33+0900     0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+2026-12-16T18:58:33+0900 ptxas info    : Used 26 registers, used 0 barriers
+2026-12-16T18:58:33+0900 ptxas info    : Compile time = 9.807 ms
+2026-12-16T18:58:33+0900 ptxas info    : Compiling entry function '_Z6kernelILi3EEvP6Recordijj' for 'sm_120'
+2026-12-16T18:58:33+0900 ptxas info    : Function properties for _Z6kernelILi3EEvP6Recordijj
+2026-12-16T18:58:33+0900     0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+2026-12-16T18:58:33+0900 ptxas info    : Used 26 registers, used 0 barriers
+2026-12-16T18:58:33+0900 ptxas info    : Compile time = 9.726 ms
+2026-12-16T18:58:33+0900 ptxas info    : Compiling entry function '_Z6kernelILi2EEvP6Recordijj' for 'sm_120'
+2026-12-16T18:58:33+0900 ptxas info    : Function properties for _Z6kernelILi2EEvP6Recordijj
+2026-12-16T18:58:33+0900     0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+2026-12-16T18:58:33+0900 ptxas info    : Used 26 registers, used 0 barriers
+2026-12-16T18:58:33+0900 ptxas info    : Compile time = 9.781 ms
+2026-12-16T18:58:33+0900 ptxas info    : Compiling entry function '_Z6kernelILi1EEvP6Recordijj' for 'sm_120'
+2026-12-16T18:58:33+0900 ptxas info    : Function properties for _Z6kernelILi1EEvP6Recordijj
+2026-12-16T18:58:33+0900     0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+2026-12-16T18:58:33+0900 ptxas info    : Used 18 registers, used 0 barriers
+2026-12-16T18:58:33+0900 ptxas info    : Compile time = 8.160 ms
+2026-12-16T18:58:33+0900 ptxas info    : Compiling entry function '_Z6kernelILi0EEvP6Recordijj' for 'sm_120'
+2026-12-16T18:58:33+0900 ptxas info    : Function properties for _Z6kernelILi0EEvP6Recordijj
+2026-12-16T18:58:33+0900     0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+2026-12-16T18:58:33+0900 ptxas info    : Used 26 registers, used 0 barriers
+2026-12-16T18:58:33+0900 ptxas info    : Compile time = 9.735 ms
+2026-12-16T18:58:35+0900 benchmarks/micro/roofline.cu: In function ‘int main(int, char**)’:
+2026-12-16T18:58:35+0900 benchmarks/micro/roofline.cu:227:31: warning: enumerated mismatch in conditional expression: ‘Mode’ vs ‘micro::Kind’ [-Wenum-compare]
+2026-12-16T18:58:35+0900   227 |           int kind = dual ? (i < count ? FP64 : S8)
+2026-12-16T18:58:35+0900       |                   ~~~~~~~~~~~~^~~~~~~~~~~~~
+2026-12-16T18:58:47+0900 mma_f16_f32acc PASS 512
+2026-12-16T18:58:47+0900 mma_f16_f16acc PASS 512
+2026-12-16T18:58:47+0900 mma_bf16_f32acc PASS 512
+2026-12-16T18:58:47+0900 mma_tf32 PASS 512
+2026-12-16T18:58:47+0900 mma_fp8 PASS 512
+2026-12-16T18:58:47+0900 mma_e5m2 PASS 512
+2026-12-16T18:58:47+0900 mma_int8 PASS 512
+2026-12-16T18:58:47+0900 mma_int4 PASS 512
+2026-12-16T18:58:47+0900 fp32_fma PASS 512
+2026-12-16T18:58:47+0900 fp64_fma PASS 512
+2026-12-16T18:58:47+0900 fp32_fma_dep PASS 512
+2026-12-16T18:58:47+0900 imad_lo PASS 512
+2026-12-16T18:58:47+0900 imad_wide PASS 512
+2026-12-16T18:58:47+0900 imad_hi PASS 512
+2026-12-16T18:58:47+0900 concurrency PASS 512
+2026-12-16T18:58:47+0900 fp64_plus_mma PASS 512
+2026-12-16T18:58:47+0900 fp64_plus_mma_streams PASS 1024
+2026-12-16T18:58:48+0900 mma_f16_f32acc PASS 512
+2026-12-16T18:58:48+0900 mma_f16_f16acc PASS 512
+2026-12-16T18:58:48+0900 mma_bf16_f32acc PASS 512
+2026-12-16T18:58:48+0900 mma_tf32 PASS 512
+2026-12-16T18:58:48+0900 mma_fp8 PASS 512
+2026-12-16T18:58:48+0900 mma_e5m2 PASS 512
+2026-12-16T18:58:48+0900 mma_int8 PASS 512
+2026-12-16T18:58:48+0900 mma_int4 PASS 512
+2026-12-16T18:58:48+0900 fp32_fma PASS 512
+2026-12-16T18:58:48+0900 fp64_fma PASS 512
+2026-12-16T18:58:48+0900 fp32_fma_dep PASS 512
+2026-12-16T18:58:48+0900 imad_lo PASS 512
+2026-12-16T18:58:48+0900 imad_wide PASS 512
+2026-12-16T18:58:48+0900 imad_hi PASS 512
+2026-12-16T18:58:48+0900 concurrency PASS 512
+2026-12-16T18:58:48+0900 fp64_plus_mma PASS 512
+2026-12-16T18:58:48+0900 fp64_plus_mma_streams PASS 1024
+2026-12-16T18:58:48+0900 ========= ERROR SUMMARY: 0 errors
+2026-12-16T18:58:48+0900 END passed 49s

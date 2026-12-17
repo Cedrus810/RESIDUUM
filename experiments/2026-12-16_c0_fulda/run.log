@@ -1,0 +1,218 @@
+2026-12-16T19:45:02+0900 START --measure
+2026-12-16T19:45:02+0900 name, driver_version, pci.bus_id, memory.free [MiB]
+2026-12-16T19:45:02+0900 NVIDIA GeForce RTX 5090, 615.71.09, 00000000:02:00.0, 32199 MiB
+2026-12-16T19:45:02+0900 nvcc: NVIDIA (R) Cuda compiler driver
+2026-12-16T19:45:02+0900 Copyright (c) 2005-2026 NVIDIA Corporation
+2026-12-16T19:45:02+0900 Built on Tue_Sep_01_08:45:21_PDT_2026
+2026-12-16T19:45:02+0900 Cuda compilation tools, release 13.4, V13.4.92
+2026-12-16T19:45:02+0900 Build cuda_13.4.r13.4/compiler.38855100_0
+2026-12-16T19:45:44+0900 ptxas info    : 0 bytes gmem
+2026-12-16T19:45:44+0900 ptxas info    : Compiling entry function '_Z9bandwidthILi2EEvPKjPjii' for 'sm_120a'
+2026-12-16T19:45:44+0900 ptxas info    : Function properties for _Z9bandwidthILi2EEvPKjPjii
+2026-12-16T19:45:44+0900     0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+2026-12-16T19:45:44+0900 ptxas info    : Used 64 registers, used 0 barriers
+2026-12-16T19:45:44+0900 ptxas info    : Compile time = 7.330 ms
+2026-12-16T19:45:44+0900 ptxas info    : Compiling entry function '_Z9bandwidthILi1EEvPKjPjii' for 'sm_120a'
+2026-12-16T19:45:44+0900 ptxas info    : Function properties for _Z9bandwidthILi1EEvPKjPjii
+2026-12-16T19:45:44+0900     0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+2026-12-16T19:45:44+0900 ptxas info    : Used 56 registers, used 0 barriers
+2026-12-16T19:45:44+0900 ptxas info    : Compile time = 4.536 ms
+2026-12-16T19:45:44+0900 ptxas info    : Compiling entry function '_Z9bandwidthILi0EEvPKjPjii' for 'sm_120a'
+2026-12-16T19:45:44+0900 ptxas info    : Function properties for _Z9bandwidthILi0EEvPKjPjii
+2026-12-16T19:45:44+0900     0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+2026-12-16T19:45:44+0900 ptxas info    : Used 48 registers, used 0 barriers
+2026-12-16T19:45:44+0900 ptxas info    : Compile time = 4.814 ms
+2026-12-16T19:45:44+0900 ptxas info    : Compiling entry function '_Z6kernelILi17EEvP6RecordP5StampPKN5micro4TileEiij' for 'sm_120a'
+2026-12-16T19:45:44+0900 ptxas info    : Function properties for _Z6kernelILi17EEvP6RecordP5StampPKN5micro4TileEiij
+2026-12-16T19:45:44+0900     0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+2026-12-16T19:45:44+0900 ptxas info    : Used 64 registers, used 0 barriers
+2026-12-16T19:45:44+0900 ptxas info    : Compile time = 20.060 ms
+2026-12-16T19:45:44+0900 ptxas info    : Compiling entry function '_Z6kernelILi16EEvP6RecordP5StampPKN5micro4TileEiij' for 'sm_120a'
+2026-12-16T19:45:44+0900 ptxas info    : Function properties for _Z6kernelILi16EEvP6RecordP5StampPKN5micro4TileEiij
+2026-12-16T19:45:44+0900     0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+2026-12-16T19:45:44+0900 ptxas info    : Used 64 registers, used 0 barriers
+2026-12-16T19:45:44+0900 ptxas info    : Compile time = 19.335 ms
+2026-12-16T19:45:44+0900 ptxas info    : Compiling entry function '_Z6kernelILi15EEvP6RecordP5StampPKN5micro4TileEiij' for 'sm_120a'
+2026-12-16T19:45:44+0900 ptxas info    : Function properties for _Z6kernelILi15EEvP6RecordP5StampPKN5micro4TileEiij
+2026-12-16T19:45:44+0900     0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+2026-12-16T19:45:44+0900 ptxas info    : Used 34 registers, used 0 barriers
+2026-12-16T19:45:44+0900 ptxas info    : Compile time = 5.036 ms
+2026-12-16T19:45:44+0900 ptxas info    : Compiling entry function '_Z6kernelILi14EEvP6RecordP5StampPKN5micro4TileEiij' for 'sm_120a'
+2026-12-16T19:45:44+0900 ptxas info    : Function properties for _Z6kernelILi14EEvP6RecordP5StampPKN5micro4TileEiij
+2026-12-16T19:45:44+0900     0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+2026-12-16T19:45:44+0900 ptxas info    : Used 26 registers, used 0 barriers
+2026-12-16T19:45:44+0900 ptxas info    : Compile time = 6.483 ms
+2026-12-16T19:45:44+0900 ptxas info    : Compiling entry function '_Z6kernelILi13EEvP6RecordP5StampPKN5micro4TileEiij' for 'sm_120a'
+2026-12-16T19:45:44+0900 ptxas info    : Function properties for _Z6kernelILi13EEvP6RecordP5StampPKN5micro4TileEiij
+2026-12-16T19:45:44+0900     0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+2026-12-16T19:45:44+0900 ptxas info    : Used 26 registers, used 0 barriers
+2026-12-16T19:45:44+0900 ptxas info    : Compile time = 4.127 ms
+2026-12-16T19:45:44+0900 ptxas info    : Compiling entry function '_Z6kernelILi12EEvP6RecordP5StampPKN5micro4TileEiij' for 'sm_120a'
+2026-12-16T19:45:44+0900 ptxas info    : Function properties for _Z6kernelILi12EEvP6RecordP5StampPKN5micro4TileEiij
+2026-12-16T19:45:44+0900     0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+2026-12-16T19:45:44+0900 ptxas info    : Used 18 registers, used 0 barriers
+2026-12-16T19:45:44+0900 ptxas info    : Compile time = 2.171 ms
+2026-12-16T19:45:44+0900 ptxas info    : Compiling entry function '_Z6kernelILi11EEvP6RecordP5StampPKN5micro4TileEiij' for 'sm_120a'
+2026-12-16T19:45:44+0900 ptxas info    : Function properties for _Z6kernelILi11EEvP6RecordP5StampPKN5micro4TileEiij
+2026-12-16T19:45:44+0900     0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+2026-12-16T19:45:44+0900 ptxas info    : Used 26 registers, used 0 barriers
+2026-12-16T19:45:44+0900 ptxas info    : Compile time = 4.201 ms
+2026-12-16T19:45:44+0900 ptxas info    : Compiling entry function '_Z6kernelILi10EEvP6RecordP5StampPKN5micro4TileEiij' for 'sm_120a'
+2026-12-16T19:45:44+0900 ptxas info    : Function properties for _Z6kernelILi10EEvP6RecordP5StampPKN5micro4TileEiij
+2026-12-16T19:45:44+0900     0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+2026-12-16T19:45:44+0900 ptxas info    : Used 26 registers, used 0 barriers
+2026-12-16T19:45:44+0900 ptxas info    : Compile time = 4.221 ms
+2026-12-16T19:45:44+0900 ptxas info    : Compiling entry function '_Z6kernelILi9EEvP6RecordP5StampPKN5micro4TileEiij' for 'sm_120a'
+2026-12-16T19:45:44+0900 ptxas info    : Function properties for _Z6kernelILi9EEvP6RecordP5StampPKN5micro4TileEiij
+2026-12-16T19:45:44+0900     0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+2026-12-16T19:45:44+0900 ptxas info    : Used 64 registers, used 0 barriers
+2026-12-16T19:45:44+0900 ptxas info    : Compile time = 17.541 ms
+2026-12-16T19:45:44+0900 ptxas info    : Compiling entry function '_Z6kernelILi8EEvP6RecordP5StampPKN5micro4TileEiij' for 'sm_120a'
+2026-12-16T19:45:44+0900 ptxas info    : Function properties for _Z6kernelILi8EEvP6RecordP5StampPKN5micro4TileEiij
+2026-12-16T19:45:44+0900     0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+2026-12-16T19:45:44+0900 ptxas info    : Used 64 registers, used 0 barriers
+2026-12-16T19:45:44+0900 ptxas info    : Compile time = 18.150 ms
+2026-12-16T19:45:44+0900 ptxas info    : Compiling entry function '_Z6kernelILi7EEvP6RecordP5StampPKN5micro4TileEiij' for 'sm_120a'
+2026-12-16T19:45:44+0900 ptxas info    : Function properties for _Z6kernelILi7EEvP6RecordP5StampPKN5micro4TileEiij
+2026-12-16T19:45:44+0900     0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+2026-12-16T19:45:44+0900 ptxas info    : Used 70 registers, used 0 barriers
+2026-12-16T19:45:44+0900 ptxas info    : Compile time = 62.414 ms
+2026-12-16T19:45:44+0900 ptxas info    : Compiling entry function '_Z6kernelILi6EEvP6RecordP5StampPKN5micro4TileEiij' for 'sm_120a'
+2026-12-16T19:45:44+0900 ptxas info    : Function properties for _Z6kernelILi6EEvP6RecordP5StampPKN5micro4TileEiij
+2026-12-16T19:45:44+0900     0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+2026-12-16T19:45:44+0900 ptxas info    : Used 64 registers, used 0 barriers
+2026-12-16T19:45:44+0900 ptxas info    : Compile time = 14.588 ms
+2026-12-16T19:45:44+0900 ptxas info    : Compiling entry function '_Z6kernelILi5EEvP6RecordP5StampPKN5micro4TileEiij' for 'sm_120a'
+2026-12-16T19:45:44+0900 ptxas info    : Function properties for _Z6kernelILi5EEvP6RecordP5StampPKN5micro4TileEiij
+2026-12-16T19:45:44+0900     0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+2026-12-16T19:45:44+0900 ptxas info    : Used 64 registers, used 0 barriers
+2026-12-16T19:45:44+0900 ptxas info    : Compile time = 14.425 ms
+2026-12-16T19:45:44+0900 ptxas info    : Compiling entry function '_Z6kernelILi4EEvP6RecordP5StampPKN5micro4TileEiij' for 'sm_120a'
+2026-12-16T19:45:44+0900 ptxas info    : Function properties for _Z6kernelILi4EEvP6RecordP5StampPKN5micro4TileEiij
+2026-12-16T19:45:44+0900     0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+2026-12-16T19:45:44+0900 ptxas info    : Used 64 registers, used 0 barriers
+2026-12-16T19:45:44+0900 ptxas info    : Compile time = 14.492 ms
+2026-12-16T19:45:44+0900 ptxas info    : Compiling entry function '_Z6kernelILi3EEvP6RecordP5StampPKN5micro4TileEiij' for 'sm_120a'
+2026-12-16T19:45:44+0900 ptxas info    : Function properties for _Z6kernelILi3EEvP6RecordP5StampPKN5micro4TileEiij
+2026-12-16T19:45:44+0900     0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+2026-12-16T19:45:44+0900 ptxas info    : Used 64 registers, used 0 barriers
+2026-12-16T19:45:44+0900 ptxas info    : Compile time = 14.436 ms
+2026-12-16T19:45:44+0900 ptxas info    : Compiling entry function '_Z6kernelILi2EEvP6RecordP5StampPKN5micro4TileEiij' for 'sm_120a'
+2026-12-16T19:45:44+0900 ptxas info    : Function properties for _Z6kernelILi2EEvP6RecordP5StampPKN5micro4TileEiij
+2026-12-16T19:45:44+0900     0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+2026-12-16T19:45:44+0900 ptxas info    : Used 64 registers, used 0 barriers
+2026-12-16T19:45:44+0900 ptxas info    : Compile time = 14.452 ms
+2026-12-16T19:45:44+0900 ptxas info    : Compiling entry function '_Z6kernelILi1EEvP6RecordP5StampPKN5micro4TileEiij' for 'sm_120a'
+2026-12-16T19:45:44+0900 ptxas info    : Function properties for _Z6kernelILi1EEvP6RecordP5StampPKN5micro4TileEiij
+2026-12-16T19:45:44+0900     0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+2026-12-16T19:45:44+0900 ptxas info    : Used 56 registers, used 0 barriers
+2026-12-16T19:45:44+0900 ptxas info    : Compile time = 11.536 ms
+2026-12-16T19:45:44+0900 ptxas info    : Compiling entry function '_Z6kernelILi0EEvP6RecordP5StampPKN5micro4TileEiij' for 'sm_120a'
+2026-12-16T19:45:44+0900 ptxas info    : Function properties for _Z6kernelILi0EEvP6RecordP5StampPKN5micro4TileEiij
+2026-12-16T19:45:44+0900     0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+2026-12-16T19:45:44+0900 ptxas info    : Used 64 registers, used 0 barriers
+2026-12-16T19:45:44+0900 ptxas info    : Compile time = 14.441 ms
+2026-12-16T19:46:57+0900 mma_f16_f32acc control PASS
+2026-12-16T19:46:57+0900 mma_f16_f32acc random PASS
+2026-12-16T19:46:57+0900 mma_f16_f16acc control PASS
+2026-12-16T19:46:57+0900 mma_f16_f16acc random PASS
+2026-12-16T19:46:57+0900 mma_bf16_f32acc control PASS
+2026-12-16T19:46:57+0900 mma_bf16_f32acc random PASS
+2026-12-16T19:46:57+0900 mma_tf32 control PASS
+2026-12-16T19:46:57+0900 mma_tf32 random PASS
+2026-12-16T19:46:57+0900 mma_fp8 control PASS
+2026-12-16T19:46:57+0900 mma_fp8 random PASS
+2026-12-16T19:46:57+0900 mma_e5m2 control PASS
+2026-12-16T19:46:57+0900 mma_e5m2 random PASS
+2026-12-16T19:46:57+0900 mma_int8 control PASS
+2026-12-16T19:46:57+0900 mma_int8 random PASS
+2026-12-16T19:46:57+0900 mma_int4 control PASS
+2026-12-16T19:46:57+0900 mma_int4 random PASS
+2026-12-16T19:46:57+0900 mma_mxfp8 control PASS
+2026-12-16T19:46:57+0900 mma_mxfp8 random PASS
+2026-12-16T19:46:57+0900 mma_mxfp4 control PASS
+2026-12-16T19:46:57+0900 mma_mxfp4 random PASS
+2026-12-16T19:46:57+0900 fp32_fma control PASS
+2026-12-16T19:46:57+0900 fp64_fma control PASS
+2026-12-16T19:46:57+0900 fp32_fma_dep control PASS
+2026-12-16T19:46:57+0900 imad_lo control PASS
+2026-12-16T19:46:57+0900 imad_wide control PASS
+2026-12-16T19:46:57+0900 imad_hi control PASS
+2026-12-16T19:46:57+0900 concurrency control PASS
+2026-12-16T19:46:57+0900 concurrency random PASS
+2026-12-16T19:46:57+0900 fp64_plus_mma control PASS
+2026-12-16T19:46:57+0900 fp64_plus_mma random PASS
+2026-12-16T19:46:57+0900 fp64_plus_mma_streams control PASS
+2026-12-16T19:46:57+0900 fp64_plus_mma_streams random PASS
+2026-12-16T19:46:57+0900 mem_read control PASS
+2026-12-16T19:46:57+0900 mem_write control PASS
+2026-12-16T19:46:57+0900 mem_copy control PASS
+2026-12-16T19:47:09+0900 SASS {'mma_f16_f32acc': True, 'mma_f16_f16acc': True, 'mma_bf16_f32acc': True, 'mma_tf32': True, 'mma_fp8': True, 'mma_e5m2': True, 'mma_int8': True, 'mma_int4': False, 'mma_mxfp8': True, 'mma_mxfp4': True, 'fp32_fma': True, 'fp64_fma': True, 'fp32_fma_dep': True, 'imad_lo': True, 'imad_wide': True, 'imad_hi': True, 'concurrency': True, 'fp64_plus_mma': True, 'mem_read': True, 'mem_write': True, 'mem_copy': True, 'fp64_plus_mma_streams': True}
+2026-12-16T19:47:13+0900 SASS {'mma_f16_f32acc': True, 'mma_f16_f16acc': True, 'mma_bf16_f32acc': True, 'mma_tf32': True, 'mma_fp8': True, 'mma_e5m2': True, 'mma_int8': True, 'mma_int4': False, 'mma_mxfp8': True, 'mma_mxfp4': True, 'fp32_fma': True, 'fp64_fma': True, 'fp32_fma_dep': True, 'imad_lo': True, 'imad_wide': True, 'imad_hi': True, 'concurrency': True, 'fp64_plus_mma': True, 'mem_read': True, 'mem_write': True, 'mem_copy': True, 'fp64_plus_mma_streams': True}
+2026-12-16T19:47:16+0900 START ('mma_f16_f32acc', 'ones')
+2026-12-16T19:47:28+0900 END {'mode': 'mma_f16_f32acc', 'variant': 'ones', 'c2': 0, 'loops': 46215, 'tc_loops': 513, 'status': 'ok', 'shape': 'm16n8k16', 'unit': 'TFLOP/s', 'duration_ms': 65.2858734, 'median': 252.3728134074264, 'p10': 252.35112939560184, 'p90': 252.43687583533702}
+2026-12-16T19:47:29+0900 START ('mma_f16_f32acc', 'random')
+2026-12-16T19:47:39+0900 END {'mode': 'mma_f16_f32acc', 'variant': 'random', 'c2': 1, 'loops': 45965, 'tc_loops': 513, 'status': 'ok', 'shape': 'm16n8k16', 'unit': 'TFLOP/s', 'duration_ms': 65.9449768, 'median': 248.49884526331448, 'p10': 248.47507448188162, 'p90': 248.53221101671252}
+2026-12-16T19:47:40+0900 START ('mma_f16_f16acc', 'ones')
+2026-12-16T19:47:51+0900 END {'mode': 'mma_f16_f16acc', 'variant': 'ones', 'c2': 0, 'loops': 92043, 'tc_loops': 513, 'status': 'ok', 'shape': 'm16n8k16', 'unit': 'TFLOP/s', 'duration_ms': 65.46582415, 'median': 501.25065844953605, 'p10': 501.22049441284173, 'p90': 501.2832390766498}
+2026-12-16T19:47:52+0900 START ('mma_f16_f16acc', 'random')
+2026-12-16T19:48:04+0900 END {'mode': 'mma_f16_f16acc', 'variant': 'random', 'c2': 1, 'loops': 91497, 'tc_loops': 513, 'status': 'ok', 'shape': 'm16n8k16', 'unit': 'TFLOP/s', 'duration_ms': 66.2646904, 'median': 492.2701610106318, 'p10': 492.18902937573523, 'p90': 492.3485753819503}
+2026-12-16T19:48:06+0900 START ('mma_bf16_f32acc', 'ones')
+2026-12-16T19:48:17+0900 END {'mode': 'mma_bf16_f32acc', 'variant': 'ones', 'c2': 0, 'loops': 46035, 'tc_loops': 513, 'status': 'ok', 'shape': 'm16n8k16', 'unit': 'TFLOP/s', 'duration_ms': 65.2506256, 'median': 251.5256603823274, 'p10': 251.5155086584852, 'p90': 251.5428130866822}
+2026-12-16T19:48:18+0900 START ('mma_bf16_f32acc', 'random')
+2026-12-16T19:48:30+0900 END {'mode': 'mma_bf16_f32acc', 'variant': 'random', 'c2': 1, 'loops': 45949, 'tc_loops': 513, 'status': 'ok', 'shape': 'm16n8k16', 'unit': 'TFLOP/s', 'duration_ms': 65.92035295, 'median': 248.5051368698858, 'p10': 248.48127333156003, 'p90': 248.53267870815944}
+2026-12-16T19:48:31+0900 START ('mma_tf32', 'ones')
+2026-12-16T19:48:41+0900 END {'mode': 'mma_tf32', 'variant': 'ones', 'c2': 0, 'loops': 46051, 'tc_loops': 513, 'status': 'ok', 'shape': 'm16n8k8', 'unit': 'TFLOP/s', 'duration_ms': 65.2530556, 'median': 125.80185553717669, 'p10': 125.7900161497633, 'p90': 125.81523319015994}
+2026-12-16T19:48:43+0900 START ('mma_tf32', 'random')
+2026-12-16T19:48:51+0900 END {'mode': 'mma_tf32', 'variant': 'random', 'c2': 1, 'loops': 46005, 'tc_loops': 513, 'status': 'ok', 'shape': 'm16n8k8', 'unit': 'TFLOP/s', 'duration_ms': 65.23942564999999, 'median': 125.70244954074613, 'p10': 125.69253789221595, 'p90': 125.70883700907291}
+2026-12-16T19:48:53+0900 START ('mma_fp8', 'ones')
+2026-12-16T19:49:05+0900 END {'mode': 'mma_fp8', 'variant': 'ones', 'c2': 0, 'loops': 46039, 'tc_loops': 513, 'status': 'ok', 'shape': 'm16n8k32', 'unit': 'TFLOP/s', 'duration_ms': 65.2525902, 'median': 503.0798841087891, 'p10': 503.0356254403232, 'p90': 503.1076080701525}
+2026-12-16T19:49:07+0900 START ('mma_fp8', 'random')
+2026-12-16T19:49:17+0900 END {'mode': 'mma_fp8', 'variant': 'random', 'c2': 1, 'loops': 45917, 'tc_loops': 513, 'status': 'ok', 'shape': 'm16n8k32', 'unit': 'TFLOP/s', 'duration_ms': 66.266449, 'median': 494.07016891443277, 'p10': 493.99657311940075, 'p90': 494.1473604763649}
+2026-12-16T19:49:18+0900 START ('mma_e5m2', 'ones')
+2026-12-16T19:49:31+0900 END {'mode': 'mma_e5m2', 'variant': 'ones', 'c2': 0, 'loops': 46031, 'tc_loops': 513, 'status': 'ok', 'shape': 'm16n8k32', 'unit': 'TFLOP/s', 'duration_ms': 65.2345581, 'median': 503.13150296464073, 'p10': 503.0855979736243, 'p90': 503.16225033193115}
+2026-12-16T19:49:33+0900 START ('mma_e5m2', 'random')
+2026-12-16T19:49:44+0900 END {'mode': 'mma_e5m2', 'variant': 'random', 'c2': 1, 'loops': 45925, 'tc_loops': 513, 'status': 'ok', 'shape': 'm16n8k32', 'unit': 'TFLOP/s', 'duration_ms': 66.25494385, 'median': 494.24205956698245, 'p10': 494.20752124653, 'p90': 494.3080479837681}
+2026-12-16T19:49:46+0900 START ('mma_int8', 'ones')
+2026-12-16T19:49:58+0900 END {'mode': 'mma_int8', 'variant': 'ones', 'c2': 0, 'loops': 91739, 'tc_loops': 513, 'status': 'ok', 'shape': 'm16n8k32', 'unit': 'TOPS', 'duration_ms': 65.2072792, 'median': 1003.1520114767851, 'p10': 1003.0813590905364, 'p90': 1003.2019551894924}
+2026-12-16T19:50:03+0900 START ('mma_int8', 'random')
+2026-12-16T19:50:24+0900 END {'mode': 'mma_int8', 'variant': 'random', 'c2': 1, 'loops': 91047, 'tc_loops': 513, 'status': 'ok', 'shape': 'm16n8k32', 'unit': 'TOPS', 'duration_ms': 67.8001251, 'median': 957.5114393900453, 'p10': 957.2693406037257, 'p90': 957.7035460825977}
+2026-12-16T19:50:30+0900 START ('mma_mxfp8', 'ones')
+2026-12-16T19:50:45+0900 END {'mode': 'mma_mxfp8', 'variant': 'ones', 'c2': 0, 'loops': 91221, 'tc_loops': 513, 'status': 'ok', 'shape': 'm16n8k32', 'unit': 'TFLOP/s', 'duration_ms': 66.15961455, 'median': 983.129410959071, 'p10': 983.0049541625924, 'p90': 983.1880958526975}
+2026-12-16T19:50:45+0900 START ('mma_mxfp8', 'random')
+2026-12-16T19:50:58+0900 END {'mode': 'mma_mxfp8', 'variant': 'random', 'c2': 1, 'loops': 88861, 'tc_loops': 513, 'status': 'ok', 'shape': 'm16n8k32', 'unit': 'TFLOP/s', 'duration_ms': 69.8894234, 'median': 906.5850776902025, 'p10': 906.1862479883036, 'p90': 906.8842703362246}
+2026-12-16T19:51:00+0900 START ('mma_mxfp4', 'ones')
+2026-12-16T19:51:10+0900 END {'mode': 'mma_mxfp4', 'variant': 'ones', 'c2': 0, 'loops': 91271, 'tc_loops': 513, 'status': 'ok', 'shape': 'm16n8k64', 'unit': 'TFLOP/s', 'duration_ms': 65.4677124, 'median': 1988.1285623028866, 'p10': 1987.8975708594492, 'p90': 1988.273518861269}
+2026-12-16T19:51:12+0900 START ('mma_mxfp4', 'random')
+2026-12-16T19:51:23+0900 END {'mode': 'mma_mxfp4', 'variant': 'random', 'c2': 0, 'loops': 90839, 'tc_loops': 513, 'status': 'ok', 'shape': 'm16n8k64', 'unit': 'TFLOP/s', 'duration_ms': 67.5491676, 'median': 1917.7463492417953, 'p10': 1917.4337147347328, 'p90': 1918.1024643506128}
+2026-12-16T19:51:25+0900 START ('fp32_fma', 'base')
+2026-12-16T19:51:36+0900 END {'mode': 'fp32_fma', 'variant': 'base', 'c2': 1, 'loops': 525345, 'tc_loops': 513, 'status': 'ok', 'shape': 'SIMT', 'unit': 'TFLOP/s', 'duration_ms': 48.43937685, 'median': 120.83003680705984, 'p10': 120.81987885595905, 'p90': 120.84059727204044}
+2026-12-16T19:51:38+0900 START ('fp64_fma', 'base')
+2026-12-16T19:51:50+0900 END {'mode': 'fp64_fma', 'variant': 'base', 'c2': 1, 'loops': 11423, 'tc_loops': 513, 'status': 'ok', 'shape': 'SIMT', 'unit': 'TFLOP/s', 'duration_ms': 64.6492958, 'median': 1.968544470369505, 'p10': 1.968412131341895, 'p90': 1.9687295934411047}
+2026-12-16T19:51:51+0900 START ('fp32_fma_dep', 'base')
+2026-12-16T19:52:14+0900 END {'mode': 'fp32_fma_dep', 'variant': 'base', 'c2': 0, 'loops': 4745145, 'tc_loops': 513, 'status': 'ok', 'shape': 'SIMT', 'unit': 'TFLOP/s', 'duration_ms': 68.4068642, 'median': 96.60256797161597, 'p10': 96.5426613314269, 'p90': 96.6510139427944, 'cycles_per_dep_fma': 4.4375392111305345}
+2026-12-16T19:52:14+0900 START ('imad_lo', 'base')
+2026-12-16T19:52:25+0900 END {'mode': 'imad_lo', 'variant': 'base', 'c2': 1, 'loops': 367571, 'tc_loops': 513, 'status': 'ok', 'shape': 'SIMT', 'unit': 'TOPS', 'duration_ms': 65.4472961, 'median': 62.57176176199711, 'p10': 62.56471855778553, 'p90': 62.5774612024519}
+2026-12-16T19:52:27+0900 START ('imad_wide', 'base')
+2026-12-16T19:52:39+0900 END {'mode': 'imad_wide', 'variant': 'base', 'c2': 1, 'loops': 147031, 'tc_loops': 513, 'status': 'ok', 'shape': 'SIMT', 'unit': 'TOPS', 'duration_ms': 65.49814225, 'median': 25.009717210868637, 'p10': 25.005973709833604, 'p90': 25.01108620321486}
+2026-12-16T19:52:39+0900 START ('imad_hi', 'base')
+2026-12-16T19:52:51+0900 END {'mode': 'imad_hi', 'variant': 'base', 'c2': 1, 'loops': 180031, 'tc_loops': 513, 'status': 'ok', 'shape': 'SIMT', 'unit': 'TOPS', 'duration_ms': 65.50440215, 'median': 30.62003329396678, 'p10': 30.61689626835828, 'p90': 30.624045620757926}
+2026-12-16T19:52:52+0900 START ('concurrency', 'ones')
+2026-12-16T19:53:18+0900 END {'mode': 'concurrency', 'variant': 'ones', 'c2': 0, 'loops': 1433569, 'tc_loops': 182955, 'status': 'ok', 'shape': 'SIMT+m16n8k32', 'unit': 'TFLOP/s', 'duration_ms': 134.476944, 'median': 59.38402502585774, 'p10': 58.95121440915102, 'p90': 59.409047023499205, 'secondary_TOPS': 485.03746601019645, 'secondary_p10': 481.5023508896176, 'secondary_p90': 485.2418409464734, 'solo_a_ms': 65.7378235, 'solo_b_ms': 65.7444458, 'overlap': -0.045554819745439526, 'primary_pct': 48.88408491793211, 'primary_drop_pct': 51.1159150820679, 'secondary_pct': 48.88900940521075, 'warp_a_cycles': 24749919.75, 'warp_b_cycles': 112524779.75}
+2026-12-16T19:53:18+0900 START ('concurrency', 'random')
+2026-12-16T19:53:56+0900 END {'mode': 'concurrency', 'variant': 'random', 'c2': 0, 'loops': 1433227, 'tc_loops': 179221, 'status': 'unsteady', 'shape': 'SIMT+m16n8k32', 'unit': 'TFLOP/s', 'duration_ms': 135.1311495, 'median': 59.0824323794709, 'p10': 59.03321280446829, 'p90': 62.49624691343119, 'secondary_TOPS': 472.8378737372335, 'secondary_p10': 472.4439685059625, 'secondary_p90': 500.15869890576397, 'solo_a_ms': 66.2008667, 'solo_b_ms': 65.1762543, 'overlap': -0.05759810133795928, 'primary_pct': 48.99008625690704, 'primary_drop_pct': 51.00991374309296, 'secondary_pct': 48.23185071773552, 'warp_a_cycles': 24745084.25, 'warp_b_cycles': 111183030.75}
+2026-12-16T19:53:58+0900 START ('fp64_plus_mma', 'ones')
+2026-12-16T19:54:14+0900 END {'mode': 'fp64_plus_mma', 'variant': 'ones', 'c2': 0, 'loops': 22979, 'tc_loops': 182825, 'status': 'unsteady', 'shape': 'SIMT+m16n8k32', 'unit': 'TFLOP/s', 'duration_ms': 65.69052884999999, 'median': 1.9486203031786604, 'p10': 1.9483471346366332, 'p90': 1.9487970044362535, 'secondary_TOPS': 992.2284017334467, 'secondary_p10': 992.0893055814579, 'secondary_p90': 992.3183771925547, 'solo_a_ms': 65.1276474, 'solo_b_ms': 64.962944, 'overlap': 0.9913353457318684, 'primary_pct': 99.14313149878076, 'primary_drop_pct': 0.8568685012192434, 'secondary_pct': 98.89240524815777, 'warp_a_cycles': 46069059.75, 'warp_b_cycles': 45793088.25}
+2026-12-16T19:54:17+0900 START ('fp64_plus_mma', 'random')
+2026-12-16T19:54:33+0900 END {'mode': 'fp64_plus_mma', 'variant': 'random', 'c2': 0, 'loops': 23059, 'tc_loops': 181349, 'status': 'unsteady', 'shape': 'SIMT+m16n8k32', 'unit': 'TFLOP/s', 'duration_ms': 70.8995018, 'median': 1.811741141181542, 'p10': 1.8102376033277845, 'p90': 1.813293604219405, 'secondary_TOPS': 911.9075601533639, 'secondary_p10': 911.1507812158804, 'secondary_p90': 912.6889647088526, 'solo_a_ms': 65.8116455, 'solo_b_ms': 65.4611816, 'overlap': 0.9222767420990152, 'primary_pct': 92.82384760001233, 'primary_drop_pct': 7.176152399987668, 'secondary_pct': 92.32953679231636, 'warp_a_cycles': 46229801.75, 'warp_b_cycles': 44636276.0}
+2026-12-16T19:54:35+0900 START ('fp64_plus_mma_streams', 'ones')
+2026-12-16T19:54:50+0900 END {'mode': 'fp64_plus_mma_streams', 'variant': 'ones', 'c2': 0, 'loops': 184463, 'tc_loops': 731517, 'status': 'unsteady', 'shape': 'SIMT+m16n8k32', 'unit': 'TFLOP/s', 'duration_ms': 65.85593415, 'median': 1.9503979075156388, 'p10': 1.9502581873909033, 'p90': 1.9505664631922888, 'secondary_TOPS': 990.0299840203784, 'secondary_p10': 989.9590615115274, 'secondary_p90': 990.115543573748, 'solo_a_ms': 65.2346573, 'solo_b_ms': 64.9872284, 'overlap': 0.990440016210939, 'primary_pct': 99.05661219749018, 'primary_drop_pct': 0.9433878025098208, 'secondary_pct': 98.68089981379454, 'warp_a_cycles': 184195575.25, 'warp_b_cycles': 138712426.25}
+2026-12-16T19:54:52+0900 START ('fp64_plus_mma_streams', 'random')
+2026-12-16T19:55:07+0900 END {'mode': 'fp64_plus_mma_streams', 'variant': 'random', 'c2': 0, 'loops': 184555, 'tc_loops': 717021, 'status': 'unsteady', 'shape': 'SIMT+m16n8k32', 'unit': 'TFLOP/s', 'duration_ms': 70.6626091, 'median': 1.8186327938041078, 'p10': 1.8167844786725524, 'p90': 1.8201405428013693, 'secondary_TOPS': 904.4010282523668, 'secondary_p10': 903.4818662801379, 'secondary_p90': 905.1508276335915, 'solo_a_ms': 65.7930527, 'solo_b_ms': 64.6351395, 'overlap': 0.9246608510839529, 'primary_pct': 93.10872261579145, 'primary_drop_pct': 6.89127738420855, 'secondary_pct': 91.4700721120132, 'warp_a_cycles': 184283966.5, 'warp_b_cycles': 135962112.0}
+2026-12-16T19:55:08+0900 START ('mem_read', 'base')
+2026-12-16T19:55:22+0900 END {'mode': 'mem_read', 'variant': 'base', 'c2': 0, 'loops': 2157, 'tc_loops': 513, 'status': 'ok', 'shape': 'memory', 'unit': 'GB/s', 'duration_ms': 68.01756664999999, 'median': 6384.548586242044, 'p10': 6334.665296775454, 'p90': 6422.824742062647}
+2026-12-16T19:55:27+0900 START ('mem_write', 'base')
+2026-12-16T19:55:41+0900 END {'mode': 'mem_write', 'variant': 'base', 'c2': 0, 'loops': 1057, 'tc_loops': 513, 'status': 'ok', 'shape': 'memory', 'unit': 'GB/s', 'duration_ms': 60.1156807, 'median': 3539.878543957656, 'p10': 3531.112464076911, 'p90': 3552.836273971473}
+2026-12-16T19:55:44+0900 START ('mem_copy', 'base')
+2026-12-16T19:55:54+0900 END {'mode': 'mem_copy', 'variant': 'base', 'c2': 0, 'loops': 465, 'tc_loops': 513, 'status': 'ok', 'shape': 'memory', 'unit': 'GB/s', 'duration_ms': 64.7716141, 'median': 2890.675694785, 'p10': 2887.5015329560165, 'p90': 2894.973021797171}
+2026-12-16T19:55:54+0900 END passed 655s

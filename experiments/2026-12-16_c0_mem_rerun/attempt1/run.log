@@ -1,0 +1,9 @@
+2026-12-16T20:14:02+0900 START
+2026-12-16T20:14:56+0900 SASS {'mma_f16_f32acc': True, 'mma_f16_f16acc': True, 'mma_bf16_f32acc': True, 'mma_tf32': True, 'mma_fp8': True, 'mma_e5m2': True, 'mma_int8': True, 'mma_int4': False, 'mma_mxfp8': True, 'mma_mxfp4': True, 'fp32_fma': True, 'fp64_fma': True, 'fp32_fma_dep': True, 'imad_lo': True, 'imad_wide': True, 'imad_hi': True, 'concurrency': True, 'fp64_plus_mma': True, 'mem_read': True, 'mem_write': True, 'mem_copy': True, 'fp64_plus_mma_streams': True}
+2026-12-16T20:14:56+0900 START ('mem_read', 'base')
+2026-12-16T20:15:05+0900 END {'mode': 'mem_read', 'variant': 'base', 'c2': 0, 'loops': 69, 'tc_loops': 513, 'status': 'ok', 'shape': 'memory', 'unit': 'GB/s', 'duration_ms': 65.37976075, 'median': 1699.7963514887047, 'p10': 1699.0541857394255, 'p90': 1700.2598946131882}
+2026-12-16T20:15:06+0900 START ('mem_write', 'base')
+2026-12-16T20:15:14+0900 END {'mode': 'mem_write', 'variant': 'base', 'c2': 0, 'loops': 61, 'tc_loops': 513, 'status': 'ok', 'shape': 'memory', 'unit': 'GB/s', 'duration_ms': 65.43711855, 'median': 1501.4013832428363, 'p10': 1498.8480399146576, 'p90': 1503.724107468017}
+2026-12-16T20:15:15+0900 START ('mem_copy', 'base')
+2026-12-16T20:15:23+0900 END {'mode': 'mem_copy', 'variant': 'base', 'c2': 0, 'loops': 27, 'tc_loops': 513, 'status': 'ok', 'shape': 'memory', 'unit': 'GB/s', 'duration_ms': 68.11758425, 'median': 1276.8082130646858, 'p10': 1273.756052441914, 'p90': 1280.4173882907714}
+2026-12-16T20:15:23+0900 END passed 83s

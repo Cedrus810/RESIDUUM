@@ -1,0 +1,17 @@
+#!/usr/bin/env bash
+set -euo pipefail
+cd "$(dirname "$0")/../.."
+tmp=$(mktemp -d /tmp/residuum-tc.XXXXXXXX)
+trap 'rm -rf -- "$tmp"' EXIT
+out=experiments/$(date +%F_tc_numerics_fulda_%H%M%S)
+mkdir "$out"
+echo "$out"
+{
+ echo START
+ nvidia-smi --query-gpu=name,driver_version,pci.bus_id,memory.free --format=csv
+ /usr/local/cuda-13.4/bin/nvcc --version
+ bash -x tools/fingerprint/tc_build.sh "$tmp/probe"
+ python3 -B tools/fingerprint/tc_report.py "$tmp/probe" "$out"
+ python3 -B tools/fingerprint/verify_tc.py "$out"
+ echo "END passed ${SECONDS}s"
+} 2>&1 | awk '{print strftime("%FT%T%z"),$0;fflush()}' | tee "$out/run.log"

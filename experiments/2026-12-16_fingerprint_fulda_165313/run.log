@@ -1,0 +1,92 @@
+2026-12-16T16:53:13.705263+09:00 START
+2026-12-16T16:53:18.500387+09:00 cmake-3.31.8-linux-x86_64.tar.gz: OK
+2026-12-16T16:53:18.514517+09:00 ninja-1.13.1-linux.zip: OK
+2026-12-16T16:53:19.160097+09:00 cmake version 3.31.8
+2026-12-16T16:53:19.160147+09:00 
+2026-12-16T16:53:19.160155+09:00 CMake suite maintained and supported by Kitware (kitware.com/cmake).
+2026-12-16T16:53:19.164713+09:00  0x0000000000000001 (NEEDED)             Shared library: [libdl.so.2]
+2026-12-16T16:53:19.164731+09:00  0x0000000000000001 (NEEDED)             Shared library: [librt.so.1]
+2026-12-16T16:53:19.164738+09:00  0x0000000000000001 (NEEDED)             Shared library: [libpthread.so.0]
+2026-12-16T16:53:19.164744+09:00  0x0000000000000001 (NEEDED)             Shared library: [libm.so.6]
+2026-12-16T16:53:19.164749+09:00  0x0000000000000001 (NEEDED)             Shared library: [libc.so.6]
+2026-12-16T16:53:19.164754+09:00  0x0000000000000001 (NEEDED)             Shared library: [ld-linux-x86-64.so.2]
+2026-12-16T16:53:19.165784+09:00 1.13.1
+2026-12-16T16:53:19.169246+09:00  0x0000000000000001 (NEEDED)             Shared library: [libstdc++.so.6]
+2026-12-16T16:53:19.169268+09:00  0x0000000000000001 (NEEDED)             Shared library: [libm.so.6]
+2026-12-16T16:53:19.169275+09:00  0x0000000000000001 (NEEDED)             Shared library: [libgcc_s.so.1]
+2026-12-16T16:53:19.169280+09:00  0x0000000000000001 (NEEDED)             Shared library: [libc.so.6]
+2026-12-16T16:53:19.206833+09:00 Preset CMake variables:
+2026-12-16T16:53:19.206860+09:00 
+2026-12-16T16:53:19.206867+09:00   CMAKE_CUDA_COMPILER="/usr/local/cuda-13.4/bin/nvcc"
+2026-12-16T16:53:19.206873+09:00   RESIDUUM_ENABLE_CUDA="ON"
+2026-12-16T16:53:19.206878+09:00 
+2026-12-16T16:53:19.206884+09:00 -- The C compiler identification is GNU 14.3.1
+2026-12-16T16:53:19.255972+09:00 -- The CXX compiler identification is GNU 14.3.1
+2026-12-16T16:53:19.261933+09:00 -- Detecting C compiler ABI info
+2026-12-16T16:53:19.289983+09:00 -- Detecting C compiler ABI info - done
+2026-12-16T16:53:19.299056+09:00 -- Check for working C compiler: /usr/bin/cc - skipped
+2026-12-16T16:53:19.299153+09:00 -- Detecting C compile features
+2026-12-16T16:53:19.299528+09:00 -- Detecting C compile features - done
+2026-12-16T16:53:19.308185+09:00 -- Detecting CXX compiler ABI info
+2026-12-16T16:53:19.354090+09:00 -- Detecting CXX compiler ABI info - done
+2026-12-16T16:53:19.363203+09:00 -- Check for working CXX compiler: /usr/bin/c++ - skipped
+2026-12-16T16:53:19.363527+09:00 -- Detecting CXX compile features
+2026-12-16T16:53:19.364050+09:00 -- Detecting CXX compile features - done
+2026-12-16T16:53:19.828225+09:00 -- The CUDA compiler identification is NVIDIA 13.4.92 with host compiler GNU 14.3.1
+2026-12-16T16:53:19.835673+09:00 -- Detecting CUDA compiler ABI info
+2026-12-16T16:53:20.255386+09:00 -- Detecting CUDA compiler ABI info - done
+2026-12-16T16:53:20.283776+09:00 -- Check for working CUDA compiler: /usr/local/cuda-13.4/bin/nvcc - skipped
+2026-12-16T16:53:20.296828+09:00 -- Detecting CUDA compile features
+2026-12-16T16:53:20.297077+09:00 -- Detecting CUDA compile features - done
+2026-12-16T16:53:20.303933+09:00 -- Found CUDAToolkit: /usr/local/cuda-13.4/targets/x86_64-linux/include;/usr/local/cuda-13.4/targets/x86_64-linux/include/cccl (found version "13.4.92")
+2026-12-16T16:53:20.304485+09:00 -- Performing Test CMAKE_HAVE_LIBC_PTHREAD
+2026-12-16T16:53:20.335621+09:00 -- Performing Test CMAKE_HAVE_LIBC_PTHREAD - Success
+2026-12-16T16:53:20.336265+09:00 -- Found Threads: TRUE
+2026-12-16T16:53:20.378000+09:00 -- Configuring done (1.2s)
+2026-12-16T16:53:20.397183+09:00 -- Generating done (0.0s)
+2026-12-16T16:53:20.397457+09:00 -- Build files have been written to: /tmp/residuum-tools.rgq86UVD/build
+2026-12-16T16:53:20.402987+09:00 Change Dir: '/tmp/residuum-tools.rgq86UVD/build'
+2026-12-16T16:53:20.403020+09:00 
+2026-12-16T16:53:20.403028+09:00 Run Build Command(s): /tmp/residuum-tools.rgq86UVD/ninja -v -j 2 residuum_fingerprint
+2026-12-16T16:53:21.255415+09:00 [1/3] /usr/local/cuda-13.4/bin/nvcc -forward-unknown-to-host-compiler  -I/home/ruigengji/RESIDUUM/src -isystem /usr/local/cuda-13.4/targets/x86_64-linux/include -isystem /usr/local/cuda-13.4/targets/x86_64-linux/include/cccl -O3 -DNDEBUG -std=c++20 "--generate-code=arch=compute_120,code=[compute_120,sm_120]" -MD -MT CMakeFiles/residuum_fingerprint.dir/tools/fingerprint/fingerprint.cu.o -MF CMakeFiles/residuum_fingerprint.dir/tools/fingerprint/fingerprint.cu.o.d -x cu -c /home/ruigengji/RESIDUUM/tools/fingerprint/fingerprint.cu -o CMakeFiles/residuum_fingerprint.dir/tools/fingerprint/fingerprint.cu.o
+2026-12-16T16:53:21.576657+09:00 [2/3] /usr/local/cuda-13.4/bin/nvcc -forward-unknown-to-host-compiler  -I/home/ruigengji/RESIDUUM/src -isystem /usr/local/cuda-13.4/targets/x86_64-linux/include -isystem /usr/local/cuda-13.4/targets/x86_64-linux/include/cccl -O3 -DNDEBUG -std=c++20 "--generate-code=arch=compute_120,code=[compute_120,sm_120]" -MD -MT CMakeFiles/residuum_fingerprint.dir/src/kernels/common/device_caps.cu.o -MF CMakeFiles/residuum_fingerprint.dir/src/kernels/common/device_caps.cu.o.d -x cu -c /home/ruigengji/RESIDUUM/src/kernels/common/device_caps.cu -o CMakeFiles/residuum_fingerprint.dir/src/kernels/common/device_caps.cu.o
+2026-12-16T16:53:21.611540+09:00 [3/3] : && /usr/bin/g++ -Wl,--dependency-file=CMakeFiles/residuum_fingerprint.dir/link.d CMakeFiles/residuum_fingerprint.dir/tools/fingerprint/fingerprint.cu.o CMakeFiles/residuum_fingerprint.dir/src/kernels/common/device_caps.cu.o -o residuum_fingerprint  /usr/local/cuda-13.4/targets/x86_64-linux/lib/libcublas.so  /usr/local/cuda-13.4/targets/x86_64-linux/lib/libcublasLt.so  /usr/local/cuda-13.4/targets/x86_64-linux/lib/libculibos.a  -lcudadevrt  -lcudart_static  -lrt  -lpthread  -ldl -L"/usr/local/cuda-13.4/targets/x86_64-linux/lib/stubs" -L"/usr/local/cuda-13.4/targets/x86_64-linux/lib" && :
+2026-12-16T16:53:21.611886+09:00 
+2026-12-16T16:53:21.613849+09:00 nvcc: NVIDIA (R) Cuda compiler driver
+2026-12-16T16:53:21.613872+09:00 Copyright (c) 2005-2026 NVIDIA Corporation
+2026-12-16T16:53:21.613879+09:00 Built on Tue_Sep_01_08:45:21_PDT_2026
+2026-12-16T16:53:21.613885+09:00 Cuda compilation tools, release 13.4, V13.4.92
+2026-12-16T16:53:21.613890+09:00 Build cuda_13.4.r13.4/compiler.38855100_0
+2026-12-16T16:53:21.626672+09:00 Wed Dec 16 16:53:21 2026
+2026-12-16T16:53:21.626694+09:00 +-----------------------------------------------------------------------------------------+
+2026-12-16T16:53:21.626701+09:00 | NVIDIA-SMI 615.71.09              KMD Version: 615.71.09     CUDA UMD Version: 13.4     |
+2026-12-16T16:53:21.626707+09:00 +-----------------------------------------+------------------------+----------------------+
+2026-12-16T16:53:21.626711+09:00 | GPU  Name                 Persistence-M | Bus-Id          Disp.A | Volatile Uncorr. ECC |
+2026-12-16T16:53:21.626716+09:00 | Fan  Temp   Perf          Pwr:Usage/Cap |           Memory-Usage | GPU-Util  Compute M. |
+2026-12-16T16:53:21.626721+09:00 |                                         |                        |               MIG M. |
+2026-12-16T16:53:21.626726+09:00 |=========================================+========================+======================|
+2026-12-16T16:53:21.635517+09:00 |   0  NVIDIA GeForce RTX 5090        On  |   00000000:02:00.0 Off |                  N/A |
+2026-12-16T16:53:21.635535+09:00 | 48%   62C    P1            326W /  575W |    1702MiB /  32607MiB |     83%      Default |
+2026-12-16T16:53:21.635542+09:00 |                                         |                        |                  N/A |
+2026-12-16T16:53:21.635547+09:00 +-----------------------------------------+------------------------+----------------------+
+2026-12-16T16:53:21.635554+09:00 
+2026-12-16T16:53:21.635560+09:00 +-----------------------------------------------------------------------------------------+
+2026-12-16T16:53:21.635565+09:00 | Processes:                                                                              |
+2026-12-16T16:53:21.635570+09:00 |  GPU   GI   CI              PID   Type   Process name                        GPU Memory |
+2026-12-16T16:53:21.635575+09:00 |        ID   ID                                                               Usage      |
+2026-12-16T16:53:21.635585+09:00 |=========================================================================================|
+2026-12-16T16:53:21.636122+09:00 |    0   N/A  N/A         1357613      C   ...e3/envs/openmm_dev/bin/python       1692MiB |
+2026-12-16T16:53:21.636139+09:00 +-----------------------------------------------------------------------------------------+
+2026-12-16T16:53:22.080157+09:00 NVIDIA GeForce RTX 5090, 615.71.09, 32607, 5, 16, 575.00, 57, [N/A]
+2026-12-16T16:53:22.080210+09:00 
+2026-12-16T16:53:22.083405+09:00 MMA 516128 128/128 matched [516128, 516128, 516128, 516128]
+2026-12-16T16:53:22.083455+09:00 MMA 524288 128/128 matched [524288, 524288, 524288, 524288]
+2026-12-16T16:53:22.083466+09:00 MMA random 128/128 matched [-48475, 15465, -2245, -40920]
+2026-12-16T16:53:22.406918+09:00 
+2026-12-16T16:53:22.406968+09:00 Traceback (most recent call last):
+2026-12-16T16:53:22.406976+09:00   File "/home/ruigengji/RESIDUUM/tools/fingerprint/fingerprint.py", line 48, in <module>
+2026-12-16T16:53:22.407519+09:00     collect(*map(Path, sys.argv[1:]))
+2026-12-16T16:53:22.407557+09:00   File "/home/ruigengji/RESIDUUM/tools/fingerprint/fingerprint.py", line 42, in collect
+2026-12-16T16:53:22.408104+09:00     raise RuntimeError('sanitizer verification failed')
+2026-12-16T16:53:22.408123+09:00 RuntimeError: sanitizer verification failed
+2026-12-16T16:53:22.470429+09:00 END exit=1 8.81s

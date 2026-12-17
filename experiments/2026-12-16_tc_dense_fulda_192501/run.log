@@ -1,0 +1,15 @@
+2026-12-16T19:25:02+0900 START
+2026-12-16T19:25:02+0900 name, driver_version, pci.bus_id, memory.free [MiB]
+2026-12-16T19:25:02+0900 NVIDIA GeForce RTX 5090, 615.71.09, 00000000:02:00.0, 32202 MiB
+2026-12-16T19:25:02+0900 nvcc: NVIDIA (R) Cuda compiler driver
+2026-12-16T19:25:02+0900 Copyright (c) 2005-2026 NVIDIA Corporation
+2026-12-16T19:25:02+0900 Built on Tue_Sep_01_08:45:21_PDT_2026
+2026-12-16T19:25:02+0900 Cuda compilation tools, release 13.4, V13.4.92
+2026-12-16T19:25:02+0900 Build cuda_13.4.r13.4/compiler.38855100_0
+2026-12-16T19:25:02+0900 + set -euo pipefail
+2026-12-16T19:25:02+0900 ++ dirname tools/fingerprint/tc_build.sh
+2026-12-16T19:25:02+0900 + cd tools/fingerprint/../..
+2026-12-16T19:25:02+0900 + cuda=/usr/local/cuda-13.4
+2026-12-16T19:25:02+0900 + /usr/local/cuda-13.4/bin/nvcc -O3 -std=c++20 -gencode=arch=compute_120a,code=sm_120a -DRESIDUUM_BLOCK_SCALE -Ibenchmarks/micro -ftz=false -prec-div=true -prec-sqrt=true -fmad=false tools/fingerprint/tc_numerics.cu -o /tmp/residuum-tc.iwwQH2BC/probe
+2026-12-16T19:28:03+0900 Counter({'inside': 98496, 'outside': 48, 'outside_not_exact': 24})
+2026-12-16T19:28:03+0900 END passed 184s

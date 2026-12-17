@@ -1,0 +1,187 @@
+2026-12-16T19:30:17+0900 START --check
+2026-12-16T19:30:17+0900 name, driver_version, pci.bus_id, memory.free [MiB]
+2026-12-16T19:30:17+0900 NVIDIA GeForce RTX 5090, 615.71.09, 00000000:02:00.0, 32202 MiB
+2026-12-16T19:30:17+0900 nvcc: NVIDIA (R) Cuda compiler driver
+2026-12-16T19:30:17+0900 Copyright (c) 2005-2026 NVIDIA Corporation
+2026-12-16T19:30:17+0900 Built on Tue_Sep_01_08:45:21_PDT_2026
+2026-12-16T19:30:17+0900 Cuda compilation tools, release 13.4, V13.4.92
+2026-12-16T19:30:17+0900 Build cuda_13.4.r13.4/compiler.38855100_0
+2026-12-16T19:30:43+0900 ptxas info    : 0 bytes gmem
+2026-12-16T19:30:43+0900 ptxas info    : Compiling entry function '_Z9bandwidthILi2EEvPKjPjii' for 'sm_120a'
+2026-12-16T19:30:43+0900 ptxas info    : Function properties for _Z9bandwidthILi2EEvPKjPjii
+2026-12-16T19:30:43+0900     0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+2026-12-16T19:30:43+0900 ptxas info    : Used 64 registers, used 0 barriers
+2026-12-16T19:30:43+0900 ptxas info    : Compile time = 7.318 ms
+2026-12-16T19:30:43+0900 ptxas info    : Compiling entry function '_Z9bandwidthILi1EEvPKjPjii' for 'sm_120a'
+2026-12-16T19:30:43+0900 ptxas info    : Function properties for _Z9bandwidthILi1EEvPKjPjii
+2026-12-16T19:30:43+0900     0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+2026-12-16T19:30:43+0900 ptxas info    : Used 56 registers, used 0 barriers
+2026-12-16T19:30:43+0900 ptxas info    : Compile time = 4.536 ms
+2026-12-16T19:30:43+0900 ptxas info    : Compiling entry function '_Z9bandwidthILi0EEvPKjPjii' for 'sm_120a'
+2026-12-16T19:30:43+0900 ptxas info    : Function properties for _Z9bandwidthILi0EEvPKjPjii
+2026-12-16T19:30:43+0900     0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+2026-12-16T19:30:43+0900 ptxas info    : Used 48 registers, used 0 barriers
+2026-12-16T19:30:43+0900 ptxas info    : Compile time = 4.781 ms
+2026-12-16T19:30:43+0900 ptxas info    : Compiling entry function '_Z6kernelILi17EEvP6RecordP5StampPKN5micro4TileEiij' for 'sm_120a'
+2026-12-16T19:30:43+0900 ptxas info    : Function properties for _Z6kernelILi17EEvP6RecordP5StampPKN5micro4TileEiij
+2026-12-16T19:30:43+0900     0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+2026-12-16T19:30:43+0900 ptxas info    : Used 64 registers, used 0 barriers
+2026-12-16T19:30:43+0900 ptxas info    : Compile time = 20.034 ms
+2026-12-16T19:30:43+0900 ptxas info    : Compiling entry function '_Z6kernelILi16EEvP6RecordP5StampPKN5micro4TileEiij' for 'sm_120a'
+2026-12-16T19:30:43+0900 ptxas info    : Function properties for _Z6kernelILi16EEvP6RecordP5StampPKN5micro4TileEiij
+2026-12-16T19:30:43+0900     0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+2026-12-16T19:30:43+0900 ptxas info    : Used 64 registers, used 0 barriers
+2026-12-16T19:30:43+0900 ptxas info    : Compile time = 19.367 ms
+2026-12-16T19:30:43+0900 ptxas info    : Compiling entry function '_Z6kernelILi15EEvP6RecordP5StampPKN5micro4TileEiij' for 'sm_120a'
+2026-12-16T19:30:43+0900 ptxas info    : Function properties for _Z6kernelILi15EEvP6RecordP5StampPKN5micro4TileEiij
+2026-12-16T19:30:43+0900     0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+2026-12-16T19:30:43+0900 ptxas info    : Used 34 registers, used 0 barriers
+2026-12-16T19:30:43+0900 ptxas info    : Compile time = 5.029 ms
+2026-12-16T19:30:43+0900 ptxas info    : Compiling entry function '_Z6kernelILi14EEvP6RecordP5StampPKN5micro4TileEiij' for 'sm_120a'
+2026-12-16T19:30:43+0900 ptxas info    : Function properties for _Z6kernelILi14EEvP6RecordP5StampPKN5micro4TileEiij
+2026-12-16T19:30:43+0900     0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+2026-12-16T19:30:43+0900 ptxas info    : Used 26 registers, used 0 barriers
+2026-12-16T19:30:43+0900 ptxas info    : Compile time = 6.463 ms
+2026-12-16T19:30:43+0900 ptxas info    : Compiling entry function '_Z6kernelILi13EEvP6RecordP5StampPKN5micro4TileEiij' for 'sm_120a'
+2026-12-16T19:30:43+0900 ptxas info    : Function properties for _Z6kernelILi13EEvP6RecordP5StampPKN5micro4TileEiij
+2026-12-16T19:30:43+0900     0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+2026-12-16T19:30:43+0900 ptxas info    : Used 26 registers, used 0 barriers
+2026-12-16T19:30:43+0900 ptxas info    : Compile time = 4.113 ms
+2026-12-16T19:30:43+0900 ptxas info    : Compiling entry function '_Z6kernelILi12EEvP6RecordP5StampPKN5micro4TileEiij' for 'sm_120a'
+2026-12-16T19:30:43+0900 ptxas info    : Function properties for _Z6kernelILi12EEvP6RecordP5StampPKN5micro4TileEiij
+2026-12-16T19:30:43+0900     0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+2026-12-16T19:30:43+0900 ptxas info    : Used 18 registers, used 0 barriers
+2026-12-16T19:30:43+0900 ptxas info    : Compile time = 2.165 ms
+2026-12-16T19:30:43+0900 ptxas info    : Compiling entry function '_Z6kernelILi11EEvP6RecordP5StampPKN5micro4TileEiij' for 'sm_120a'
+2026-12-16T19:30:43+0900 ptxas info    : Function properties for _Z6kernelILi11EEvP6RecordP5StampPKN5micro4TileEiij
+2026-12-16T19:30:43+0900     0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+2026-12-16T19:30:43+0900 ptxas info    : Used 26 registers, used 0 barriers
+2026-12-16T19:30:43+0900 ptxas info    : Compile time = 4.203 ms
+2026-12-16T19:30:43+0900 ptxas info    : Compiling entry function '_Z6kernelILi10EEvP6RecordP5StampPKN5micro4TileEiij' for 'sm_120a'
+2026-12-16T19:30:43+0900 ptxas info    : Function properties for _Z6kernelILi10EEvP6RecordP5StampPKN5micro4TileEiij
+2026-12-16T19:30:43+0900     0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+2026-12-16T19:30:43+0900 ptxas info    : Used 26 registers, used 0 barriers
+2026-12-16T19:30:43+0900 ptxas info    : Compile time = 4.240 ms
+2026-12-16T19:30:43+0900 ptxas info    : Compiling entry function '_Z6kernelILi9EEvP6RecordP5StampPKN5micro4TileEiij' for 'sm_120a'
+2026-12-16T19:30:43+0900 ptxas info    : Function properties for _Z6kernelILi9EEvP6RecordP5StampPKN5micro4TileEiij
+2026-12-16T19:30:43+0900     0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+2026-12-16T19:30:43+0900 ptxas info    : Used 64 registers, used 0 barriers
+2026-12-16T19:30:43+0900 ptxas info    : Compile time = 17.574 ms
+2026-12-16T19:30:43+0900 ptxas info    : Compiling entry function '_Z6kernelILi8EEvP6RecordP5StampPKN5micro4TileEiij' for 'sm_120a'
+2026-12-16T19:30:43+0900 ptxas info    : Function properties for _Z6kernelILi8EEvP6RecordP5StampPKN5micro4TileEiij
+2026-12-16T19:30:43+0900     0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+2026-12-16T19:30:43+0900 ptxas info    : Used 64 registers, used 0 barriers
+2026-12-16T19:30:43+0900 ptxas info    : Compile time = 18.052 ms
+2026-12-16T19:30:43+0900 ptxas info    : Compiling entry function '_Z6kernelILi7EEvP6RecordP5StampPKN5micro4TileEiij' for 'sm_120a'
+2026-12-16T19:30:43+0900 ptxas info    : Function properties for _Z6kernelILi7EEvP6RecordP5StampPKN5micro4TileEiij
+2026-12-16T19:30:43+0900     0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+2026-12-16T19:30:43+0900 ptxas info    : Used 70 registers, used 0 barriers
+2026-12-16T19:30:43+0900 ptxas info    : Compile time = 62.130 ms
+2026-12-16T19:30:43+0900 ptxas info    : Compiling entry function '_Z6kernelILi6EEvP6RecordP5StampPKN5micro4TileEiij' for 'sm_120a'
+2026-12-16T19:30:43+0900 ptxas info    : Function properties for _Z6kernelILi6EEvP6RecordP5StampPKN5micro4TileEiij
+2026-12-16T19:30:43+0900     0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+2026-12-16T19:30:43+0900 ptxas info    : Used 64 registers, used 0 barriers
+2026-12-16T19:30:43+0900 ptxas info    : Compile time = 14.593 ms
+2026-12-16T19:30:43+0900 ptxas info    : Compiling entry function '_Z6kernelILi5EEvP6RecordP5StampPKN5micro4TileEiij' for 'sm_120a'
+2026-12-16T19:30:43+0900 ptxas info    : Function properties for _Z6kernelILi5EEvP6RecordP5StampPKN5micro4TileEiij
+2026-12-16T19:30:43+0900     0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+2026-12-16T19:30:43+0900 ptxas info    : Used 64 registers, used 0 barriers
+2026-12-16T19:30:43+0900 ptxas info    : Compile time = 14.437 ms
+2026-12-16T19:30:43+0900 ptxas info    : Compiling entry function '_Z6kernelILi4EEvP6RecordP5StampPKN5micro4TileEiij' for 'sm_120a'
+2026-12-16T19:30:43+0900 ptxas info    : Function properties for _Z6kernelILi4EEvP6RecordP5StampPKN5micro4TileEiij
+2026-12-16T19:30:43+0900     0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+2026-12-16T19:30:43+0900 ptxas info    : Used 64 registers, used 0 barriers
+2026-12-16T19:30:43+0900 ptxas info    : Compile time = 14.511 ms
+2026-12-16T19:30:43+0900 ptxas info    : Compiling entry function '_Z6kernelILi3EEvP6RecordP5StampPKN5micro4TileEiij' for 'sm_120a'
+2026-12-16T19:30:43+0900 ptxas info    : Function properties for _Z6kernelILi3EEvP6RecordP5StampPKN5micro4TileEiij
+2026-12-16T19:30:43+0900     0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+2026-12-16T19:30:43+0900 ptxas info    : Used 64 registers, used 0 barriers
+2026-12-16T19:30:43+0900 ptxas info    : Compile time = 14.429 ms
+2026-12-16T19:30:43+0900 ptxas info    : Compiling entry function '_Z6kernelILi2EEvP6RecordP5StampPKN5micro4TileEiij' for 'sm_120a'
+2026-12-16T19:30:43+0900 ptxas info    : Function properties for _Z6kernelILi2EEvP6RecordP5StampPKN5micro4TileEiij
+2026-12-16T19:30:43+0900     0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+2026-12-16T19:30:43+0900 ptxas info    : Used 64 registers, used 0 barriers
+2026-12-16T19:30:43+0900 ptxas info    : Compile time = 14.466 ms
+2026-12-16T19:30:43+0900 ptxas info    : Compiling entry function '_Z6kernelILi1EEvP6RecordP5StampPKN5micro4TileEiij' for 'sm_120a'
+2026-12-16T19:30:43+0900 ptxas info    : Function properties for _Z6kernelILi1EEvP6RecordP5StampPKN5micro4TileEiij
+2026-12-16T19:30:43+0900     0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+2026-12-16T19:30:43+0900 ptxas info    : Used 56 registers, used 0 barriers
+2026-12-16T19:30:43+0900 ptxas info    : Compile time = 11.530 ms
+2026-12-16T19:30:43+0900 ptxas info    : Compiling entry function '_Z6kernelILi0EEvP6RecordP5StampPKN5micro4TileEiij' for 'sm_120a'
+2026-12-16T19:30:43+0900 ptxas info    : Function properties for _Z6kernelILi0EEvP6RecordP5StampPKN5micro4TileEiij
+2026-12-16T19:30:43+0900     0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+2026-12-16T19:30:43+0900 ptxas info    : Used 64 registers, used 0 barriers
+2026-12-16T19:30:43+0900 ptxas info    : Compile time = 14.369 ms
+2026-12-16T19:31:14+0900 mma_f16_f32acc control PASS
+2026-12-16T19:31:14+0900 mma_f16_f32acc random PASS
+2026-12-16T19:31:14+0900 mma_f16_f16acc control PASS
+2026-12-16T19:31:14+0900 mma_f16_f16acc random PASS
+2026-12-16T19:31:14+0900 mma_bf16_f32acc control PASS
+2026-12-16T19:31:14+0900 mma_bf16_f32acc random PASS
+2026-12-16T19:31:14+0900 mma_tf32 control PASS
+2026-12-16T19:31:14+0900 mma_tf32 random PASS
+2026-12-16T19:31:14+0900 mma_fp8 control PASS
+2026-12-16T19:31:14+0900 mma_fp8 random PASS
+2026-12-16T19:31:14+0900 mma_e5m2 control PASS
+2026-12-16T19:31:14+0900 mma_e5m2 random PASS
+2026-12-16T19:31:14+0900 mma_int8 control PASS
+2026-12-16T19:31:14+0900 mma_int8 random PASS
+2026-12-16T19:31:14+0900 mma_int4 control PASS
+2026-12-16T19:31:14+0900 mma_int4 random PASS
+2026-12-16T19:31:14+0900 mma_mxfp8 control PASS
+2026-12-16T19:31:14+0900 mma_mxfp8 random PASS
+2026-12-16T19:31:14+0900 mma_mxfp4 control PASS
+2026-12-16T19:31:14+0900 mma_mxfp4 random PASS
+2026-12-16T19:31:14+0900 fp32_fma control PASS
+2026-12-16T19:31:14+0900 fp64_fma control PASS
+2026-12-16T19:31:14+0900 fp32_fma_dep control PASS
+2026-12-16T19:31:14+0900 imad_lo control PASS
+2026-12-16T19:31:14+0900 imad_wide control PASS
+2026-12-16T19:31:14+0900 imad_hi control PASS
+2026-12-16T19:31:14+0900 concurrency control PASS
+2026-12-16T19:31:14+0900 concurrency random PASS
+2026-12-16T19:31:14+0900 fp64_plus_mma control PASS
+2026-12-16T19:31:14+0900 fp64_plus_mma random PASS
+2026-12-16T19:31:14+0900 fp64_plus_mma_streams control PASS
+2026-12-16T19:31:14+0900 fp64_plus_mma_streams random PASS
+2026-12-16T19:31:14+0900 mem_read control PASS
+2026-12-16T19:31:14+0900 mem_write control PASS
+2026-12-16T19:31:14+0900 mem_copy control PASS
+2026-12-16T19:31:17+0900 SASS {'mma_f16_f32acc': True, 'mma_f16_f16acc': True, 'mma_bf16_f32acc': True, 'mma_tf32': True, 'mma_fp8': True, 'mma_e5m2': True, 'mma_int8': True, 'mma_int4': False, 'mma_mxfp8': True, 'mma_mxfp4': True, 'fp32_fma': True, 'fp64_fma': True, 'fp32_fma_dep': True, 'imad_lo': True, 'imad_wide': True, 'imad_hi': True, 'concurrency': True, 'fp64_plus_mma': True, 'mem_read': True, 'mem_write': True, 'mem_copy': True, 'fp64_plus_mma_streams': True}
+2026-12-16T19:31:17+0900 mma_f16_f32acc control PASS
+2026-12-16T19:31:17+0900 mma_f16_f32acc random PASS
+2026-12-16T19:31:17+0900 mma_f16_f16acc control PASS
+2026-12-16T19:31:17+0900 mma_f16_f16acc random PASS
+2026-12-16T19:31:17+0900 mma_bf16_f32acc control PASS
+2026-12-16T19:31:17+0900 mma_bf16_f32acc random PASS
+2026-12-16T19:31:17+0900 mma_tf32 control PASS
+2026-12-16T19:31:17+0900 mma_tf32 random PASS
+2026-12-16T19:31:17+0900 mma_fp8 control PASS
+2026-12-16T19:31:17+0900 mma_fp8 random PASS
+2026-12-16T19:31:17+0900 mma_e5m2 control PASS
+2026-12-16T19:31:17+0900 mma_e5m2 random PASS
+2026-12-16T19:31:17+0900 mma_int8 control PASS
+2026-12-16T19:31:17+0900 mma_int8 random PASS
+2026-12-16T19:31:17+0900 mma_int4 control PASS
+2026-12-16T19:31:17+0900 mma_int4 random PASS
+2026-12-16T19:31:17+0900 mma_mxfp8 control PASS
+2026-12-16T19:31:17+0900 mma_mxfp8 random PASS
+2026-12-16T19:31:17+0900 mma_mxfp4 control PASS
+2026-12-16T19:31:17+0900 mma_mxfp4 random PASS
+2026-12-16T19:31:17+0900 fp32_fma control PASS
+2026-12-16T19:31:17+0900 fp64_fma control PASS
+2026-12-16T19:31:17+0900 fp32_fma_dep control PASS
+2026-12-16T19:31:17+0900 imad_lo control PASS
+2026-12-16T19:31:17+0900 imad_wide control PASS
+2026-12-16T19:31:17+0900 imad_hi control PASS
+2026-12-16T19:31:17+0900 concurrency control PASS
+2026-12-16T19:31:17+0900 concurrency random PASS
+2026-12-16T19:31:17+0900 fp64_plus_mma control PASS
+2026-12-16T19:31:17+0900 fp64_plus_mma random PASS
+2026-12-16T19:31:17+0900 fp64_plus_mma_streams control PASS
+2026-12-16T19:31:17+0900 fp64_plus_mma_streams random PASS
+2026-12-16T19:31:17+0900 mem_read control PASS
+2026-12-16T19:31:17+0900 mem_write control PASS
+2026-12-16T19:31:17+0900 mem_copy control PASS
+2026-12-16T19:31:18+0900 ========= ERROR SUMMARY: 0 errors
+2026-12-16T19:31:18+0900 END passed 65s

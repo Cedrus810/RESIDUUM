@@ -1,0 +1,4 @@
+mode,variant,c2,status,loops,tc_loops,duration_ms,solo_a_ms,solo_b_ms,overlap,shape,unit,median,p10,p90,secondary_TOPS,secondary_p10,secondary_p90,primary_pct,primary_drop_pct,secondary_pct,warp_a_cycles,warp_b_cycles,cycles_per_dep_fma
+mem_read,base,0,ok,69,513,65.36718365,,,,memory,GB/s,1700.1234050299026,1699.6237024095876,1700.4706303221537,,,,,,,,,
+mem_write,base,0,ok,61,513,65.4207039,,,,memory,GB/s,1501.7780988345685,1499.6972812777753,1504.3796995670614,,,,,,,,,
+mem_copy,base,0,ok,27,513,68.12059405,,,,memory,GB/s,1276.7517717817457,1273.3437145647554,1279.9979513608098,,,,,,,,,
