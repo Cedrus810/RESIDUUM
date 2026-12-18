@@ -1,0 +1,8 @@
+========= COMPUTE-SANITIZER
+PASS golden (16 matrices x A/B)
+PASS shapes (64 combinations x which=0,1)
+PASS padding_nan & 1024x1024 nonfinite
+PASS review_focus (RF1/5/6/8) & q=80 128-bit umax
+PASS 2048x2048 phi=4 (both which=0,1 in 2.40s)
+ALL TASK 9 TESTS PASSED
+========= ERROR SUMMARY: 0 errors

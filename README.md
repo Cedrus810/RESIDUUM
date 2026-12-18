@@ -2,9 +2,11 @@
 
 项目长期维护遵循[兼容边界与变更验证决策](docs/adr/0005-long-term-infrastructure.md)。
 
-面向消费级 NVIDIA GPU 的 FP64 加速库（全部计算单元都是后端，见[设计稿 v0.2](RESIDUUM_design_v0.2.md)），施工中。版本 0.0.0，许可证待定。暂无 GPU 实测性能，尚未发布稳定 ABI。
+面向消费级 NVIDIA GPU 的 FP64 加速库（全部计算单元都是后端，见[设计稿 v0.2](RESIDUUM_design_v0.2.md)），施工中。版本 0.0.0，许可证待定，尚未发布稳定 ABI。
 
-当前可用的是内部 CPU 参考库 `residuum_reference`。它针对有限 binary64 输入、正维度、列主序 NN、α=1、β=0，实现定点量化、INT8 余数编码、分块点积、精确 CRT 与一次最近偶数舍入。量化有损时，输出只保证按量化后的整数积舍入。参考实现保留中间平面，供小规模校验使用。
+当前已落地：
+- **内部 CPU 参考库 `residuum_reference`**：针对有限 binary64 输入、正维度、列主序 NN、α=1、β=0，实现定点量化、INT8 余数编码、分块点积、精确 CRT 与一次最近偶数舍入。
+- **M1 SM120（RTX 5090）GPU DGEMM 原型**（`dgemm_m1`，支持域 `α=1, β=0, NN, 列主序, s=16`）：已完成 `scan/encode`（Task 9）、`modgemm`（Task 10）、V0（Task 11）与 V1 融合 CRT（Task 12），小形状与 CPU `gemm_ref` 逐位一致，`512³`（6 分布）与 `2048³`（`uniform`/`phi=4`）V0 与 V1 全矩阵 `memcmp` 一致，`512³–8192³` 经 4096 点精确 `exact_gemm_bits` 核对（`uniform` 全部 4096/4096 为 `0 ULP`）。RTX 5090 实测 **`uniform [-1,1)`** 端到端有效 FP64 吞吐（同精度甚至更优，V0 `0 ULP` vs cuBLAS-Emu `1 ULP`）：`2048³` **17.82 TFLOP/s**（10.7× 原生，+68.3% 领先 cuBLAS 13.8.0 Ozaki 模拟）、`4096³` **25.69 TFLOP/s**（15.1× 原生，+47.1%）、`8192³` **27.75 TFLOP/s**（16.3× 原生，+10.5%）。注意：`certify` 仅保证 CRT 无溢出重构而非 FP64 输出精度，宽动态范围（`phi=2/4`）下固定 `s=16` 精度不足（`~1e-11`），自适应增模与 `Scale2D`/`OutlierSplit` 待 M2 实现。详见 [STATUS](docs/STATUS.md) 与 [实机报告](experiments/2026-12-18_task12_fulda/summary.md)。
 
 ## 本机复现
 

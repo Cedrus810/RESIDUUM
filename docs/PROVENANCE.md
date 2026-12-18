@@ -6,6 +6,7 @@
 | 本仓库原创验收参考、生成器与基表 | 未修改；通过导出器产生测试数据 | 未查询 | 待定 | tools/golden、tests/integer_oracle/golden |
 | 本仓库 RFC 与 A/B 施工稿 | 按规格独立编写 | 未查询 | 待定 | src/arithmetic、tests、include、CMake 配置 |
 | 本机 GMP/GMPXX、MPFR | 仅链接测试 | 系统库 | 未再分发 | tests/common、tests/mpfr_oracle、tests/integer_oracle |
+| [NVIDIA CUTLASS v4.9.0](https://github.com/NVIDIA/cutlass/releases/tag/v4.9.0) | 浅克隆至 `third_party/cutlass/`（不提交进主仓库） | `0383f97e16189dd5872503395e2f9be7dcf26c3f` | BSD-3-Clause | 仅引用 `include/cute/`、`include/cutlass/` 与基线对照，未修改上游源码 |
 
 未引入 CUTLASS、GEMMul8、其他项目源码或二进制。后续将基线版本、源码位置和许可证分开登记。phi 分布尚未与具体 GEMMul8 版本比对。
 

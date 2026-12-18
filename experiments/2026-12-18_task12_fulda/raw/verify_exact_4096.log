@@ -1,0 +1,49 @@
+sample_2048_normal.bin       (4096 pts vs exact_gemm_bits):
+  Native      max_ulp=25497     exact= 180/4096  <=1ULP= 464/4096  max_e_norm=3.659e-16
+  cuBLAS-Emu  max_ulp=39        exact=2990/4096  <=1ULP=4073/4096  max_e_norm=1.785e-17
+  V0(s=16)    max_ulp=254       exact=3350/4096  <=1ULP=3949/4096  max_e_norm=9.019e-18
+sample_2048_phi2.bin         (4096 pts vs exact_gemm_bits):
+  Native      max_ulp=2089636   exact= 162/4096  <=1ULP= 512/4096  max_e_norm=3.722e-15
+  cuBLAS-Emu  max_ulp=1         exact=2943/4096  <=1ULP=4096/4096  max_e_norm=1.585e-16
+  V0(s=16)    max_ulp=12162497  exact= 496/4096  <=1ULP=1179/4096  max_e_norm=6.039e-15
+sample_2048_phi4.bin         (4096 pts vs exact_gemm_bits):
+  Native      max_ulp=6277      exact= 188/4096  <=1ULP= 572/4096  max_e_norm=5.413e-15
+  cuBLAS-Emu  max_ulp=2         exact=2521/4096  <=1ULP=4067/4096  max_e_norm=2.122e-16
+  V0(s=16)    max_ulp=19589033  exact=  94/4096  <=1ULP= 222/4096  max_e_norm=6.683e-11
+sample_2048_uniform.bin      (4096 pts vs exact_gemm_bits):
+  Native      max_ulp=10791     exact= 160/4096  <=1ULP= 436/4096  max_e_norm=2.815e-16
+  cuBLAS-Emu  max_ulp=1         exact=3000/4096  <=1ULP=4096/4096  max_e_norm=1.291e-17
+  V0(s=16)    max_ulp=0         exact=4096/4096  <=1ULP=4096/4096  max_e_norm=7.031e-18
+sample_4096_phi4.bin         (4096 pts vs exact_gemm_bits):
+  Native      max_ulp=13508     exact= 147/4096  <=1ULP= 446/4096  max_e_norm=8.251e-15
+  cuBLAS-Emu  max_ulp=2         exact=2480/4096  <=1ULP=4059/4096  max_e_norm=2.132e-16
+  V0(s=16)    max_ulp=3476745   exact=  32/4096  <=1ULP=  83/4096  max_e_norm=2.240e-11
+sample_4096_uniform.bin      (4096 pts vs exact_gemm_bits):
+  Native      max_ulp=126541    exact= 103/4096  <=1ULP= 330/4096  max_e_norm=3.270e-16
+  cuBLAS-Emu  max_ulp=1         exact=3033/4096  <=1ULP=4096/4096  max_e_norm=9.853e-18
+  V0(s=16)    max_ulp=0         exact=4096/4096  <=1ULP=4096/4096  max_e_norm=6.942e-18
+sample_512_normal.bin        (4096 pts vs exact_gemm_bits):
+  Native      max_ulp=38087     exact= 488/4096  <=1ULP=1368/4096  max_e_norm=1.857e-16
+  cuBLAS-Emu  max_ulp=41        exact=3031/4096  <=1ULP=4075/4096  max_e_norm=3.865e-17
+  V0(s=16)    max_ulp=159       exact=3735/4096  <=1ULP=4055/4096  max_e_norm=1.742e-17
+sample_512_phi2.bin          (4096 pts vs exact_gemm_bits):
+  Native      max_ulp=3840      exact= 607/4096  <=1ULP=1638/4096  max_e_norm=1.008e-15
+  cuBLAS-Emu  max_ulp=1         exact=2949/4096  <=1ULP=4096/4096  max_e_norm=1.625e-16
+  V0(s=16)    max_ulp=9496      exact=1218/4096  <=1ULP=2310/4096  max_e_norm=8.441e-15
+sample_512_phi4.bin          (4096 pts vs exact_gemm_bits):
+  Native      max_ulp=10802     exact= 663/4096  <=1ULP=1724/4096  max_e_norm=2.744e-15
+  cuBLAS-Emu  max_ulp=2         exact=2459/4096  <=1ULP=4066/4096  max_e_norm=2.475e-16
+  V0(s=16)    max_ulp=675654046 exact= 336/4096  <=1ULP= 668/4096  max_e_norm=1.583e-10
+sample_512_uniform.bin       (4096 pts vs exact_gemm_bits):
+  Native      max_ulp=8619      exact= 507/4096  <=1ULP=1405/4096  max_e_norm=1.504e-16
+  cuBLAS-Emu  max_ulp=1         exact=3048/4096  <=1ULP=4096/4096  max_e_norm=2.500e-17
+  V0(s=16)    max_ulp=0         exact=4096/4096  <=1ULP=4096/4096  max_e_norm=1.392e-17
+sample_8192_phi4.bin         (4096 pts vs exact_gemm_bits):
+  Native      max_ulp=6338      exact= 107/4096  <=1ULP= 310/4096  max_e_norm=1.587e-14
+  cuBLAS-Emu  max_ulp=2         exact=2475/4096  <=1ULP=4070/4096  max_e_norm=2.208e-16
+  V0(s=16)    max_ulp=3902786   exact=  15/4096  <=1ULP=  45/4096  max_e_norm=3.110e-11
+sample_8192_uniform.bin      (4096 pts vs exact_gemm_bits):
+  Native      max_ulp=14628     exact=  88/4096  <=1ULP= 260/4096  max_e_norm=2.941e-16
+  cuBLAS-Emu  max_ulp=1         exact=3065/4096  <=1ULP=4096/4096  max_e_norm=6.456e-18
+  V0(s=16)    max_ulp=0         exact=4096/4096  <=1ULP=4096/4096  max_e_norm=3.493e-18
+EXACT_GEMM 4096-POINT VERIFICATION COMPLETE

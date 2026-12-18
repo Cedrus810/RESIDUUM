@@ -263,6 +263,31 @@ class TestGemmPipeline(unittest.TestCase):
         self.assertEqual([int(v) for v in r["Z"][0]], [127 * 127 * K, -127 * 127 * K])
         self.assertTrue((r["bits"] == exact_gemm_bits(A, B)).all())
 
+    def test_ulp_distance_extremes(self):
+        a = np.array([0x0000000000000000, 0x0000000000000000, 0x0000000000000001, 0x7fefffffffffffff], dtype=np.uint64)
+        b = np.array([0x8000000000000000, 0x8000000000000001, 0x8000000000000001, 0xffefffffffffffff], dtype=np.uint64)
+        self.assertEqual(ulp_distance(a, b).tolist(), [0, 1, 2, 2 * 0x7fefffffffffffff])
+
+    def test_disjoint_outlier_quantization_bound(self):
+        K = 64
+        A = np.full((1, K), 1.0 + 2.0**-40, dtype=np.float64)
+        A[0, 0] = 1e10
+        B = np.full((K, 1), 1.0 + 2.0**-40, dtype=np.float64)
+        B[0, 0] = 0.0
+        r = emulated_gemm(A, B, B16)
+        approx = Fraction(int(r["Z"][0, 0])) * Fraction(2) ** (r["a"][0] + r["b"][0])
+        truth = exact_product(A, B)[0][0]
+        bound = quantization_bound(A, B, r)[0][0]
+        self.assertFalse(r["exact_a"][0])
+        self.assertLessEqual(abs(approx - truth), bound)
+
+    def test_carry_to_2q_threshold(self):
+        dec = [b64.decode(b64.to_bits(2.0 - 2.0**-52)), b64.decode(b64.to_bits(2.0**-100))]
+        ints52, _, _ = quantize_vector(dec, 52)
+        ints53, _, _ = quantize_vector(dec, 53)
+        self.assertEqual(max(abs(v) for v in ints52), 1 << 52)
+        self.assertLess(max(abs(v) for v in ints53), 1 << 53)
+
 
 if __name__ == "__main__":
     unittest.main()

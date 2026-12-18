@@ -1,6 +1,6 @@
-# RESIDUUM STATUS · 2026-12-16
+# RESIDUUM STATUS · 2026-12-18
 
-**当前进度：M0 的 Task 0–6 已于 2026-12-16 通过独立验收（[验收记录](acceptance/2026-12-16_task0-6.md)）。** 暂无生产 DGEMM、稳定 ABI 或性能结论。
+**当前进度：M0 Task 0–6 与 C0/C1/B1/C2 已完成（含 [2026-12-18 核查勘误](acceptance/2026-12-18_audit_errata.md)）；D4 CUTLASS v4.9.0 已克隆；M1 Task 9–12（`scan`/`encode`/`modgemm`/`V0`/`V1`）已在 `fulda` RTX 5090 实机完成验证（含 `512³–8192³` `fast_path` 核对、A 册 `512³` 多分布与 `2048³` V0/V1 全矩阵 `memcmp`、4096 点精确 `exact_gemm_bits` 校验、`memcheck` 0 errors 及完整原始日志归档）。** 在 M1 支持域（`α=1, β=0, NN, 列主序, s=16`）下，仅在 **`uniform [-1,1)`** 上同精度口径成立（V0 全部 4096/4096 为 `0 ULP` vs cuBLAS-Emu `1 ULP`），端到端有效 FP64 吞吐为 **17.82 / 25.69 / 27.75 TFLOP/s**（`2048³ / 4096³ / 8192³`，10.7×–16.3× 原生，+10.5% 至 +68.3% 领先 cuBLAS 13.8.0 Ozaki 模拟）。G1 同形公平对照：`1:1` 单模为 `74.4% / 83.6% / 80.2%`，`16:16` 批处理为 `84.4% / 75.9% / 84.3%`（尚未在全部尺寸统一达标）。`certify` 只保证 CRT 无溢出重构、不保证 FP64 精度；`phi=2/4` 宽动态范围自适应调度待 M2 补齐。尚未发布稳定 ABI。
 
 - [基础库分层、依赖、检查点与提交协议](FOUNDATION.md)
 - [G0 逐条证据](../experiments/2026-12-16_g0/summary.md) · [完整日志](../experiments/2026-12-16_g0/run.log)
@@ -60,3 +60,27 @@ B 册 U1–U3 未定。FixedPlan 无条件执行原生分支的成本与严格�
 [报告](../experiments/2026-12-16_ceilings/report.md) · [逐 K 计算表](../experiments/2026-12-16_ceilings/ceilings.csv) · [生成器](../tools/report/ceilings.py)。以 C0 原始计时与 B1 修复后的重测为准。35 行合并结果中 28 ok、5 unsteady、2 unavailable。三个随机混跑均为 unsteady，重叠效率只作观察。B2 尚未做。未新增 GPU 作业。
 
 q=56、f=8 为临时比较假设，另列敏感性分析。待复核 ADR-0009/0010 的参数及切片截断成本。按 C 册，C2 排序待验收与用户确认，尚无 DGEMM 加速结论。离线回归 `python3 -B tools/report/test_ceilings.py` 3/3 通过。
+
+## 2026-12-18 独立核查与勘误
+
+详见 [核查与勘误记录](acceptance/2026-12-18_audit_errata.md)。核心实测数据与 G0/C1/C0 结论成立；已登记 6 项勘误（E-1 至 E-6），包括 `c0_results_review.md` 漏算 `imad_wide`（`SliceWide` 上限接近 `SliceF32Simt` 2×）、C2 对 `ModularImad`（`kc=8` 零约减成本）和 `SliceTf32`（`kc=16` 零归并成本）的高估、切片左对齐与 `(d-1)` 截断因子约束，以及 `FP32 + INT8 MMA` 不重叠的执行管线互斥机理（已同步修正 ADR-0007 与设计稿 v0.2）。随后已完成 `ulp_distance` 无溢出修复、C2 上限模型修订与本机 `build/core`（2/2）/`build/cpu-181`（6/6）重配。
+
+## M1 Task 9 · SM120 GPU `scan_matrix` + `encode_matrix`（2026-12-18）
+
+已在 `fulda` RTX 5090 实机完成并通过全部必测项（[实机记录](../experiments/2026-12-18_task9_fulda/summary.md)）：`scan.cu` / `encode.cu` 零 spill、32–38 registers、SASS 确认 **0 条 FP64 算术指令**；16 组 golden、64 组形状、`ld` padding NaN、`1024×1024` 非有限、RF1/5/6/8、`q=80` 128-bit `umax`、`2048×2048 phi=4`（2.38 s）全部与 CPU 逐字节一致，`compute-sanitizer memcheck` 0 errors。
+
+## M1 Task 10 & 11 · CUTLASS v4.9.0、SM120 `modgemm` 与 V0 端到端 GPU DGEMM（2026-12-18）
+
+已浅克隆 CUTLASS v4.9.0（`0383f97e16189dd5872503395e2f9be7dcf26c3f`，登记于 [PROVENANCE](PROVENANCE.md)），并完成 Task 10（`modgemm` / `modgemm_tn` / `modgemm_tn_batched`）与 Task 11（V0 端到端 GPU DGEMM），详见 [实机记录](../experiments/2026-12-18_task10_11_fulda/summary.md)（原始日志在 `raw/`）：
+- **Task 10 正确性与 SASS**：16 组 golden × 16 模、512 组尾部形状、跨 chunk（`K` 至 266,240）、负向溢出陷阱、canary/padding、`512³` 全量精确校验、`2048³ / 4096³ / 8192³` `fast_path` 抽检与单模/批处理全矩阵 `memcmp` 全部 PASS；`memcheck` 0 errors、0 spill、0 `.satfinite`。
+- **Task 10 G1 同形公平对照（带 `output_verify=PASS`）**：
+  - `1:1` 单模 vs CUTLASS `Gemm`：`2048³` `74.4%`（422.1 / 566.9）、`4096³` **83.6%**（574.1 / 687.1）、`8192³` **80.2%**（598.9 / 747.2）。
+  - `16:16` 批处理 vs CUTLASS `GemmBatched`：`2048³` **84.4%**（555.2 / 658.0）、`4096³` `75.9%`（526.3 / 693.6）、`8192³` **84.3%**（538.8 / 639.4）。
+
+## M1 Task 12 · V0-TN 提速、V1 融合 CRT、A 册补测与精确核对（2026-12-18）
+
+详见 [实机记录](../experiments/2026-12-18_task12_fulda/summary.md)（原始日志在 `raw/`）：
+- **A 册大尺寸与多分布验证**：`512³` 6 分布与 `2048³`（`uniform`/`phi=4`）V0 vs V1 全矩阵 `memcmp` 逐位一致；`512³ / 2048³ / 4096³ / 8192³` 经 4096 点 `exact_gemm_bits` 精确核对：`uniform` 全部 **4096/4096 为 `0 ULP`**，`normal` `max_e_norm`（`9.02e-18`）优于 cuBLAS-Emu（`1.79e-17`）。
+- **RTX 5090 端到端 DGEMM（持久化 Workspace，有效 FP64 TFLOP/s）**：
+  - `uniform`（**同精度成立**）：`2048³` Native `1.66` / Emu `10.59` / **V0 `17.82`（+68.3%）** / V1 `8.81`；`4096³` `1.70` / `17.46` / **V0 `25.69`（+47.1%）** / V1 `11.40`；`8192³` `1.70` / `25.12` / **V0 `27.75`（+10.5%）** / V1 `12.53`。
+  - `phi=4`（**非同精度，不计为领先**）：Emu 自适应增模保 `2 ULP` 降速至 `9.27 / 14.48 / 19.66`；固定 `s=16` V0 保持 `17.51 / 25.44 / 27.60` 但精度退化至 `2.2e-11..6.7e-11`（`certify` 仅保 CRT 重构、不保 FP64 精度）。后续由 M2 自适应 `s` + `Scale2D`/`OutlierSplit` 补齐。

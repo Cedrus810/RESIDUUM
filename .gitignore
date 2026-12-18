@@ -1,3 +1,4 @@
 /build/
 /.commit_drafts/
 __pycache__/
+/third_party/

@@ -1,0 +1,18 @@
+cutlass_int8_single        N= 2048  batch= 1  median= 566.92 TOPS  p10= 534.20  p90= 571.75
+modgemm_tn_single          N= 2048  batch= 1  median= 422.07 TOPS  p10= 419.43  p90= 425.75
+cutlass_int8_batched16     N= 2048  batch=16  median= 657.98 TOPS  p10= 655.67  p90= 659.70
+modgemm_tn_batched16       N= 2048  batch=16  median= 555.23 TOPS  p10= 531.03  p90= 557.53
+  G1 FAIR RATIO N= 2048 | 1:1 single =  74.4% (422.07 / 566.92) | 16:16 batched =  84.4% (555.23 / 657.98) | output_verify=PASS
+
+cutlass_int8_single        N= 4096  batch= 1  median= 687.08 TOPS  p10= 680.66  p90= 693.63
+modgemm_tn_single          N= 4096  batch= 1  median= 574.08 TOPS  p10= 571.67  p90= 574.81
+cutlass_int8_batched16     N= 4096  batch=16  median= 693.64 TOPS  p10= 692.86  p90= 722.76
+modgemm_tn_batched16       N= 4096  batch=16  median= 526.29 TOPS  p10= 515.90  p90= 539.63
+  G1 FAIR RATIO N= 4096 | 1:1 single =  83.6% (574.08 / 687.08) | 16:16 batched =  75.9% (526.29 / 693.64) | output_verify=PASS
+
+cutlass_int8_single        N= 8192  batch= 1  median= 747.15 TOPS  p10= 744.91  p90= 748.07
+modgemm_tn_single          N= 8192  batch= 1  median= 598.87 TOPS  p10= 597.47  p90= 603.46
+cutlass_int8_batched16     N= 8192  batch=16  median= 639.37 TOPS  p10= 637.11  p90= 647.99
+modgemm_tn_batched16       N= 8192  batch=16  median= 538.77 TOPS  p10= 538.47  p90= 539.31
+  G1 FAIR RATIO N= 8192 | 1:1 single =  80.2% (598.87 / 747.15) | 16:16 batched =  84.3% (538.77 / 639.37) | output_verify=PASS
+

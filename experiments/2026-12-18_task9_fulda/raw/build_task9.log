@@ -1,0 +1,28 @@
+ptxas info    : 0 bytes gmem
+ptxas info    : 0 bytes gmem
+ptxas info    : Compiling entry function '_ZN8residuum5sm12039_GLOBAL__N__99867521_7_scan_cu_e77a519417scan_stats_kernelILb0EEEvillPKmliNS0_10ScanResultE' for 'sm_120'
+ptxas info    : Function properties for _ZN8residuum5sm12039_GLOBAL__N__99867521_7_scan_cu_e77a519417scan_stats_kernelILb0EEEvillPKmliNS0_10ScanResultE
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 32 registers, used 1 barriers, 128 bytes smem
+ptxas info    : Compile time = 15.781 ms
+ptxas info    : Compiling entry function '_ZN8residuum5sm12039_GLOBAL__N__99867521_7_scan_cu_e77a519417scan_stats_kernelILb1EEEvillPKmliNS0_10ScanResultE' for 'sm_120'
+ptxas info    : Function properties for _ZN8residuum5sm12039_GLOBAL__N__99867521_7_scan_cu_e77a519417scan_stats_kernelILb1EEEvillPKmliNS0_10ScanResultE
+    8 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 35 registers, used 1 barriers, 8 bytes cumulative stack size, 200 bytes smem
+ptxas info    : Compile time = 15.789 ms
+ptxas info    : Compiling entry function '_ZN8residuum5sm12039_GLOBAL__N__99867521_7_scan_cu_e77a519419scan_umax128_kernelEillPKmlPKiPj' for 'sm_120'
+ptxas info    : Function properties for _ZN8residuum5sm12039_GLOBAL__N__99867521_7_scan_cu_e77a519419scan_umax128_kernelEillPKmlPKiPj
+    8 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 24 registers, used 1 barriers, 8 bytes cumulative stack size, 4096 bytes smem
+ptxas info    : Compile time = 10.517 ms
+ptxas info    : 0 bytes gmem
+ptxas info    : Compiling entry function '_ZN8residuum5sm12041_GLOBAL__N__cc4b943d_9_encode_cu_16fa986824encode_a_rowmajor_kernelENS1_11ModuliParamEllPKmlPKiPa' for 'sm_120'
+ptxas info    : Function properties for _ZN8residuum5sm12041_GLOBAL__N__cc4b943d_9_encode_cu_16fa986824encode_a_rowmajor_kernelENS1_11ModuliParamEllPKmlPKiPa
+    8 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 58 registers, used 1 barriers, 8 bytes cumulative stack size, 1056 bytes smem
+ptxas info    : Compile time = 21.097 ms
+ptxas info    : Compiling entry function '_ZN8residuum5sm12041_GLOBAL__N__cc4b943d_9_encode_cu_16fa986813encode_kernelEiNS1_11ModuliParamEllPKmlPKiPa' for 'sm_120'
+ptxas info    : Function properties for _ZN8residuum5sm12041_GLOBAL__N__cc4b943d_9_encode_cu_16fa986813encode_kernelEiNS1_11ModuliParamEllPKmlPKiPa
+    8 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 23 registers, used 0 barriers, 8 bytes cumulative stack size
+ptxas info    : Compile time = 7.266 ms

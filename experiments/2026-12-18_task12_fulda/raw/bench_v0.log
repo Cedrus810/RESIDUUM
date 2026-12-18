@@ -1,0 +1,14 @@
+ACCURACY N=1024 uniform | Native: max_ulp=343 e_norm=7.51e-17 | cuBLAS-Emu: max_ulp=  1 e_norm=1.02e-17 | V0(s=16): max_ulp=  1 e_norm=6.71e-18
+ACCURACY N=1024 phi=2   | Native: max_ulp=5625 e_norm=1.08e-15 | cuBLAS-Emu: max_ulp=  2 e_norm=1.05e-16 | V0(s=16): max_ulp=65965 e_norm=2.43e-15
+ACCURACY N=1024 phi=4   | Native: max_ulp=1599 e_norm=1.61e-15 | cuBLAS-Emu: max_ulp=  2 e_norm=1.98e-16 | V0(s=16): max_ulp=366642 e_norm=9.25e-12
+
+=== BENCHMARK DISTRIBUTION: uniform ===
+uniform N= 2048 | Native:  1.66 | cuBLAS-Emu:  10.59 | V0-TN(s=16):  17.82 (10.7x Nat, +68.3% Emu) [scan=0.12 enc=0.15 gemm=0.48 crt=0.17 tot=0.96 ms] | V1-Fused:  8.81
+uniform N= 4096 | Native:  1.70 | cuBLAS-Emu:  17.46 | V0-TN(s=16):  25.69 (15.1x Nat, +47.1% Emu) [scan=0.43 enc=0.62 gemm=3.60 crt=0.65 tot=5.35 ms] | V1-Fused: 11.40
+uniform N= 8192 | Native:  1.70 | cuBLAS-Emu:  25.12 | V0-TN(s=16):  27.75 (16.3x Nat, +10.5% Emu) [scan=1.65 enc=2.89 gemm=32.41 crt=3.00 tot=40.00 ms] | V1-Fused: 12.53
+
+=== BENCHMARK DISTRIBUTION: phi=4 ===
+phi=4   N= 2048 | Native:  1.66 | cuBLAS-Emu:   9.27 | V0-TN(s=16):  17.51 (10.5x Nat, +88.9% Emu) [scan=0.12 enc=0.16 gemm=0.48 crt=0.18 tot=0.98 ms] | V1-Fused:  8.65
+phi=4   N= 4096 | Native:  1.70 | cuBLAS-Emu:  14.48 | V0-TN(s=16):  25.44 (15.0x Nat, +75.7% Emu) [scan=0.43 enc=0.63 gemm=3.62 crt=0.70 tot=5.42 ms] | V1-Fused: 11.29
+phi=4   N= 8192 | Native:  1.70 | cuBLAS-Emu:  19.66 | V0-TN(s=16):  27.60 (16.3x Nat, +40.4% Emu) [scan=1.67 enc=2.90 gemm=32.57 crt=3.17 tot=40.36 ms] | V1-Fused: 12.46
+

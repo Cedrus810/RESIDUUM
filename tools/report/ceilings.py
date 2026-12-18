@@ -114,15 +114,19 @@ def scenarios(data,tables,k,q,merge):
     yield emit('Native','fp64_fma',1,'-','vendor')
     s=channels(tables,k,q)
     yield emit('ModularInt8','mma_int8',s,'L1-L10','conditional exact',channels=s)
-    # Illustrative 31-bit coprime odd moduli; signed 64-bit sum resets after 8.
+    # 24-bit coprime odd moduli (design_v0.2 §4.2); signed 64-bit sum gives large kc,
+    # and end-of-chunk reduction uses the same SIMT overhead model as Slice*.
     mods=[]
-    p=2**31-1
+    p=(1<<24)-1
     while math.prod(mods)<=2*k*2**(2*q):
         if math.gcd(p,math.prod(mods))==1:
             mods.append(p)
         p-=2
-    yield emit('ModularImad','imad_wide',len(mods),'0009','conditional exact',
-               channels=len(mods),kc=8,moduli=' '.join(map(str,mods)))
+    rmax=max(mods)//2
+    kc=min(k,((1<<63)-1)//(rmax*rmax))
+    imad_cost=len(mods)*(1+merge*math.ceil(k/kc)/k)
+    yield emit('ModularImad','imad_wide',imad_cost,'0009','conditional exact',
+               channels=len(mods),kc=kc,moduli=' '.join(map(str,mods)))
     for name,unit,width,cap,atom in [
         ('SliceInt8','mma_int8',31,7,32),('SliceF16','mma_f16_f32acc',24,11,16),
         ('SliceBf16','mma_bf16_f32acc',24,8,16),('SliceTf32','mma_tf32',24,11,8),

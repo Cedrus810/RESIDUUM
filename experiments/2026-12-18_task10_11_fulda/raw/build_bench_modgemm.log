@@ -1,0 +1,132 @@
+third_party/cutlass/include/cutlass/conv/conv3d_problem_size.h(215): warning #20013-D: calling a constexpr __host__ function("get") from a __host__ __device__ function("Conv3dProblemSize") is not allowed. The experimental flag '--expt-relaxed-constexpr' can be used to allow this (note: for a __tile__/__tile_global__ caller, the flag guarantees support only for calls that are required by language rules to be evaluated at compile time).
+        {std::get<0>(padding)[1], std::get<1>(padding)[1],
+         ^
+
+Remark: The warnings can be suppressed with "-diag-suppress <warning-number>"
+
+third_party/cutlass/include/cutlass/conv/conv3d_problem_size.h(215): warning #20013-D: calling a constexpr __host__ function("get") from a __host__ __device__ function("Conv3dProblemSize") is not allowed. The experimental flag '--expt-relaxed-constexpr' can be used to allow this (note: for a __tile__/__tile_global__ caller, the flag guarantees support only for calls that are required by language rules to be evaluated at compile time).
+        {std::get<0>(padding)[1], std::get<1>(padding)[1],
+                                  ^
+
+third_party/cutlass/include/cutlass/conv/conv3d_problem_size.h(216): warning #20013-D: calling a constexpr __host__ function("get") from a __host__ __device__ function("Conv3dProblemSize") is not allowed. The experimental flag '--expt-relaxed-constexpr' can be used to allow this (note: for a __tile__/__tile_global__ caller, the flag guarantees support only for calls that are required by language rules to be evaluated at compile time).
+         std::get<0>(padding)[2], std::get<1>(padding)[2]},
+         ^
+
+third_party/cutlass/include/cutlass/conv/conv3d_problem_size.h(216): warning #20013-D: calling a constexpr __host__ function("get") from a __host__ __device__ function("Conv3dProblemSize") is not allowed. The experimental flag '--expt-relaxed-constexpr' can be used to allow this (note: for a __tile__/__tile_global__ caller, the flag guarantees support only for calls that are required by language rules to be evaluated at compile time).
+         std::get<0>(padding)[2], std::get<1>(padding)[2]},
+                                  ^
+
+third_party/cutlass/include/cutlass/conv/conv3d_problem_size.h(221): warning #20013-D: calling a constexpr __host__ function("get") from a __host__ __device__ function("Conv3dProblemSize") is not allowed. The experimental flag '--expt-relaxed-constexpr' can be used to allow this (note: for a __tile__/__tile_global__ caller, the flag guarantees support only for calls that are required by language rules to be evaluated at compile time).
+      pad_d(std::get<0>(padding)[0]), stride_d(stride[0]), dilation_d(dilation[0])
+            ^
+
+third_party/cutlass/include/cutlass/conv/conv3d_problem_size.h(224): warning #20013-D: calling a constexpr __host__ function("get") from a __host__ __device__ function("Conv3dProblemSize") is not allowed. The experimental flag '--expt-relaxed-constexpr' can be used to allow this (note: for a __tile__/__tile_global__ caller, the flag guarantees support only for calls that are required by language rules to be evaluated at compile time).
+        Z = ((D + pad_d + std::get<1>(padding)[0] - T * dilation_d) / stride_d) + 1;
+                          ^
+
+third_party/cutlass/include/cutlass/conv/conv3d_problem_size.h(215): warning #20015-D: calling a constexpr __host__ function from a __host__ __device__ function is not allowed. The experimental flag '--expt-relaxed-constexpr' can be used to allow this (note: for a __tile__/__tile_global__ caller, the flag guarantees support only for calls that are required by language rules to be evaluated at compile time).
+        {std::get<0>(padding)[1], std::get<1>(padding)[1],
+                    ^
+
+third_party/cutlass/include/cutlass/conv/conv3d_problem_size.h(215): warning #20015-D: calling a constexpr __host__ function from a __host__ __device__ function is not allowed. The experimental flag '--expt-relaxed-constexpr' can be used to allow this (note: for a __tile__/__tile_global__ caller, the flag guarantees support only for calls that are required by language rules to be evaluated at compile time).
+        {std::get<0>(padding)[1], std::get<1>(padding)[1],
+                                             ^
+
+third_party/cutlass/include/cutlass/conv/conv3d_problem_size.h(216): warning #20015-D: calling a constexpr __host__ function from a __host__ __device__ function is not allowed. The experimental flag '--expt-relaxed-constexpr' can be used to allow this (note: for a __tile__/__tile_global__ caller, the flag guarantees support only for calls that are required by language rules to be evaluated at compile time).
+         std::get<0>(padding)[2], std::get<1>(padding)[2]},
+                    ^
+
+third_party/cutlass/include/cutlass/conv/conv3d_problem_size.h(216): warning #20015-D: calling a constexpr __host__ function from a __host__ __device__ function is not allowed. The experimental flag '--expt-relaxed-constexpr' can be used to allow this (note: for a __tile__/__tile_global__ caller, the flag guarantees support only for calls that are required by language rules to be evaluated at compile time).
+         std::get<0>(padding)[2], std::get<1>(padding)[2]},
+                                             ^
+
+third_party/cutlass/include/cutlass/conv/conv3d_problem_size.h(221): warning #20015-D: calling a constexpr __host__ function from a __host__ __device__ function is not allowed. The experimental flag '--expt-relaxed-constexpr' can be used to allow this (note: for a __tile__/__tile_global__ caller, the flag guarantees support only for calls that are required by language rules to be evaluated at compile time).
+      pad_d(std::get<0>(padding)[0]), stride_d(stride[0]), dilation_d(dilation[0])
+                       ^
+
+third_party/cutlass/include/cutlass/conv/conv3d_problem_size.h(224): warning #20015-D: calling a constexpr __host__ function from a __host__ __device__ function is not allowed. The experimental flag '--expt-relaxed-constexpr' can be used to allow this (note: for a __tile__/__tile_global__ caller, the flag guarantees support only for calls that are required by language rules to be evaluated at compile time).
+        Z = ((D + pad_d + std::get<1>(padding)[0] - T * dilation_d) / stride_d) + 1;
+                                     ^
+
+ptxas info    : 12 bytes gmem
+ptxas info    : Compiling entry function '_ZN7cutlass6KernelINS_4gemm6kernel11GemmBatchedINS1_11threadblock13MmaMultistageINS1_9GemmShapeILi128ELi128ELi64EEENS_9transform11threadblock28PredicatedTileAccessIteratorINS_11MatrixShapeILi128ELi64EEEaNS_6layout8RowMajorELi1ENS8_29PitchLinearWarpRakedThreadMapINS_16PitchLinearShapeILi64ELi128EEELi128ENSG_ILi4ELi8EEELi16EEENS_5ArrayIaLi16ELb0EEELb0ENSD_9NoPermuteEEENS9_25RegularTileAccessIteratorISC_aNSD_37RowMajorTensorOpMultiplicandCrosswiseILi8ELi64EEELi0ESJ_Li16EEELNS_4arch14CacheOperation4KindE1ENSA_INSB_ILi64ELi128EEEaNSD_11ColumnMajorELi0ESJ_SL_Lb0ESM_EENSO_ISV_aNSD_40ColumnMajorTensorOpMultiplicandCrosswiseILi8ELi64EEELi1ESJ_Li16EEELSU_1EiSE_NS4_9MmaPolicyINS1_4warp11MmaTensorOpINS6_ILi64ELi64ELi64EEEaSQ_aSZ_iSE_NS12_17MmaTensorOpPolicyINSS_3MmaINS6_ILi16ELi8ELi32EEELi32EaSE_aSW_iSE_NSS_21OpMultiplyAddSaturateEEENSB_ILi1ELi1EEEEELi1ELb0EbEENSB_ILi0ELi0EEES1D_Li1EEELi3ELNS1_23SharedMemoryClearOptionE0EbEENS_8epilogue11threadblock8EpilogueIS7_S1C_Li1ENS1I_22PredicatedTileIteratorINS1I_26OutputTileOptimalThreadMapINS1I_15OutputTileShapeILi128ELi8ELi2ELi1ELi1EEENS1M_ILi1ELi8ELi1ELi1ELi8EEELi128ELi4ELi32EEEiLb0ESM_Lb0EEENS1H_4warp24FragmentIteratorTensorOpIS14_S17_iNSK_IiLi4ELb1EEESE_EENS1R_20TileIteratorTensorOpIS14_S17_iSE_EENS1I_18SharedLoadIteratorINS1P_18CompactedThreadMapEiLi16EEENS1H_6thread17LinearCombinationIiLi4EiiLNS20_9ScaleType4KindE0ELNS_15FloatRoundStyleE2EiEENSB_ILi0ELi8EEELi1ELi1EEENS4_37GemmBatchedIdentityThreadblockSwizzleEEEEEvNT_6ParamsE' for 'sm_120'
+ptxas info    : Function properties for _ZN7cutlass6KernelINS_4gemm6kernel11GemmBatchedINS1_11threadblock13MmaMultistageINS1_9GemmShapeILi128ELi128ELi64EEENS_9transform11threadblock28PredicatedTileAccessIteratorINS_11MatrixShapeILi128ELi64EEEaNS_6layout8RowMajorELi1ENS8_29PitchLinearWarpRakedThreadMapINS_16PitchLinearShapeILi64ELi128EEELi128ENSG_ILi4ELi8EEELi16EEENS_5ArrayIaLi16ELb0EEELb0ENSD_9NoPermuteEEENS9_25RegularTileAccessIteratorISC_aNSD_37RowMajorTensorOpMultiplicandCrosswiseILi8ELi64EEELi0ESJ_Li16EEELNS_4arch14CacheOperation4KindE1ENSA_INSB_ILi64ELi128EEEaNSD_11ColumnMajorELi0ESJ_SL_Lb0ESM_EENSO_ISV_aNSD_40ColumnMajorTensorOpMultiplicandCrosswiseILi8ELi64EEELi1ESJ_Li16EEELSU_1EiSE_NS4_9MmaPolicyINS1_4warp11MmaTensorOpINS6_ILi64ELi64ELi64EEEaSQ_aSZ_iSE_NS12_17MmaTensorOpPolicyINSS_3MmaINS6_ILi16ELi8ELi32EEELi32EaSE_aSW_iSE_NSS_21OpMultiplyAddSaturateEEENSB_ILi1ELi1EEEEELi1ELb0EbEENSB_ILi0ELi0EEES1D_Li1EEELi3ELNS1_23SharedMemoryClearOptionE0EbEENS_8epilogue11threadblock8EpilogueIS7_S1C_Li1ENS1I_22PredicatedTileIteratorINS1I_26OutputTileOptimalThreadMapINS1I_15OutputTileShapeILi128ELi8ELi2ELi1ELi1EEENS1M_ILi1ELi8ELi1ELi1ELi8EEELi128ELi4ELi32EEEiLb0ESM_Lb0EEENS1H_4warp24FragmentIteratorTensorOpIS14_S17_iNSK_IiLi4ELb1EEESE_EENS1R_20TileIteratorTensorOpIS14_S17_iSE_EENS1I_18SharedLoadIteratorINS1P_18CompactedThreadMapEiLi16EEENS1H_6thread17LinearCombinationIiLi4EiiLNS20_9ScaleType4KindE0ELNS_15FloatRoundStyleE2EiEENSB_ILi0ELi8EEELi1ELi1EEENS4_37GemmBatchedIdentityThreadblockSwizzleEEEEEvNT_6ParamsE
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 236 registers, used 1 barriers
+ptxas info    : Compile time = 104.998 ms
+ptxas info    : Compiling entry function '_ZN7cutlass6KernelINS_4gemm6kernel4GemmINS1_11threadblock13MmaMultistageINS1_9GemmShapeILi128ELi128ELi64EEENS_9transform11threadblock28PredicatedTileAccessIteratorINS_11MatrixShapeILi128ELi64EEEaNS_6layout8RowMajorELi1ENS8_29PitchLinearWarpRakedThreadMapINS_16PitchLinearShapeILi64ELi128EEELi128ENSG_ILi4ELi8EEELi16EEENS_5ArrayIaLi16ELb0EEELb0ENSD_9NoPermuteEEENS9_25RegularTileAccessIteratorISC_aNSD_37RowMajorTensorOpMultiplicandCrosswiseILi8ELi64EEELi0ESJ_Li16EEELNS_4arch14CacheOperation4KindE1ENSA_INSB_ILi64ELi128EEEaNSD_11ColumnMajorELi0ESJ_SL_Lb0ESM_EENSO_ISV_aNSD_40ColumnMajorTensorOpMultiplicandCrosswiseILi8ELi64EEELi1ESJ_Li16EEELSU_1EiSE_NS4_9MmaPolicyINS1_4warp11MmaTensorOpINS6_ILi64ELi64ELi64EEEaSQ_aSZ_iSE_NS12_17MmaTensorOpPolicyINSS_3MmaINS6_ILi16ELi8ELi32EEELi32EaSE_aSW_iSE_NSS_21OpMultiplyAddSaturateEEENSB_ILi1ELi1EEEEELi1ELb0EbEENSB_ILi0ELi0EEES1D_Li1EEELi3ELNS1_23SharedMemoryClearOptionE0EbEENS_8epilogue11threadblock8EpilogueIS7_S1C_Li1ENS1I_22PredicatedTileIteratorINS1I_26OutputTileOptimalThreadMapINS1I_15OutputTileShapeILi128ELi8ELi2ELi1ELi1EEENS1M_ILi1ELi8ELi1ELi1ELi8EEELi128ELi4ELi32EEEiLb0ESM_Lb0EEENS1H_4warp24FragmentIteratorTensorOpIS14_S17_iNSK_IiLi4ELb1EEESE_EENS1R_20TileIteratorTensorOpIS14_S17_iSE_EENS1I_18SharedLoadIteratorINS1P_18CompactedThreadMapEiLi16EEENS1H_6thread17LinearCombinationIiLi4EiiLNS20_9ScaleType4KindE0ELNS_15FloatRoundStyleE2EiEENSB_ILi0ELi8EEELi1ELi1EEENS4_30GemmIdentityThreadblockSwizzleILi1EEELb0EEEEEvNT_6ParamsE' for 'sm_120'
+ptxas info    : Function properties for _ZN7cutlass6KernelINS_4gemm6kernel4GemmINS1_11threadblock13MmaMultistageINS1_9GemmShapeILi128ELi128ELi64EEENS_9transform11threadblock28PredicatedTileAccessIteratorINS_11MatrixShapeILi128ELi64EEEaNS_6layout8RowMajorELi1ENS8_29PitchLinearWarpRakedThreadMapINS_16PitchLinearShapeILi64ELi128EEELi128ENSG_ILi4ELi8EEELi16EEENS_5ArrayIaLi16ELb0EEELb0ENSD_9NoPermuteEEENS9_25RegularTileAccessIteratorISC_aNSD_37RowMajorTensorOpMultiplicandCrosswiseILi8ELi64EEELi0ESJ_Li16EEELNS_4arch14CacheOperation4KindE1ENSA_INSB_ILi64ELi128EEEaNSD_11ColumnMajorELi0ESJ_SL_Lb0ESM_EENSO_ISV_aNSD_40ColumnMajorTensorOpMultiplicandCrosswiseILi8ELi64EEELi1ESJ_Li16EEELSU_1EiSE_NS4_9MmaPolicyINS1_4warp11MmaTensorOpINS6_ILi64ELi64ELi64EEEaSQ_aSZ_iSE_NS12_17MmaTensorOpPolicyINSS_3MmaINS6_ILi16ELi8ELi32EEELi32EaSE_aSW_iSE_NSS_21OpMultiplyAddSaturateEEENSB_ILi1ELi1EEEEELi1ELb0EbEENSB_ILi0ELi0EEES1D_Li1EEELi3ELNS1_23SharedMemoryClearOptionE0EbEENS_8epilogue11threadblock8EpilogueIS7_S1C_Li1ENS1I_22PredicatedTileIteratorINS1I_26OutputTileOptimalThreadMapINS1I_15OutputTileShapeILi128ELi8ELi2ELi1ELi1EEENS1M_ILi1ELi8ELi1ELi1ELi8EEELi128ELi4ELi32EEEiLb0ESM_Lb0EEENS1H_4warp24FragmentIteratorTensorOpIS14_S17_iNSK_IiLi4ELb1EEESE_EENS1R_20TileIteratorTensorOpIS14_S17_iSE_EENS1I_18SharedLoadIteratorINS1P_18CompactedThreadMapEiLi16EEENS1H_6thread17LinearCombinationIiLi4EiiLNS20_9ScaleType4KindE0ELNS_15FloatRoundStyleE2EiEENSB_ILi0ELi8EEELi1ELi1EEENS4_30GemmIdentityThreadblockSwizzleILi1EEELb0EEEEEvNT_6ParamsE
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 226 registers, used 1 barriers
+ptxas info    : Compile time = 98.237 ms
+ptxas info    : 12 bytes gmem
+ptxas info    : Compiling entry function '_ZN8residuum5sm12043_GLOBAL__N__c70adc35_10_modgemm_cu_0eb619b914modgemm_kernelILi128ELi64ELi4ELi2ELb0EEEvjllliPKaS4_Phl' for 'sm_120'
+ptxas info    : Function properties for _ZN8residuum5sm12043_GLOBAL__N__c70adc35_10_modgemm_cu_0eb619b914modgemm_kernelILi128ELi64ELi4ELi2ELb0EEEvjllliPKaS4_Phl
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 120 registers, used 1 barriers, 24576 bytes smem
+ptxas info    : Compile time = 22.863 ms
+ptxas info    : Compiling entry function '_ZN8residuum5sm12043_GLOBAL__N__c70adc35_10_modgemm_cu_0eb619b914modgemm_kernelILi64ELi64ELi2ELi2ELb0EEEvjllliPKaS4_Phl' for 'sm_120'
+ptxas info    : Function properties for _ZN8residuum5sm12043_GLOBAL__N__c70adc35_10_modgemm_cu_0eb619b914modgemm_kernelILi64ELi64ELi2ELi2ELb0EEEvjllliPKaS4_Phl
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 116 registers, used 1 barriers, 16384 bytes smem
+ptxas info    : Compile time = 24.113 ms
+ptxas info    : Compiling entry function '_ZN8residuum5sm12043_GLOBAL__N__c70adc35_10_modgemm_cu_0eb619b914modgemm_kernelILi64ELi32ELi2ELi2ELb0EEEvjllliPKaS4_Phl' for 'sm_120'
+ptxas info    : Function properties for _ZN8residuum5sm12043_GLOBAL__N__c70adc35_10_modgemm_cu_0eb619b914modgemm_kernelILi64ELi32ELi2ELi2ELb0EEEvjllliPKaS4_Phl
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 72 registers, used 1 barriers, 12288 bytes smem
+ptxas info    : Compile time = 18.659 ms
+ptxas info    : Compiling entry function '_ZN8residuum5sm12043_GLOBAL__N__c70adc35_10_modgemm_cu_0eb619b914modgemm_kernelILi32ELi32ELi2ELi2ELb0EEEvjllliPKaS4_Phl' for 'sm_120'
+ptxas info    : Function properties for _ZN8residuum5sm12043_GLOBAL__N__c70adc35_10_modgemm_cu_0eb619b914modgemm_kernelILi32ELi32ELi2ELi2ELb0EEEvjllliPKaS4_Phl
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 64 registers, used 1 barriers, 8192 bytes smem
+ptxas info    : Compile time = 16.127 ms
+ptxas info    : Compiling entry function '_ZN8residuum5sm12043_GLOBAL__N__c70adc35_10_modgemm_cu_0eb619b922modgemm_128x128_kernelILb0ELb0EEEvjllliPKaS4_Phl' for 'sm_120'
+ptxas info    : Function properties for _ZN8residuum5sm12043_GLOBAL__N__c70adc35_10_modgemm_cu_0eb619b922modgemm_128x128_kernelILb0ELb0EEEvjllliPKaS4_Phl
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 128 registers, used 1 barriers, 49152 bytes smem
+ptxas info    : Compile time = 36.993 ms
+ptxas info    : Compiling entry function '_ZN8residuum5sm12043_GLOBAL__N__c70adc35_10_modgemm_cu_0eb619b922modgemm_128x128_kernelILb0ELb1EEEvjllliPKaS4_Phl' for 'sm_120'
+ptxas info    : Function properties for _ZN8residuum5sm12043_GLOBAL__N__c70adc35_10_modgemm_cu_0eb619b922modgemm_128x128_kernelILb0ELb1EEEvjllliPKaS4_Phl
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 128 registers, used 1 barriers, 49152 bytes smem
+ptxas info    : Compile time = 36.886 ms
+ptxas info    : Compiling entry function '_ZN8residuum5sm12043_GLOBAL__N__c70adc35_10_modgemm_cu_0eb619b914modgemm_kernelILi128ELi64ELi4ELi2ELb1EEEvjllliPKaS4_Phl' for 'sm_120'
+ptxas info    : Function properties for _ZN8residuum5sm12043_GLOBAL__N__c70adc35_10_modgemm_cu_0eb619b914modgemm_kernelILi128ELi64ELi4ELi2ELb1EEEvjllliPKaS4_Phl
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 128 registers, used 1 barriers, 24576 bytes smem
+ptxas info    : Compile time = 35.777 ms
+ptxas info    : Compiling entry function '_ZN8residuum5sm12043_GLOBAL__N__c70adc35_10_modgemm_cu_0eb619b914modgemm_kernelILi64ELi64ELi2ELi2ELb1EEEvjllliPKaS4_Phl' for 'sm_120'
+ptxas info    : Function properties for _ZN8residuum5sm12043_GLOBAL__N__c70adc35_10_modgemm_cu_0eb619b914modgemm_kernelILi64ELi64ELi2ELi2ELb1EEEvjllliPKaS4_Phl
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 152 registers, used 1 barriers, 16384 bytes smem
+ptxas info    : Compile time = 39.304 ms
+ptxas info    : Compiling entry function '_ZN8residuum5sm12043_GLOBAL__N__c70adc35_10_modgemm_cu_0eb619b914modgemm_kernelILi64ELi32ELi2ELi2ELb1EEEvjllliPKaS4_Phl' for 'sm_120'
+ptxas info    : Function properties for _ZN8residuum5sm12043_GLOBAL__N__c70adc35_10_modgemm_cu_0eb619b914modgemm_kernelILi64ELi32ELi2ELi2ELb1EEEvjllliPKaS4_Phl
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 96 registers, used 1 barriers, 12288 bytes smem
+ptxas info    : Compile time = 25.277 ms
+ptxas info    : Compiling entry function '_ZN8residuum5sm12043_GLOBAL__N__c70adc35_10_modgemm_cu_0eb619b914modgemm_kernelILi32ELi32ELi2ELi2ELb1EEEvjllliPKaS4_Phl' for 'sm_120'
+ptxas info    : Function properties for _ZN8residuum5sm12043_GLOBAL__N__c70adc35_10_modgemm_cu_0eb619b914modgemm_kernelILi32ELi32ELi2ELi2ELb1EEEvjllliPKaS4_Phl
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 96 registers, used 1 barriers, 8192 bytes smem
+ptxas info    : Compile time = 19.166 ms
+ptxas info    : Compiling entry function '_ZN8residuum5sm12043_GLOBAL__N__c70adc35_10_modgemm_cu_0eb619b922modgemm_128x128_kernelILb1ELb0EEEvjllliPKaS4_Phl' for 'sm_120'
+ptxas info    : Function properties for _ZN8residuum5sm12043_GLOBAL__N__c70adc35_10_modgemm_cu_0eb619b922modgemm_128x128_kernelILb1ELb0EEEvjllliPKaS4_Phl
+    320 bytes stack frame, 588 bytes spill stores, 420 bytes spill loads
+ptxas info    : Used 128 registers, used 1 barriers, 320 bytes cumulative stack size, 49152 bytes smem
+ptxas info    : Compile time = 77.130 ms
+ptxas info    : Compiling entry function '_ZN8residuum5sm12043_GLOBAL__N__c70adc35_10_modgemm_cu_0eb619b922modgemm_128x128_kernelILb1ELb1EEEvjllliPKaS4_Phl' for 'sm_120'
+ptxas info    : Function properties for _ZN8residuum5sm12043_GLOBAL__N__c70adc35_10_modgemm_cu_0eb619b922modgemm_128x128_kernelILb1ELb1EEEvjllliPKaS4_Phl
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 128 registers, used 1 barriers, 49152 bytes smem
+ptxas info    : Compile time = 65.519 ms
+ptxas info    : Compiling entry function '_ZN8residuum5sm12025modgemm_tn_128x128_kernelILb0EEEvNS0_13BatchModParamElllPKaS4_Phl' for 'sm_120'
+ptxas info    : Function properties for _ZN8residuum5sm12025modgemm_tn_128x128_kernelILb0EEEvNS0_13BatchModParamElllPKaS4_Phl
+    176 bytes stack frame, 344 bytes spill stores, 236 bytes spill loads
+ptxas info    : Used 128 registers, used 1 barriers, 176 bytes cumulative stack size, 49152 bytes smem
+ptxas info    : Compile time = 62.621 ms
+ptxas info    : Compiling entry function '_ZN8residuum5sm12025modgemm_tn_128x128_kernelILb1EEEvNS0_13BatchModParamElllPKaS4_Phl' for 'sm_120'
+ptxas info    : Function properties for _ZN8residuum5sm12025modgemm_tn_128x128_kernelILb1EEEvNS0_13BatchModParamElllPKaS4_Phl
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 128 registers, used 1 barriers, 49152 bytes smem
+ptxas info    : Compile time = 69.282 ms

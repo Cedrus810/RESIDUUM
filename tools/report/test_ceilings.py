@@ -43,7 +43,7 @@ class Ceilings(unittest.TestCase):
                 if r['moduli']:
                     mods=list(map(int,r['moduli'].split()))
                     self.assertEqual(math.lcm(*mods),math.prod(mods))
-                    self.assertLess(8*(max(mods)//2)**2,2**63)
+                    self.assertLess(int(r['kc'])*(max(mods)//2)**2,2**63)
 
 
 if __name__=='__main__':

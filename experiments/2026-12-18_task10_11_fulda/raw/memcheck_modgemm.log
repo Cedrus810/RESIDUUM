@@ -1,0 +1,3 @@
+========= COMPUTE-SANITIZER
+PASS memcheck 65x65x65 + modgemm_tn_batched (135 & 256)
+========= ERROR SUMMARY: 0 errors

@@ -91,9 +91,14 @@ void matrices() {
         }
         if (name == "exact")
           CHECK(d.exact_a[i] && d.exact_b[j] && c[index] == g[index]);
-        if (name == "uniform")
-          CHECK(std::max(c[index], g[index]) - std::min(c[index], g[index]) <=
-                1);
+        if (name == "uniform") {
+          auto key = [](uint64_t b) {
+            constexpr uint64_t sign = 1ull << 63;
+            return (b & sign) ? sign - (b & (sign - 1)) : sign + b;
+          };
+          uint64_t ka = key(c[index]), kb = key(g[index]);
+          CHECK((ka >= kb ? ka - kb : kb - ka) <= 1);
+        }
       }
     ++count;
   }

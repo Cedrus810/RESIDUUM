@@ -120,8 +120,11 @@ def exact_product(A, B):
 
 
 def ulp_distance(bits_a, bits_b):
-    """两个有限 binary64 位模式矩阵之间的 ULP 距离（按有序整数映射）。"""
+    """两个有限 binary64 位模式矩阵之间的 ULP 距离（无溢出 uint64 有序映射，+0 与 -0 距离为 0）。"""
+    sign = np.uint64(1 << 63)
+    mask = np.uint64((1 << 63) - 1)
     def key(b):
-        b = b.astype(np.int64)
-        return np.where(b < 0, np.int64(-2**63) - b, b)
-    return np.abs(key(bits_a) - key(bits_b))
+        b = np.asarray(b, dtype=np.uint64)
+        return np.where((b & sign) != 0, sign - (b & mask), sign + b)
+    ka, kb = key(bits_a), key(bits_b)
+    return np.where(ka >= kb, ka - kb, kb - ka)
