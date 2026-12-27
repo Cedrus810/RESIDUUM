@@ -1,6 +1,6 @@
 # RESIDUUM
 
-[中文](README.md) | [English](README.en.md) | **日本語**
+[English](README.md) | [中文](README.zh-CN.md) | **日本語**
 
 コンシューマー向け NVIDIA GPU 上で FP64 計算を高速化するライブラリ（開発中）。バージョン 0.0.0、API 未確定。ライセンス：[MIT](LICENSE)。
 
