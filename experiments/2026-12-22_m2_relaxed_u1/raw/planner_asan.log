@@ -1,0 +1,8 @@
+PASS certify soundness: 815 certified plans, 34 with fewer moduli thanks to |A||B|, 25 native, 938785 elements vs GMP, 0 counterexamples, 0 infinite outputs skipped
+PASS directed rounding: 200000 cases vs GMP
+PASS basis choice monotone in K and tolerance: 8280 selections
+  integers |x| <= 1000, K=64: s = 4
+PASS directed cases
+PASS |A||B| bound: digit widths, block-diagonal, truncated overlap
+PASS serialization: 1000 round trips, truncation, version
+PASS cache: 31 hits, 65 misses, always equal to a fresh search

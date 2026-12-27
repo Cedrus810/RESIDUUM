@@ -1,0 +1,7 @@
+PASS V0 golden (16 matrices)
+PASS V0 shapes (64 x uniform+ldc_pad & phi=4)
+PASS V0 edges (subnormal, near-overflow, K=140000, reject C untouched)
+PASS V1 golden (16 matrices)
+PASS V1 shapes (64 x uniform+ldc_pad & phi=4)
+PASS V1 edges (subnormal, near-overflow, K=140000, reject C untouched)
+ALL TASK 11 V0 + TASK 12 V1 TESTS PASSED

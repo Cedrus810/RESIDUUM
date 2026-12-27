@@ -1,0 +1,6 @@
+# markov n=4096 barrier=30 kT, 2^24 steps, elements 1.1e-34 to 4.5e-03, P(left minimum -> x>0) = 5.530039209376285e-12
+residuum_one_scale,5.530039e-12,-1.19e-11,-1.19e-11,0.0000%,0.0000%,1738.2,19xnative(reason 2) 2xs=15 1xs=16+outliers 1xs=18+outliers 1xs=23+outliers
+# markov n=4096 barrier=30 kT, 2^24 steps, elements 1.1e-34 to 4.5e-03, P(left minimum -> x>0) = 5.530039209376285e-12
+residuum_scaled4,5.530039e-12,-1.19e-11,-1.19e-11,0.0000%,0.0000%,1768.3,19xnative(reason 2) 2xs=15/1024 1xs=16/1024 1xs=18/1024 1xs=23/1024
+residuum_scaled8,5.530039e-12,-1.17e-11,-1.17e-11,0.0000%,0.0000%,1205.0,12xnative(reason 2) 2xs=15/512 1xs=16/512 1xs=18/512 5xs=22/512 2xs=23/512 1xs=24/512
+residuum_scaled16,5.530039e-12,-1.16e-11,-1.16e-11,0.0000%,0.0000%,1222.1,11xnative(reason 2) 2xs=15/256 1xs=16/256 6xs=18/256 1xs=19/256 1xs=21/256 2xs=23/256

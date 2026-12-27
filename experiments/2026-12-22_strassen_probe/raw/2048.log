@@ -1,0 +1,11 @@
+N=2048 s=16
+  classic        0.460 ms  [    0.458     0.460]  n=2170
+  pre4 A         0.078 ms  [    0.076     0.078]  n=12168
+  pre7 A         0.132 ms  [    0.131     0.134]  n=7290
+  pre4 B         0.077 ms  [    0.076     0.078]  n=12248
+  pre7 B         0.133 ms  [    0.131     0.134]  n=7288
+  7 half         0.528 ms  [    0.527     0.530]  n=1887
+  post4          0.082 ms  [    0.081     0.083]  n=11502
+  post7          0.112 ms  [    0.111     0.113]  n=8576
+  classic 597.9 TOPS, half 455.7 TOPS
+  products save -0.068 ms; separate passes: net -0.445 ms (-49.2%); fused estimate: net -0.208 ms (-31.2%); result same

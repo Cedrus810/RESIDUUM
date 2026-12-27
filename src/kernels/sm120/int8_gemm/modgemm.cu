@@ -1,5 +1,6 @@
 #include "modgemm.h"
 #include "arithmetic/rns/residue.h"
+#include "modgemm_tma.cuh"
 #include <cute/tensor.hpp>
 
 namespace residuum::sm120 {
@@ -9,10 +10,11 @@ using namespace cute;
 using namespace residuum::arith;
 
 // 16-byte XOR swizzle for K-major SMEM tiles of width BK = 64 bytes:
-// row r in [0..BM-1], col c in [0..63] -> offset = r*64 + (c ^ ((r & 3) << 4))
-// Bank-conflict-free for 16-byte (uint4) writes and ldmatrix.m8n8.b16 reads.
+// row r in [0..BM-1], col c in [0..63] -> offset = r*64 + (c ^ ((r>>1 & 3) << 4))
+// (the TMA 64-byte swizzle). The 8 rows of one ldmatrix.m8n8 block use 8
+// different 16-byte bank groups; with r & 3 rows r and r + 4 would collide.
 __device__ __forceinline__ int swizzle64(int r, int c) {
-  return r * 64 + (c ^ ((r & 3) << 4));
+  return r * 64 + (c ^ (((r >> 1) & 3) << 4));
 }
 
 // Load a BM x 64 tile of column-major A (M x K, stride (1, M)) into swizzled
@@ -122,11 +124,11 @@ modgemm_kernel(uint32_t p, int64_t m, int64_t n, int64_t k, int chunk_tiles,
   TiledMma tiled_mma;
   auto thr_mma = tiled_mma.get_slice(threadIdx.x);
 
-  // Build swizzled SMEM tensor layouts matching swizzle64(r, c) = r*64 + (c ^ ((r&3)<<4))
-  // Swizzle<2, 4, 2>: 2 bits at bit 4 (16B), shifted from bit 6 (row bits 0..1)
-  auto sA_layout = composition(Swizzle<2, 4, 2>{},
+  // Build swizzled SMEM tensor layouts matching swizzle64
+  // Swizzle<2, 4, 3>: 2 bits at bit 4 (16B), shifted from bit 7 (row bits 1..2)
+  auto sA_layout = composition(Swizzle<2, 4, 3>{},
                                Layout<Shape<Int<BM>, Int<BK>>, Stride<Int<BK>, _1>>{});
-  auto sB_layout = composition(Swizzle<2, 4, 2>{},
+  auto sB_layout = composition(Swizzle<2, 4, 3>{},
                                Layout<Shape<Int<BN>, Int<BK>>, Stride<Int<BK>, _1>>{});
 
   auto sA0 = make_tensor(make_smem_ptr(smem_a[0]), sA_layout);
@@ -571,6 +573,7 @@ struct BatchModParam {
   int s;
   uint32_t p[24];
   int chunk_tiles[24];
+  int batch = 1; // plane z belongs to modulus z / batch
 };
 
 // High-throughput 128x128x64 TN INT8 kernel:
@@ -586,13 +589,13 @@ modgemm_tn_128x128_kernel(BatchModParam bm_param, int64_t m, int64_t n,
                           uint8_t *__restrict__ Rp_all, int64_t ldr) {
   constexpr int BM = 128, BN = 128, BK = 64, Stages = 3, Threads = 256;
 
-  int l_mod = int(blockIdx.z);
+  int plane = int(blockIdx.z), l_mod = plane / bm_param.batch;
   uint32_t p = bm_param.p[l_mod];
   int chunk_tiles = bm_param.chunk_tiles[l_mod];
 
-  const int8_t *__restrict__ Ap = Ap_all + int64_t(l_mod) * m * k;
-  const int8_t *__restrict__ Bp = Bp_all + int64_t(l_mod) * k * n;
-  uint8_t *__restrict__ Rp = Rp_all + int64_t(l_mod) * ldr * n;
+  const int8_t *__restrict__ Ap = Ap_all + int64_t(plane) * m * k;
+  const int8_t *__restrict__ Bp = Bp_all + int64_t(plane) * k * n;
+  uint8_t *__restrict__ Rp = Rp_all + int64_t(plane) * ldr * n;
 
   // L2 CTA swizzle along M in groups of 8
   int grid_m = int((m + BM - 1) / BM);
@@ -863,15 +866,18 @@ modgemm_tn_128x128_kernel(BatchModParam bm_param, int64_t m, int64_t n,
   }
 }
 
-int modgemm_tn_batched(cudaStream_t s, int num_moduli, const uint32_t *moduli,
-                       const int *chunks, int64_t m, int64_t n, int64_t k,
-                       const int8_t *Ap_all, const int8_t *Bp_all,
-                       uint8_t *Rp_all, int64_t ldr) {
+int modgemm_tn_batched_cpasync(cudaStream_t s, int num_moduli,
+                               const uint32_t *moduli, const int *chunks,
+                               int64_t m, int64_t n, int64_t k,
+                               const int8_t *Ap_all, const int8_t *Bp_all,
+                               uint8_t *Rp_all, int64_t ldr, int batch) {
   if (num_moduli < 1 || num_moduli > 24 || !moduli || !chunks || m <= 0 ||
-      n <= 0 || k <= 0 || ldr < m || !Ap_all || !Bp_all || !Rp_all)
+      n <= 0 || k <= 0 || ldr < m || !Ap_all || !Bp_all || !Rp_all ||
+      batch < 1 || batch > 65535 / num_moduli)
     return 1;
   BatchModParam bm{};
   bm.s = num_moduli;
+  bm.batch = batch;
   bool all_single = true;
   for (int l = 0; l < num_moduli; ++l) {
     if (moduli[l] < 3 || moduli[l] > 255 || chunks[l] <= 0 ||
@@ -887,7 +893,7 @@ int modgemm_tn_batched(cudaStream_t s, int num_moduli, const uint32_t *moduli,
   if (gx > INT32_MAX || gy > 65535)
     return 1;
   dim3 grid(static_cast<unsigned>(gx), static_cast<unsigned>(gy),
-            static_cast<unsigned>(num_moduli));
+            static_cast<unsigned>(num_moduli * batch));
   dim3 block(256);
   if (all_single) {
     modgemm_tn_128x128_kernel<true>
@@ -897,6 +903,76 @@ int modgemm_tn_batched(cudaStream_t s, int num_moduli, const uint32_t *moduli,
         <<<grid, block, 0, s>>>(bm, m, n, k, Ap_all, Bp_all, Rp_all, ldr);
   }
   return cudaGetLastError() == cudaSuccess ? 0 : 2;
+}
+
+namespace {
+using namespace tma;
+// Returns 0 = launched, 1 = shape / alignment not supported (nothing launched),
+// 2 = CUDA error.
+int launch_tma(cudaStream_t s, int num, int batch, const uint32_t *moduli,
+                  const int *chunks, int64_t m, int64_t n, int64_t k,
+                  const int8_t *A, const int8_t *B, uint8_t *R, int64_t ldr) {
+  const auto addr = reinterpret_cast<uintptr_t>(A) | reinterpret_cast<uintptr_t>(B);
+  if (batch < 1 || batch > 65535 / num || !available())
+    return 1;
+  const int planes = num * batch;
+  if (k % 16 || addr % 16 || k > INT32_MAX - BK || m > INT32_MAX / planes - BM ||
+      n > INT32_MAX / planes - BN)
+    return 1;
+  Moduli mod{};
+  mod.batch = batch;
+  mod.group = forced_group ? forced_group : kGroupM;
+  bool single = true;
+  for (int l = 0; l < num; ++l) {
+    mod.p[l] = moduli[l];
+    // One tile below the safe chunk: K R^2 + 2R stays below 2^31 because
+    // 2R <= 128 R^2 (the carried residue is at most p - 1 = 2R).
+    mod.chunk_tiles[l] = chunks[l] / BK - 1;
+    if (k > chunks[l]) {
+      single = false;
+      if (mod.chunk_tiles[l] < 1)
+        return 1;
+    }
+  }
+  if (!single)
+    for (int l = 0; l < num; ++l)
+      if (mod.chunk_tiles[l] < 1)
+        return 1;
+  const int rows = block_rows(m, n, planes, 1.10);
+  const int64_t gx = (m + rows - 1) / rows, gy = (n + BN - 1) / BN;
+  CUtensorMap map_a, map_b;
+  if (gy > 65535 || gx * gy > INT32_MAX || !encode_map(&map_a, A, m * planes, k, rows) ||
+      !encode_map(&map_b, B, n * planes, k, BN))
+    return 1;
+  auto *fn = rows == 128 ? (single ? kernel<kOneChunk, NoSink, 128> : kernel<kChunks, NoSink, 128>)
+                         : (single ? kernel<kOneChunk> : kernel<kChunks>);
+  return launch_dynamic(fn, smem_bytes(rows), [&] {
+    fn<<<dim3(unsigned(gx), unsigned(gy), unsigned(planes)), rows, smem_bytes(rows), s>>>(
+        mod, map_a, map_b, int(m), int(n), int(k), R, ldr, NoSink{});
+  });
+}
+} // namespace
+
+int modgemm_tn_batched(cudaStream_t s, int num_moduli, const uint32_t *moduli,
+                       const int *chunks, int64_t m, int64_t n, int64_t k,
+                       const int8_t *Ap_all, const int8_t *Bp_all,
+                       uint8_t *Rp_all, int64_t ldr, int batch) {
+  // 128 x 128 blocks waste less on short M; the TMA kernel needs K % 16 == 0.
+  if (m > 128 && n > 0 && k > 0 && ldr >= m && num_moduli >= 1 &&
+      num_moduli <= 24 && moduli && chunks && Ap_all && Bp_all && Rp_all) {
+    bool valid = true;
+    for (int l = 0; l < num_moduli; ++l)
+      valid = valid && moduli[l] >= 3 && moduli[l] <= 255 && chunks[l] > 0 &&
+              chunks[l] % 64 == 0;
+    if (valid) {
+      int rc = launch_tma(s, num_moduli, batch, moduli, chunks, m, n, k, Ap_all,
+                           Bp_all, Rp_all, ldr);
+      if (rc != 1)
+        return rc;
+    }
+  }
+  return modgemm_tn_batched_cpasync(s, num_moduli, moduli, chunks, m, n, k,
+                                    Ap_all, Bp_all, Rp_all, ldr, batch);
 }
 
 int modgemm_tn(cudaStream_t s, const ModGemmConfig &cfg, uint32_t p, int64_t m,

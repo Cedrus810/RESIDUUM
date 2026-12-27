@@ -1,0 +1,5 @@
+data 0: path 3 s=16 strassen=1 windows=0
+data 1: path 3 s=20 strassen=1 windows=2
+data 0: 7943 calls, median 31.999 ms, first tenth 31.065, last tenth 32.115, max 32.590
+data 1: 7943 calls, median 42.732 ms, first tenth 41.549, last tenth 42.813, max 43.519
+15886 calls in 600 s, 79 output checks, 0 different, free memory changed by 0 bytes

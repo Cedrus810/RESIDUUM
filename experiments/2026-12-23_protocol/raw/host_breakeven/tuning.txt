@@ -1,0 +1,8 @@
+residuum-host-tuning 1
+device NVIDIA GeForce RTX 5090
+version 0.0.0
+cpu Intel(R) Core(TM) Ultra 9 285K
+threads 24
+blas libscipy_openblas.so
+gpu_ms 0.0677747 3.95698e-07 5.78811e-07 5.92268e-11 4.31717e-07
+cpu_ms 0.0322867 2.1653e-09

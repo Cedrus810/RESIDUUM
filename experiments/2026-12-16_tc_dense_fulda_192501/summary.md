@@ -18,4 +18,4 @@ RTX 5090，驱动 615.71.09，CUDA 13.4.92，sm_120a。运行 `bash tools/finger
 - 48 个越界样本的绝对值预算均为 2²⁴+1。24 个同号和无法由 FP32 精确表示，24 个消去和仍精确。两类均与精确总和的一次 RNE 对齐。这些结果不推翻前次奇数尾数平局的反例。
 - 推论限于当前硬件、输入可表示且乘积为整数的观测域。W=24 可以保留为 ADR-0010 的候选值。任意输入、长链、对齐截断和编译器变化仍需证明或限制。MXFP4 不纳入精确域。GradedTail 暂按每次舍入 1 ulp、绝对误差累加考虑，仍须单独覆盖对齐、上下溢及块缩放误差。
 
-[原始输入](inputs.bin) · [原始输出](answers.bin) · [逐例 CSV](dense.csv) · [分组统计](dense_summary.json) · [运行记录](run.log) · [memcheck](memcheck.log)
+[原始输入](../OMITTED.md) · [原始输出](../OMITTED.md) · [逐例 CSV](../OMITTED.md) · [分组统计](dense_summary.json) · [运行记录](run.log) · [memcheck](memcheck.log)

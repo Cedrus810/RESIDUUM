@@ -1,0 +1,8 @@
+========= COMPUTE-SANITIZER
+PASS GPU |A||B| bound == host specification (44 products)
+PASS contract mode bit-identical to the CPU reference: 24 V0, 24 V1; 1 rejected with C unchanged; 0 split; cache 29 hits
+  bases: s2 x6 s11 x4 s12 x12 s13 x2 s14 x6 s15 x14 s16 x2 s18 x2
+PASS outlier split bit-identical to the host reference: 8 problems (0 also in blocks), 0 of 8 not provable
+PASS workspace / tolerance / non-finite rejections leave C unchanged
+ALL TASK 18 GPU TESTS PASSED
+========= ERROR SUMMARY: 0 errors

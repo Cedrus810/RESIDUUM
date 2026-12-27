@@ -1,0 +1,7 @@
+native@cutensor:  python -B benchmarks/application/df_scf.py 16 mp2 def2-tzvpp
+16 H2O, mp2/def2-tzvpp, 944 AOs, contraction by cuTENSOR
+first: SCF E = -1216.869949766122 Ha, 11 cycles, 6.87 s
+first: MP2 correlation = -4.546974053683 Ha, 10.89 s
+second: SCF E = -1216.869949766121 Ha, 11 cycles, 6.53 s
+second: MP2 correlation = -4.546974053683 Ha, 10.88 s
+status rc=0 peak_mib=26866

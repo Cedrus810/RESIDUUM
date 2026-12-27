@@ -14,7 +14,7 @@
 2026-12-16T16:25:30.478649+09:00 -- Detecting CXX compile features - done
 2026-12-16T16:25:30.912516+09:00 -- Configuring done (13.6s)
 2026-12-16T16:25:43.364195+09:00 -- Generating done (12.0s)
-2026-12-16T16:25:43.687565+09:00 -- Build files have been written to: /home/ruigengji/RESIDUUM/build/cpu-181
+2026-12-16T16:25:43.687565+09:00 -- Build files have been written to: /path/to/residuum/build/cpu-181
 2026-12-16T16:25:43.697416+09:00 cmake --build --preset cpu-181 --clean-first
 2026-12-16T16:25:44.826346+09:00 [ 20%] Building C object CMakeFiles/version.dir/tests/common/version.c.o
 2026-12-16T16:25:44.826478+09:00 [ 20%] Building CXX object CMakeFiles/residuum_reference.dir/src/arithmetic/reference/gemm_ref.cpp.o
@@ -38,7 +38,7 @@
 2026-12-16T16:25:56.423930+09:00 [100%] Linking CXX executable gemm_ref
 2026-12-16T16:25:57.684213+09:00 [100%] Built target gemm_ref
 2026-12-16T16:25:58.441303+09:00 ctest --preset cpu-181 -L unit
-2026-12-16T16:25:58.520403+09:00 Test project /home/ruigengji/RESIDUUM/build/cpu-181
+2026-12-16T16:25:58.520403+09:00 Test project /path/to/residuum/build/cpu-181
 2026-12-16T16:25:58.592787+09:00     Start 1: version
 2026-12-16T16:25:58.740302+09:00 1/5 Test #1: version ..........................   Passed    0.14 sec
 2026-12-16T16:25:59.452208+09:00     Start 2: binary64
@@ -73,47 +73,47 @@
 2026-12-16T16:26:12.226482+09:00 cmake --preset compile-only-sm89-sm86
 2026-12-16T16:26:12.528239+09:00 -- Configuring done (0.1s)
 2026-12-16T16:26:17.051807+09:00 -- Generating done (4.3s)
-2026-12-16T16:26:17.553326+09:00 -- Build files have been written to: /home/ruigengji/RESIDUUM/build/compile-only-sm89-sm86
+2026-12-16T16:26:17.553326+09:00 -- Build files have been written to: /path/to/residuum/build/compile-only-sm89-sm86
 2026-12-16T16:26:17.559191+09:00 cmake --build --preset compile-only-sm89-sm86 --clean-first --verbose
-2026-12-16T16:26:17.599979+09:00 Change Dir: '/home/ruigengji/RESIDUUM/build/compile-only-sm89-sm86'
+2026-12-16T16:26:17.599979+09:00 Change Dir: '/path/to/residuum/build/compile-only-sm89-sm86'
 2026-12-16T16:26:17.600077+09:00 
 2026-12-16T16:26:17.600114+09:00 Run Clean Command: /usr/bin/cmake -E env VERBOSE=1 /usr/bin/make -f Makefile clean
 2026-12-16T16:26:17.617740+09:00 /usr/bin/make  -f CMakeFiles/Makefile2 clean
-2026-12-16T16:26:17.622444+09:00 make[1]: Entering directory '/home/ruigengji/RESIDUUM/build/compile-only-sm89-sm86'
+2026-12-16T16:26:17.622444+09:00 make[1]: Entering directory '/path/to/residuum/build/compile-only-sm89-sm86'
 2026-12-16T16:26:17.622577+09:00 /usr/bin/make  -f CMakeFiles/residuum_reference.dir/build.make CMakeFiles/residuum_reference.dir/clean
-2026-12-16T16:26:17.697996+09:00 make[2]: Entering directory '/home/ruigengji/RESIDUUM/build/compile-only-sm89-sm86'
+2026-12-16T16:26:17.697996+09:00 make[2]: Entering directory '/path/to/residuum/build/compile-only-sm89-sm86'
 2026-12-16T16:26:17.698110+09:00 /usr/bin/cmake -P CMakeFiles/residuum_reference.dir/cmake_clean.cmake
-2026-12-16T16:26:17.780920+09:00 make[2]: Leaving directory '/home/ruigengji/RESIDUUM/build/compile-only-sm89-sm86'
+2026-12-16T16:26:17.780920+09:00 make[2]: Leaving directory '/path/to/residuum/build/compile-only-sm89-sm86'
 2026-12-16T16:26:17.781750+09:00 /usr/bin/make  -f CMakeFiles/device_check.dir/build.make CMakeFiles/device_check.dir/clean
-2026-12-16T16:26:17.797409+09:00 make[2]: Entering directory '/home/ruigengji/RESIDUUM/build/compile-only-sm89-sm86'
+2026-12-16T16:26:17.797409+09:00 make[2]: Entering directory '/path/to/residuum/build/compile-only-sm89-sm86'
 2026-12-16T16:26:17.797493+09:00 /usr/bin/cmake -P CMakeFiles/device_check.dir/cmake_clean.cmake
-2026-12-16T16:26:17.899333+09:00 make[2]: Leaving directory '/home/ruigengji/RESIDUUM/build/compile-only-sm89-sm86'
+2026-12-16T16:26:17.899333+09:00 make[2]: Leaving directory '/path/to/residuum/build/compile-only-sm89-sm86'
 2026-12-16T16:26:17.899779+09:00 /usr/bin/make  -f CMakeFiles/version.dir/build.make CMakeFiles/version.dir/clean
-2026-12-16T16:26:17.948339+09:00 make[2]: Entering directory '/home/ruigengji/RESIDUUM/build/compile-only-sm89-sm86'
+2026-12-16T16:26:17.948339+09:00 make[2]: Entering directory '/path/to/residuum/build/compile-only-sm89-sm86'
 2026-12-16T16:26:17.948425+09:00 /usr/bin/cmake -P CMakeFiles/version.dir/cmake_clean.cmake
-2026-12-16T16:26:18.006290+09:00 make[2]: Leaving directory '/home/ruigengji/RESIDUUM/build/compile-only-sm89-sm86'
-2026-12-16T16:26:18.006842+09:00 make[1]: Leaving directory '/home/ruigengji/RESIDUUM/build/compile-only-sm89-sm86'
+2026-12-16T16:26:18.006290+09:00 make[2]: Leaving directory '/path/to/residuum/build/compile-only-sm89-sm86'
+2026-12-16T16:26:18.006842+09:00 make[1]: Leaving directory '/path/to/residuum/build/compile-only-sm89-sm86'
 2026-12-16T16:26:18.010767+09:00 
 2026-12-16T16:26:18.010883+09:00 Run Build Command(s): /usr/bin/cmake -E env VERBOSE=1 /usr/bin/make -f Makefile device_check
-2026-12-16T16:26:18.046901+09:00 /usr/bin/cmake -S/home/ruigengji/RESIDUUM -B/home/ruigengji/RESIDUUM/build/compile-only-sm89-sm86 --check-build-system CMakeFiles/Makefile.cmake 0
+2026-12-16T16:26:18.046901+09:00 /usr/bin/cmake -S/path/to/residuum -B/path/to/residuum/build/compile-only-sm89-sm86 --check-build-system CMakeFiles/Makefile.cmake 0
 2026-12-16T16:26:18.110216+09:00 /usr/bin/make  -f CMakeFiles/Makefile2 device_check
-2026-12-16T16:26:18.187306+09:00 make[1]: Entering directory '/home/ruigengji/RESIDUUM/build/compile-only-sm89-sm86'
-2026-12-16T16:26:18.187418+09:00 /usr/bin/cmake -S/home/ruigengji/RESIDUUM -B/home/ruigengji/RESIDUUM/build/compile-only-sm89-sm86 --check-build-system CMakeFiles/Makefile.cmake 0
-2026-12-16T16:26:18.203674+09:00 /usr/bin/cmake -E cmake_progress_start /home/ruigengji/RESIDUUM/build/compile-only-sm89-sm86/CMakeFiles 1
+2026-12-16T16:26:18.187306+09:00 make[1]: Entering directory '/path/to/residuum/build/compile-only-sm89-sm86'
+2026-12-16T16:26:18.187418+09:00 /usr/bin/cmake -S/path/to/residuum -B/path/to/residuum/build/compile-only-sm89-sm86 --check-build-system CMakeFiles/Makefile.cmake 0
+2026-12-16T16:26:18.203674+09:00 /usr/bin/cmake -E cmake_progress_start /path/to/residuum/build/compile-only-sm89-sm86/CMakeFiles 1
 2026-12-16T16:26:18.365379+09:00 /usr/bin/make  -f CMakeFiles/Makefile2 CMakeFiles/device_check.dir/all
-2026-12-16T16:26:18.369155+09:00 make[2]: Entering directory '/home/ruigengji/RESIDUUM/build/compile-only-sm89-sm86'
+2026-12-16T16:26:18.369155+09:00 make[2]: Entering directory '/path/to/residuum/build/compile-only-sm89-sm86'
 2026-12-16T16:26:18.369280+09:00 /usr/bin/make  -f CMakeFiles/device_check.dir/build.make CMakeFiles/device_check.dir/depend
-2026-12-16T16:26:18.398912+09:00 make[3]: Entering directory '/home/ruigengji/RESIDUUM/build/compile-only-sm89-sm86'
-2026-12-16T16:26:18.399009+09:00 cd /home/ruigengji/RESIDUUM/build/compile-only-sm89-sm86 && /usr/bin/cmake -E cmake_depends "Unix Makefiles" /home/ruigengji/RESIDUUM /home/ruigengji/RESIDUUM /home/ruigengji/RESIDUUM/build/compile-only-sm89-sm86 /home/ruigengji/RESIDUUM/build/compile-only-sm89-sm86 /home/ruigengji/RESIDUUM/build/compile-only-sm89-sm86/CMakeFiles/device_check.dir/DependInfo.cmake "--color=" device_check
-2026-12-16T16:26:18.415111+09:00 make[3]: Leaving directory '/home/ruigengji/RESIDUUM/build/compile-only-sm89-sm86'
+2026-12-16T16:26:18.398912+09:00 make[3]: Entering directory '/path/to/residuum/build/compile-only-sm89-sm86'
+2026-12-16T16:26:18.399009+09:00 cd /path/to/residuum/build/compile-only-sm89-sm86 && /usr/bin/cmake -E cmake_depends "Unix Makefiles" /path/to/residuum /path/to/residuum /path/to/residuum/build/compile-only-sm89-sm86 /path/to/residuum/build/compile-only-sm89-sm86 /path/to/residuum/build/compile-only-sm89-sm86/CMakeFiles/device_check.dir/DependInfo.cmake "--color=" device_check
+2026-12-16T16:26:18.415111+09:00 make[3]: Leaving directory '/path/to/residuum/build/compile-only-sm89-sm86'
 2026-12-16T16:26:18.415665+09:00 /usr/bin/make  -f CMakeFiles/device_check.dir/build.make CMakeFiles/device_check.dir/build
-2026-12-16T16:26:18.418781+09:00 make[3]: Entering directory '/home/ruigengji/RESIDUUM/build/compile-only-sm89-sm86'
+2026-12-16T16:26:18.418781+09:00 make[3]: Entering directory '/path/to/residuum/build/compile-only-sm89-sm86'
 2026-12-16T16:26:18.543282+09:00 [100%] Building CUDA object CMakeFiles/device_check.dir/tests/common/device_check.cu.o
-2026-12-16T16:26:18.544548+09:00 /opt/cuda/bin/nvcc -forward-unknown-to-host-compiler  --options-file CMakeFiles/device_check.dir/includes_CUDA.rsp -O3 -DNDEBUG -std=c++20 "--generate-code=arch=compute_89,code=[compute_89,sm_89]" "--generate-code=arch=compute_86,code=[compute_86,sm_86]" "--generate-code=arch=compute_120,code=[compute_120,sm_120]" -MD -MT CMakeFiles/device_check.dir/tests/common/device_check.cu.o -MF CMakeFiles/device_check.dir/tests/common/device_check.cu.o.d -x cu -c /home/ruigengji/RESIDUUM/tests/common/device_check.cu -o CMakeFiles/device_check.dir/tests/common/device_check.cu.o
-2026-12-16T16:26:21.629447+09:00 make[3]: Leaving directory '/home/ruigengji/RESIDUUM/build/compile-only-sm89-sm86'
+2026-12-16T16:26:18.544548+09:00 /opt/cuda/bin/nvcc -forward-unknown-to-host-compiler  --options-file CMakeFiles/device_check.dir/includes_CUDA.rsp -O3 -DNDEBUG -std=c++20 "--generate-code=arch=compute_89,code=[compute_89,sm_89]" "--generate-code=arch=compute_86,code=[compute_86,sm_86]" "--generate-code=arch=compute_120,code=[compute_120,sm_120]" -MD -MT CMakeFiles/device_check.dir/tests/common/device_check.cu.o -MF CMakeFiles/device_check.dir/tests/common/device_check.cu.o.d -x cu -c /path/to/residuum/tests/common/device_check.cu -o CMakeFiles/device_check.dir/tests/common/device_check.cu.o
+2026-12-16T16:26:21.629447+09:00 make[3]: Leaving directory '/path/to/residuum/build/compile-only-sm89-sm86'
 2026-12-16T16:26:21.814298+09:00 [100%] Built target device_check
-2026-12-16T16:26:21.815799+09:00 make[2]: Leaving directory '/home/ruigengji/RESIDUUM/build/compile-only-sm89-sm86'
-2026-12-16T16:26:21.816491+09:00 /usr/bin/cmake -E cmake_progress_start /home/ruigengji/RESIDUUM/build/compile-only-sm89-sm86/CMakeFiles 0
-2026-12-16T16:26:21.982145+09:00 make[1]: Leaving directory '/home/ruigengji/RESIDUUM/build/compile-only-sm89-sm86'
+2026-12-16T16:26:21.815799+09:00 make[2]: Leaving directory '/path/to/residuum/build/compile-only-sm89-sm86'
+2026-12-16T16:26:21.816491+09:00 /usr/bin/cmake -E cmake_progress_start /path/to/residuum/build/compile-only-sm89-sm86/CMakeFiles 0
+2026-12-16T16:26:21.982145+09:00 make[1]: Leaving directory '/path/to/residuum/build/compile-only-sm89-sm86'
 2026-12-16T16:26:21.985701+09:00 
 2026-12-16T16:26:21.988052+09:00 END passed 71.99s

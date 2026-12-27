@@ -1,0 +1,26 @@
+n=2048 uniform
+fixed, no native               0.802 ms, sync     0.799 ms, +0.3% time
+  prepared: s=16 q=56, 64 MiB each
+prepared A                     0.663 ms, sync     0.800 ms, -17.1% time
+prepared A and B               0.553 ms, sync     0.811 ms, -31.8% time
+n=4096 uniform
+fixed, no native               4.729 ms, sync     4.573 ms, +3.4% time
+  prepared: s=16 q=55, 256 MiB each
+prepared A                     4.194 ms, sync     4.682 ms, -10.4% time
+prepared A and B               3.744 ms, sync     4.695 ms, -20.2% time
+n=4096 normal
+fixed, no native               5.473 ms, sync     5.340 ms, +2.5% time
+  prepared: s=17 q=59, 272 MiB each
+prepared A                     4.929 ms, sync     5.444 ms, -9.5% time
+prepared A and B               4.447 ms, sync     5.454 ms, -18.5% time
+n=8192 uniform
+fixed, no native              31.365 ms, sync    30.733 ms, +2.1% time
+  prepared: s=16 q=55, 1024 MiB each
+prepared A                    29.077 ms, sync    31.344 ms, -7.2% time
+GPU shared, timing repeated
+GPU shared, timing repeated
+n=8192 normal
+fixed, no native              35.598 ms, sync    34.889 ms, +2.0% time
+  prepared: s=17 q=59, 1088 MiB each
+prepared A                    33.154 ms, sync    35.209 ms, -5.8% time
+prepared A and B              31.456 ms, sync    35.404 ms, -11.2% time

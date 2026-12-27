@@ -1,0 +1,56 @@
+ptxas info    : 0 bytes gmem
+ptxas info    : Compiling entry function '_ZN8residuum5sm1208strassen10crt_kernelILi7ELi2EEEvNS_5basis5TableENS_5arith11CrtQuotientEllllPKhPKiSA_PmlNS5_8EpilogueE' for 'sm_120'
+ptxas info    : Function properties for _ZN8residuum5sm1208strassen10crt_kernelILi7ELi2EEEvNS_5basis5TableENS_5arith11CrtQuotientEllllPKhPKiSA_PmlNS5_8EpilogueE
+    112 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 114 registers, used 0 barriers, 112 bytes cumulative stack size
+ptxas info    : Compile time = 54.014 ms
+ptxas info    : Compiling entry function '_ZN8residuum5sm1208strassen10crt_kernelILi7ELi1EEEvNS_5basis5TableENS_5arith11CrtQuotientEllllPKhPKiSA_PmlNS5_8EpilogueE' for 'sm_120'
+ptxas info    : Function properties for _ZN8residuum5sm1208strassen10crt_kernelILi7ELi1EEEvNS_5basis5TableENS_5arith11CrtQuotientEllllPKhPKiSA_PmlNS5_8EpilogueE
+    112 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 114 registers, used 0 barriers, 112 bytes cumulative stack size
+ptxas info    : Compile time = 51.951 ms
+ptxas info    : Compiling entry function '_ZN8residuum5sm1208strassen10crt_kernelILi7ELi0EEEvNS_5basis5TableENS_5arith11CrtQuotientEllllPKhPKiSA_PmlNS5_8EpilogueE' for 'sm_120'
+ptxas info    : Function properties for _ZN8residuum5sm1208strassen10crt_kernelILi7ELi0EEEvNS_5basis5TableENS_5arith11CrtQuotientEllllPKhPKiSA_PmlNS5_8EpilogueE
+    112 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 114 registers, used 0 barriers, 112 bytes cumulative stack size
+ptxas info    : Compile time = 51.584 ms
+ptxas info    : Compiling entry function '_ZN8residuum5sm1208strassen10crt_kernelILi6ELi2EEEvNS_5basis5TableENS_5arith11CrtQuotientEllllPKhPKiSA_PmlNS5_8EpilogueE' for 'sm_120'
+ptxas info    : Function properties for _ZN8residuum5sm1208strassen10crt_kernelILi6ELi2EEEvNS_5basis5TableENS_5arith11CrtQuotientEllllPKhPKiSA_PmlNS5_8EpilogueE
+    112 bytes stack frame, 8 bytes spill stores, 8 bytes spill loads
+ptxas info    : Used 80 registers, used 0 barriers, 112 bytes cumulative stack size
+ptxas info    : Compile time = 49.985 ms
+ptxas info    : Compiling entry function '_ZN8residuum5sm1208strassen10crt_kernelILi6ELi1EEEvNS_5basis5TableENS_5arith11CrtQuotientEllllPKhPKiSA_PmlNS5_8EpilogueE' for 'sm_120'
+ptxas info    : Function properties for _ZN8residuum5sm1208strassen10crt_kernelILi6ELi1EEEvNS_5basis5TableENS_5arith11CrtQuotientEllllPKhPKiSA_PmlNS5_8EpilogueE
+    112 bytes stack frame, 8 bytes spill stores, 8 bytes spill loads
+ptxas info    : Used 80 registers, used 0 barriers, 112 bytes cumulative stack size
+ptxas info    : Compile time = 49.683 ms
+ptxas info    : Compiling entry function '_ZN8residuum5sm1208strassen10crt_kernelILi6ELi0EEEvNS_5basis5TableENS_5arith11CrtQuotientEllllPKhPKiSA_PmlNS5_8EpilogueE' for 'sm_120'
+ptxas info    : Function properties for _ZN8residuum5sm1208strassen10crt_kernelILi6ELi0EEEvNS_5basis5TableENS_5arith11CrtQuotientEllllPKhPKiSA_PmlNS5_8EpilogueE
+    112 bytes stack frame, 8 bytes spill stores, 8 bytes spill loads
+ptxas info    : Used 80 registers, used 0 barriers, 112 bytes cumulative stack size
+ptxas info    : Compile time = 48.321 ms
+ptxas info    : Compiling entry function '_ZN8residuum5sm1208strassen10crt_kernelILi5ELi2EEEvNS_5basis5TableENS_5arith11CrtQuotientEllllPKhPKiSA_PmlNS5_8EpilogueE' for 'sm_120'
+ptxas info    : Function properties for _ZN8residuum5sm1208strassen10crt_kernelILi5ELi2EEEvNS_5basis5TableENS_5arith11CrtQuotientEllllPKhPKiSA_PmlNS5_8EpilogueE
+    80 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 66 registers, used 0 barriers, 80 bytes cumulative stack size
+ptxas info    : Compile time = 43.785 ms
+ptxas info    : Compiling entry function '_ZN8residuum5sm1208strassen10crt_kernelILi5ELi1EEEvNS_5basis5TableENS_5arith11CrtQuotientEllllPKhPKiSA_PmlNS5_8EpilogueE' for 'sm_120'
+ptxas info    : Function properties for _ZN8residuum5sm1208strassen10crt_kernelILi5ELi1EEEvNS_5basis5TableENS_5arith11CrtQuotientEllllPKhPKiSA_PmlNS5_8EpilogueE
+    80 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 66 registers, used 0 barriers, 80 bytes cumulative stack size
+ptxas info    : Compile time = 44.147 ms
+ptxas info    : Compiling entry function '_ZN8residuum5sm1208strassen10crt_kernelILi5ELi0EEEvNS_5basis5TableENS_5arith11CrtQuotientEllllPKhPKiSA_PmlNS5_8EpilogueE' for 'sm_120'
+ptxas info    : Function properties for _ZN8residuum5sm1208strassen10crt_kernelILi5ELi0EEEvNS_5basis5TableENS_5arith11CrtQuotientEllllPKhPKiSA_PmlNS5_8EpilogueE
+    80 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 66 registers, used 0 barriers, 80 bytes cumulative stack size
+ptxas info    : Compile time = 43.484 ms
+ptxas info    : Compiling entry function '_ZN8residuum5sm1208strassen17encode_transposedENS1_6EncodeE' for 'sm_120'
+ptxas info    : Function properties for _ZN8residuum5sm1208strassen17encode_transposedENS1_6EncodeE
+    8 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 90 registers, used 1 barriers, 8 bytes cumulative stack size, 33792 bytes smem
+ptxas info    : Compile time = 61.979 ms
+ptxas info    : Compiling entry function '_ZN8residuum5sm1208strassen13encode_directENS1_6EncodeE' for 'sm_120'
+ptxas info    : Function properties for _ZN8residuum5sm1208strassen13encode_directENS1_6EncodeE
+    8 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 64 registers, used 0 barriers, 8 bytes cumulative stack size
+ptxas info    : Compile time = 16.020 ms

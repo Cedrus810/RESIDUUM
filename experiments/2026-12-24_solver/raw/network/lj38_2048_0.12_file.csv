@@ -1,0 +1,10 @@
+# network nets/lj38_2048_0.12_file.txt n=2048, t = 8.664e+09, 2^40 steps, elements 1.1e-11 to 5.1e-01, P = 4.866583803387592e-01
+method,p,p_error,worst_p_error,at_squaring,not_positive,wrong_by_1e-6,ms,plans
+native,4.866584e-01,2.62e-14,4.55e-14,33,0.0000%,0.0000%,476.5,
+residuum,4.866584e-01,-4.44e-15,1.30e-14,10,0.0000%,0.0000%,215.5,12xnative(reason 2) 6xs=20 1xs=20+outliers 5xs=21 2xs=21+outliers 3xs=22 2xs=22+outliers 1xs=23 3xs=23+outliers 1xs=24 4xs=24+outliers
+cublas_emulated,4.866584e-01,4.88e-15,2.42e-14,25,0.0000%,0.0000%,218.9,
+residuum_one_scale,4.866584e-01,-4.44e-15,1.30e-14,10,0.0000%,0.0000%,204.7,12xnative(reason 2) 6xs=20 1xs=20+outliers 5xs=21 2xs=21+outliers 3xs=22 2xs=22+outliers 1xs=23 3xs=23+outliers 1xs=24 4xs=24+outliers
+gemmul8_int8_15_fast,4.866492e-01,-1.89e-05,2.70e-03,3,0.0000%,99.9512%,39.9,
+gemmul8_int8_17_fast,4.866582e-01,-4.29e-07,7.77e-05,3,0.0000%,0.0000%,43.2,
+gemmul8_int8_20_fast,4.866584e-01,-4.31e-10,6.30e-08,3,0.0000%,0.0000%,48.2,
+gemmul8_fp8_15_fast,4.866584e-01,-2.33e-10,3.54e-08,3,0.0000%,0.0000%,108.5,

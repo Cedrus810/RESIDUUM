@@ -1,0 +1,4 @@
+{
+  global: residuum_*;
+  local: *;
+};

@@ -1,0 +1,9 @@
+========= COMPUTE-SANITIZER
+PASS struct_size: shorter, equal, longer with zero and nonzero tail; canaries
+PASS alpha/beta table: host and device scalars, ordinary and fixed plan (132 calls)
+PASS errors: C unchanged when unsatisfiable, 13 bad positions, handle usable after each
+PASS prepared operands
+PASS graph capture with a fixed plan: 2 x 10 replays, device scalars changed in between; ordinary calls refused
+PASS tuning file: small problems go native, wrong files are refused
+ALL TASK 21 TESTS PASSED
+========= ERROR SUMMARY: 0 errors

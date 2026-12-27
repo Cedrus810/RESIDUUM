@@ -1,0 +1,11 @@
+method              products  beyond contract  and beyond native  failed  worst ratio
+cublas_emulated           64                2                  0       0        1.195
+cublas_native             64               64                  0       0        19.18
+gemmul8_int8_14           64               64                 60       0    9.515e+04
+gemmul8_int8_15           64               60                 46       0         6244
+gemmul8_int8_16           64               42                 22       0        507.2
+gemmul8_int8_17           64               17                  7       0        29.75
+gemmul8_int8_18           64                5                  0       0         2.68
+gemmul8_int8_19           64                0                  0       0       0.4856
+gemmul8_int8_20           64                0                  0       0       0.4856
+residuum                  64                0                  0       0       0.4856

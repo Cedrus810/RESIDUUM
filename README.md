@@ -1,12 +1,70 @@
 # RESIDUUM
 
-项目长期维护遵循[兼容边界与变更验证决策](docs/adr/0005-long-term-infrastructure.md)。
+在消费级 NVIDIA GPU 上加速 FP64 计算，施工中。版本 0.0.0，接口未稳定。许可证 [MIT](LICENSE)。
 
-面向消费级 NVIDIA GPU 的 FP64 加速库（全部计算单元都是后端，见[设计稿 v0.2](RESIDUUM_design_v0.2.md)），施工中。版本 0.0.0，许可证待定，尚未发布稳定 ABI。
+消费卡的原生 FP64 只有 FP32 的约 1/64。RESIDUUM 的方法是把 FP64 数换一种表示，让更快的单元来算：
 
-当前已落地：
-- **内部 CPU 参考库 `residuum_reference`**：针对有限 binary64 输入、正维度、列主序 NN、α=1、β=0，实现定点量化、INT8 余数编码、分块点积、精确 CRT 与一次最近偶数舍入。
-- **M1 SM120（RTX 5090）GPU DGEMM 原型**（`dgemm_m1`，支持域 `α=1, β=0, NN, 列主序, s=16`）：已完成 `scan/encode`（Task 9）、`modgemm`（Task 10）、V0（Task 11）与 V1 融合 CRT（Task 12），小形状与 CPU `gemm_ref` 逐位一致，`512³`（6 分布）与 `2048³`（`uniform`/`phi=4`）V0 与 V1 全矩阵 `memcmp` 一致，`512³–8192³` 经 4096 点精确 `exact_gemm_bits` 核对（`uniform` 全部 4096/4096 为 `0 ULP`）。RTX 5090 实测 **`uniform [-1,1)`** 端到端有效 FP64 吞吐（同精度甚至更优，V0 `0 ULP` vs cuBLAS-Emu `1 ULP`）：`2048³` **17.82 TFLOP/s**（10.7× 原生，+68.3% 领先 cuBLAS 13.8.0 Ozaki 模拟）、`4096³` **25.69 TFLOP/s**（15.1× 原生，+47.1%）、`8192³` **27.75 TFLOP/s**（16.3× 原生，+10.5%）。注意：`certify` 仅保证 CRT 无溢出重构而非 FP64 输出精度，宽动态范围（`phi=2/4`）下固定 `s=16` 精度不足（`~1e-11`），自适应增模与 `Scale2D`/`OutlierSplit` 待 M2 实现。详见 [STATUS](docs/STATUS.md) 与 [实机报告](experiments/2026-12-18_task12_fulda/summary.md)。
+- **余数表示，用 INT8 张量核**：缩放成整数，拆成一组互素模数的余数，逐个精确相乘，再用中国剩余定理还原，只舍入一次。用于矩阵乘，误差在计算前就能证明。
+- **两个 float（`df64`），用 FP32 核**：高位和低位各一个 float，约 47–48 位。用于摊不成矩阵乘的计算，转换、加减、乘和乘加已有[离线绝对误差界](docs/df64_bounds.md)，完整积分内核仍靠原生 FP64 对照。
+
+[项目定位与研究方向](docs/POSITIONING.md)说明为什么针对消费级 GPU，以及和 cuBLAS 模拟、GEMMul8 等已有工作的关系。方法、精度和应用案例见[项目总览](docs/OVERVIEW.md)。
+
+## 现在能用什么
+
+- **`dgemm`**（SM120，实测 RTX 5090）：NN / NT / TN / TT、任意 ld、α/β、退化形状。
+- **`zgemm`**：复数乘法，N / T / C 任意组合，保证同样对实部、虚部成立。
+- **误差有证明**：默认契约保证量化误差不超过 2⁻⁵³·|A||B|。一种缩放证明不了时，依次试离群分离、逐元素修补和沿 K 切段（[ADR-0017](docs/adr/0017-scaled-panels.md)）；还是不行，或输入含 NaN/Inf 时，自动交给原生 cuBLAS。定义见 [contracts](docs/contracts.md)。
+- **`df64` 头文件**：[df64.cuh](include/residuum/df64.cuh)，加、乘、FMA、除、平方根、倒数平方根、指数，全部用 FP32 指令。
+- **内部 CPU 参考库**：定点量化、余数编码、精确 CRT，供 GPU 结果逐位核对。
+
+## 矩阵乘的速度
+
+RTX 5090，默认契约，有效 FP64 TFLOP/s，括号内是对 cuBLAS 13.8.0 的 FP64 模拟：
+
+| 数据分布 | 2048³ | 4096³ | 8192³ | 16384³ |
+|---|---|---|---|---|
+| uniform | 24.3（+121%） | 32.2（+73%） | 35.5（+30%） | 41.1* |
+| normal | 20.6（+92%） | 27.4（+51%） | 31.2（+18%） | 未测 |
+| phi=2（宽动态范围） | 18.0（+78%） | 25.0（+51%） | 26.6（+14%） | 28.0* |
+| phi=4（更宽） | 13.3（+45%） | 19.3（+35%） | 24.2（+25%） | 未测 |
+
+\* 16384³ 只和自己的旧版比过（[记录](experiments/2026-12-23_checklist/summary.md)），不按[基准协议](docs/bench_protocol.md)，没有同时测 cuBLAS 模拟。
+
+`zgemm` 对 cuBLAS 模拟快 9%–143%，只有 8192³ `phi=4` 慢 6%。原生 FP64 是 1.5–1.7 TFLOP/s。测量方法和原始数据见[记录](experiments/2026-12-23_opt_protocol/summary.md)。
+
+**速度上没有超过 GEMMul8**：12 个 `dgemm` 点里，2 个基本打平，10 个它用时少 9%–36%。这是和满足同一误差界的最快设置比，这个设置要知道误差之后才挑得出来；它的模数由调用者自己选，我们按数据自动选并给出证明。见[真实矩阵上的误差](experiments/2026-12-23_protocol/summary.md)。
+
+## 应用案例
+
+| 案例 | 用的方法 | 原生 | RESIDUUM |
+|---|---|---|---|
+| gpu4pyscf DF-MP2，16 个水分子 | 余数表示，拦截接入，程序不改 | 10.9 s | 3.3 s，能量 12 位小数一致 |
+| LJ38 转移矩阵反复平方，4096 阶 | 余数表示 | 4.87 s | 2.57 s，误差小于 1e-12 |
+| gpu4pyscf 四中心直接积分，五个体系的 B3LYP 能量 + 梯度 | `df64`，实验代码，不在库里 | 1 | 1.8–2.3 倍，能量差不超过 1.8e-11 Ha |
+
+直接积分的倍数是在两边都做同样任务切分时量的。任务切分是单独的调度改进，原生内核同样受益，自己有 1.5–6.2 倍；两者合起来是 2.8–13.5 倍。明细见[项目总览](docs/OVERVIEW.md)。
+
+## 从 C 调用
+
+```c
+#include <residuum/blas.h>
+residuum_handle h;
+residuum_create(&h, 0);
+residuum_dgemm(h, RESIDUUM_OP_N, RESIDUUM_OP_N, m, n, k, &alpha, A, lda, B, ldb, &beta, C, ldc);
+residuum_destroy(h);
+```
+
+A、B、C 是设备指针，列主序，异步返回。构建 `libresiduum.so`（需要 `third_party/cutlass`）：`cmake -S . -B build/lib -DRESIDUUM_ENABLE_CUDA=ON -DCMAKE_BUILD_TYPE=Release && cmake --build build/lib --target residuum`。
+
+GPU 还要带桌面或别的程序时：`residuum_set_budget(h, RESIDUUM_BUDGET_BACKGROUND)`，每个内核短于约 16 ms，结果逐位不变，8192³ 慢 2%–5%。
+
+小矩阵上原生更快（单个方阵 N < 约 350，批量 N < 约 192）。加载实测数据后会自动切换：`residuum_load_tuning(h, "tools/autotune/data/rtx5090.txt")`。
+
+只加速 SM120。其他架构能编译、能调用，但整次交给原生 cuBLAS。
+
+已经编译好的 cuBLAS 程序可以用 `LD_PRELOAD` 直接接入，不用改代码，见 [拦截器](docs/interpose.md)。
+
+用 CBLAS 或 Fortran BLAS 的 CPU 程序也可以，见 [CPU 端接入](docs/host_blas.md)。含传输时间，RTX 5090 对 24 核 Core Ultra 9 285K：4096³ 137 → 27 ms，8192³ 1071 → 123 ms（`uniform`）。
 
 ## 本机复现
 
@@ -29,8 +87,11 @@ ctest --test-dir build/core -L core --output-on-failure
 
 仅构建 CPU 参考库可用 `cmake -S . -B build/reference -DBUILD_TESTING=OFF` 和 `cmake --build build/reference`，不依赖 GMP、CUDA 或 Python。全流程检查用 `python3 -B tools/golden/run_g0.py`，会刷新本机预设构建缓存、重做测试并写入当日实验日志，另需本机 NVCC。
 
-## 阅读顺序
+GPU 测试目前用实验目录里的脚本编译，见[代码入口](docs/CODEMAP.md)。
 
-- [进度与证据](docs/STATUS.md) · [分层施工与验收](docs/FOUNDATION.md)
-- [设计稿 v0.2](RESIDUUM_design_v0.2.md) · [原始 RFC v0.1](RESIDUUM_design.md) · [M0–M1](docs/plans/2026-12-16-residuum-construction-plan-A-m0-m1.md) · [M2–M6](docs/plans/2026-12-16-residuum-construction-plan-B-m2-m6.md)
-- [CPU 入口](src/arithmetic/reference/gemm_ref.h) · [来源](docs/PROVENANCE.md)
+## 文档
+
+- [契约与支持域](docs/contracts.md) · [LD_PRELOAD 拦截器](docs/interpose.md) · [进度与证据](docs/STATUS.md) · [代码入口](docs/CODEMAP.md)
+- [设计稿 v0.2](RESIDUUM_design_v0.2.md) · [原始 RFC v0.1](RESIDUUM_design.md) · [分层施工与验收](docs/FOUNDATION.md) · [兼容边界与变更验证](docs/adr/0005-long-term-infrastructure.md)
+- 施工计划 [A（M0–M1）](docs/plans/2026-12-16-residuum-construction-plan-A-m0-m1.md) · [B（M2–M6）](docs/plans/2026-12-16-residuum-construction-plan-B-m2-m6.md) · [C（多后端）](docs/plans/2026-12-16-residuum-construction-plan-C-fp64-backends.md)
+- [CPU 入口](src/arithmetic/reference/gemm_ref.h) · [来源登记](docs/PROVENANCE.md)

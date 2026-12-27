@@ -1,0 +1,16 @@
+n=2048  uniform  NativeCompat need=(53,53) s=16 q=(56,56)
+n=2048  uniform  FastFp64     need=(53,53) s=16 q=(56,56)
+n=2048  normal   NativeCompat need=(81,75) s=23 q=(82,82)
+n=2048  normal   FastFp64     need=(81,75) s=17 q=(60,60)
+n=2048  phi=2    NativeCompat need=(90,90) native rc=3 reason=2
+n=2048  phi=2    FastFp64     need=(90,90) s=16 q=(56,56)
+n=2048  phi=4    NativeCompat need=(107,110) native rc=3 reason=2
+n=2048  phi=4    FastFp64     need=(107,110) s=15 q=(52,53)
+n=8192  uniform  NativeCompat need=(53,53) s=16 q=(55,55)
+n=8192  uniform  FastFp64     need=(53,53) s=16 q=(55,55)
+n=8192  normal   NativeCompat need=(81,91) native rc=3 reason=2
+n=8192  normal   FastFp64     need=(81,91) s=17 q=(59,59)
+n=8192  phi=2    NativeCompat need=(92,94) native rc=3 reason=2
+n=8192  phi=2    FastFp64     need=(92,94) s=16 q=(55,55)
+n=8192  phi=4    NativeCompat need=(114,118) native rc=3 reason=2
+n=8192  phi=4    FastFp64     need=(114,118) s=16 q=(55,55)

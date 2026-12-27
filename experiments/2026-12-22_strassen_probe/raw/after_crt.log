@@ -1,0 +1,35 @@
+phi=2,8192,cublas_emulated,emulated,0,20,46.597,46.550,46.763,23.60,1.67,1.32e-16
+phi=2,8192,contract_NativeCompat,emulated,21,20,45.082,44.177,45.320,24.39,0.5,6.74e-17
+phi=4,8192,cublas_emulated,emulated,0,20,56.430,56.248,56.682,19.48,1.5,2.22e-16
+phi=4,8192,contract_NativeCompat,emulated,21,20,50.150,49.809,50.405,21.92,0.5,1.03e-16
+normal,8192,cublas_emulated,emulated,0,20,41.224,41.199,41.302,26.67,1.33,9.50e-18
+normal,8192,contract_NativeCompat,emulated,17,20,35.621,34.873,35.869,30.87,5.11,5.21e-18
+uniform,8192,cublas_emulated,emulated,0,20,39.901,39.859,40.126,27.56,1.4,5.44e-18
+uniform,8192,contract_NativeCompat,emulated,16,20,31.445,30.958,31.661,34.97,0.5,3.40e-18
+phi=2,4096,cublas_emulated,emulated,0,20,8.257,8.250,8.263,16.65,1.32,1.41e-16
+phi=2,4096,contract_NativeCompat,emulated,20,20,6.407,6.384,6.677,21.45,0.5,7.16e-17
+phi=4,4096,cublas_emulated,emulated,0,20,9.540,9.535,9.554,14.41,1.55,2.05e-16
+phi=4,4096,contract_NativeCompat,emulated,21,20,8.316,8.182,8.561,16.53,0.499,9.47e-17
+normal,4096,cublas_emulated,emulated,0,20,7.544,7.537,7.552,18.22,1.26,9.20e-18
+normal,4096,contract_NativeCompat,emulated,17,20,5.198,5.154,5.213,26.44,2.28,5.14e-18
+uniform,4096,cublas_emulated,emulated,0,20,7.356,7.348,7.363,18.68,1.32,9.10e-18
+uniform,4096,contract_NativeCompat,emulated,16,20,4.426,4.404,4.435,31.05,0.499,6.98e-18
+phi=2,2048,cublas_emulated,emulated,0,20,1.694,1.692,1.701,10.14,1.34,1.30e-16
+phi=2,2048,contract_NativeCompat,emulated,20,20,1.178,1.176,1.180,14.59,0.5,6.66e-17
+phi=4,2048,cublas_emulated,emulated,0,20,1.872,1.868,1.878,9.18,1.55,2.06e-16
+phi=4,2048,contract_NativeCompat,emulated,21,20,1.561,1.557,1.563,11.01,0.5,1.02e-16
+normal,2048,cublas_emulated,emulated,0,20,1.597,1.594,1.600,10.76,1.19,1.40e-17
+normal,2048,contract_NativeCompat,emulated,17,20,0.904,0.904,0.906,19.00,3.95,1.08e-17
+uniform,2048,cublas_emulated,emulated,0,20,1.564,1.561,1.568,10.99,1.37,1.11e-17
+uniform,2048,contract_NativeCompat,emulated,16,20,0.786,0.785,0.788,21.87,0.5,6.04e-18
+N=8192 s=16
+  classic     30.719 ms [  30.349   30.853] n=14 | encA 1.49 encB 1.49 mul 26.07 crt 1.87
+  strassen    31.574 ms [  31.299   31.819] n=13 | encA 3.83 encB 1.79 mul 23.07 crt 2.92
+  classic     30.859 ms [  30.382   31.001] n=14 | encA 1.51 encB 1.51 mul 26.13 crt 1.88
+  strassen +0.855 ms (-2.7%) against the faster classic run; C same
+N=16384 s=16
+  classic    236.829 ms [ 235.533  236.938] n=4 | encA 7.63 encB 5.95 mul 215.47 crt 7.57
+  strassen   216.683 ms [ 215.897  216.932] n=4 | encA 19.52 encB 7.13 mul 179.31 crt 11.40
+  classic    237.919 ms [ 237.391  238.485] n=4 | encA 7.20 encB 5.98 mul 216.58 crt 7.59
+  strassen -20.146 ms (+9.3%) against the faster classic run; C same
+QUEUE DONE

@@ -1,0 +1,25 @@
+=== 18:43:06 start ../df64_k/bench.py 16 def2-tzvpp df64_t df64_t df64_p df64_p
+df64_t   E=-1223.385592309163 cycles=12 SCF=15.21s grad=3.84s dE=0.0e+00 dg=0.0e+00
+df64_t   E=-1223.385592309163 cycles=12 SCF=14.45s grad=3.82s dE=9.1e-13 dg=4.3e-13
+df64_p   E=-1223.385592309163 cycles=12 SCF=14.21s grad=3.67s dE=4.5e-13 dg=1.1e-12
+df64_p   E=-1223.385592309163 cycles=12 SCF=14.20s grad=3.76s dE=0.0e+00 dg=1.2e-12
+=== 18:44:20 END
+=== 18:44:50 start ../2026-12-25_df64_systems/systems.py mixed h2o4_qz h2o8_aug df64_t,df64_p
+== mixed: 20 atoms, 494 functions, l up to 3, largest exponent 5.65e+05
+  df64_t E=-7023.0427540441 converged=True cycles=10 SCF=30.41s grad=19.83s max|J|=160 max|K|=47.5 EJ=4297.34 EK=304.833
+  df64_p E=-7023.0427540441 converged=True cycles=10 SCF=7.74s grad=3.72s dE=1.8e-12 dg=1.3e-12 | same density: max|dJ|=1.0e-13 max|dK|=1.5e-12 dEJ=3.8e-14 dEK=6.5e-13
+== h2o4_qz: 12 atoms, 460 functions, l up to 4, largest exponent 6.14e+04
+  df64_t E=-305.8701641942 converged=True cycles=9 SCF=3.45s grad=1.39s max|J|=22.2 max|K|=9.81 EJ=282.53 EK=35.7176
+  df64_p E=-305.8701641942 converged=True cycles=9 SCF=3.23s grad=1.21s dE=1.1e-13 dg=5.2e-13 | same density: max|dJ|=3.4e-13 max|dK|=4.4e-14 dEJ=2.8e-15 dEK=1.6e-15
+== h2o8_aug: 24 atoms, 736 functions, l up to 3, largest exponent 1.53e+04
+  df64_t E=-611.7012886234 converged=True cycles=12 SCF=16.52s grad=4.90s max|J|=27.6 max|K|=9.88 EJ=775.431 EK=71.3844
+  df64_p E=-611.7012886234 converged=True cycles=12 SCF=16.59s grad=4.83s dE=2.3e-13 dg=1.1e-12 | same density: max|dJ|=5.3e-13 max|dK|=1.6e-13 dEJ=2.2e-14 dEK=2.8e-15
+ALL SYSTEMS DONE
+=== 18:46:55 END
+=== 18:47:25 start ../2026-12-25_df64_systems/systems.py ferrocene df64_t,df64_p
+== ferrocene: 21 atoms, 514 functions, l up to 4, largest exponent 3.01e+05
+  df64_t E=-1650.9951233791 converged=True cycles=23 SCF=90.94s grad=24.50s max|J|=111 max|K|=34.8 EJ=1636.92 EK=109.601
+  df64_p E=-1650.9951233791 converged=True cycles=23 SCF=46.31s grad=9.95s dE=4.5e-12 dg=5.4e-09 | same density: max|dJ|=1.3e-12 max|dK|=2.5e-12 dEJ=3.4e-14 dEK=1.1e-12
+ALL SYSTEMS DONE
+=== 18:50:27 END
+ALL FINISHED

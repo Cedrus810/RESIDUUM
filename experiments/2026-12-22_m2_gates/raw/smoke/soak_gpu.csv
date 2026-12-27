@@ -1,0 +1,4 @@
+second,sm_mhz,watt,celsius,throttle,shared
+0.0,180,22,38,0x400,0
+1.0,2655,436,55,0x4,0
+2.0,2655,574,55,0x4,0

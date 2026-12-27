@@ -1,0 +1,9 @@
+/path/to/gpu4pyscf_df64/gpu4pyscf/lib/cutensor.py:154: UserWarning: using cupy as the tensor contraction engine.
+  warnings.warn(f'using {contract_engine} as the tensor contraction engine.')
+Swapped 10 module handles -> /path/to/gpu4pyscf_df64/gpu4pyscf/lib/libgvhf_rys_base.so
+base_w  : 16 H2O def2-tzvpp E=-1223.385592309165 |g|=0.0097426503 cycles=12 SCF=120.27s grad=10.62s
+base    : 16 H2O def2-tzvpp E=-1223.385592309165 |g|=0.0097426503 cycles=12 SCF=60.92s grad=10.60s
+Swapped 13 module handles -> /path/to/gpu4pyscf_df64/gpu4pyscf/lib/libgvhf_rys_df64.so
+df64_w  : 16 H2O def2-tzvpp E=-1223.391240833120 |g|=0.0097176475 cycles=15 SCF=58.44s grad=7.65s
+df64    : 16 H2O def2-tzvpp E=-1223.391240833120 |g|=0.0097176475 cycles=15 SCF=63.19s grad=7.64s
+DIFF: |dE| = 5.649e-03 Ha, max|dg| = 4.161e-04 Ha/Bohr

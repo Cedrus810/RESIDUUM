@@ -1,0 +1,7 @@
+=== 17:00:39 start
+== ferrocene: df64 SCF E=-1650.9951233791 converged=True cycles=23 139.6s
+  df64 max|g|=0.0040292 32.3s
+  base max|g|=0.0040292 85.6s
+  same density: max|dg|=5.2e-12 on atom 3
+DONE
+=== 17:04:57 END

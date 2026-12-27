@@ -1,0 +1,26 @@
+# lu n=4096 nb=512, 256 boundary rows with weight 1
+# reference: 5 refinements, last relative correction 1.6e-22
+method,failed_column,backward_rowwise,forward_max,forward_componentwise,plans
+native,0,1.11e-15,7.10e-06,2.06e-04,
+residuum,0,1.00e-15,9.12e-07,2.57e-05,1xs=20+outliers 1xs=21 3xs=21+outliers 2xs=22+outliers
+cublas_emulated,0,1.42e-15,1.29e-07,3.61e-06,
+gemmul8_int8_14_fast,0,9.40e-16,2.37e-07,6.70e-06,
+gemmul8_int8_15_fast,0,1.20e-15,1.48e-06,4.16e-05,
+gemmul8_int8_16_fast,0,1.14e-15,1.01e-06,2.84e-05,
+gemmul8_int8_17_fast,0,1.04e-15,9.08e-07,2.56e-05,
+gemmul8_int8_18_fast,0,1.22e-15,1.00e-06,2.83e-05,
+gemmul8_int8_19_fast,0,1.25e-15,9.49e-07,2.67e-05,
+gemmul8_int8_20_fast,0,9.95e-16,9.12e-07,2.57e-05,
+gemmul8_int8_14_acc,0,1.18e-15,7.57e-07,2.18e-05,
+gemmul8_int8_15_acc,0,1.13e-15,1.63e-06,4.59e-05,
+gemmul8_int8_16_acc,0,9.50e-16,1.03e-06,2.90e-05,
+gemmul8_int8_17_acc,0,1.22e-15,9.24e-07,2.60e-05,
+gemmul8_int8_18_acc,0,1.11e-15,9.87e-07,2.78e-05,
+gemmul8_int8_19_acc,0,1.12e-15,9.31e-07,2.62e-05,
+gemmul8_int8_20_acc,0,1.11e-15,9.12e-07,2.57e-05,
+gemmul8_fp8_12_fast,0,1.09e-15,1.02e-06,2.89e-05,
+gemmul8_fp8_13_fast,0,1.32e-15,8.70e-07,2.45e-05,
+gemmul8_fp8_15_fast,0,1.07e-15,9.22e-07,2.60e-05,
+gemmul8_fp8_12_acc,0,1.02e-15,8.76e-07,2.46e-05,
+gemmul8_fp8_13_acc,0,9.29e-16,8.92e-07,2.51e-05,
+gemmul8_fp8_15_acc,0,1.04e-15,9.22e-07,2.60e-05,

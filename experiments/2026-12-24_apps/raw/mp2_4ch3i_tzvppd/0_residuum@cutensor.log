@@ -1,0 +1,11 @@
+residuum@cutensor: LD_PRELOAD=/path/to/residuum/build_sk/abi/libresiduum_interpose.so RESIDUUM_INTERPOSE=1 RESIDUUM_TUNING=/path/to/residuum/tools/autotune/data/rtx5090.txt RESIDUUM_INTERPOSE_LOG=/path/to/residuum/experiments/2026-12-24_apps/raw/mp2_4ch3i_tzvppd/0_residuum@cutensor.jsonl python -B benchmarks/application/df_scf.py 4 mp2 def2-tzvppd ch3i
+ECP def2-tzvppd not found for  H
+ECP def2-tzvppd not found for  C
+/path/to/miniforge3/envs/pyscf-env/lib/python3.12/site-packages/pyscf/gto/basis/__init__.py:730: UserWarning: Basis may be available in basis-set-exchange. It is recommended to install basis-set-exchange: pip install basis-set-exchange
+  warnings.warn(
+4 CH3I, mp2/def2-tzvppd, 588 AOs, contraction by cuTENSOR
+first: SCF E = -1345.153954864187 Ha, 14 cycles, 4.23 s
+first: MP2 correlation = -3.186444315656 Ha, 3.46 s
+second: SCF E = -1345.153954864187 Ha, 14 cycles, 4.20 s
+second: MP2 correlation = -3.186444315656 Ha, 3.44 s
+status rc=0 peak_mib=28724

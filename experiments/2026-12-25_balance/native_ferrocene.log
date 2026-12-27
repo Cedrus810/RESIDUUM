@@ -1,0 +1,6 @@
+=== 23:24:17 start ../2026-12-25_df64_systems/systems.py ferrocene base_p,df64_p
+== ferrocene: 21 atoms, 514 functions, l up to 4, largest exponent 3.01e+05
+  base_p E=-1650.9951233791 converged=True cycles=23 SCF=105.56s grad=20.99s max|J|=111 max|K|=34.8 EJ=1636.92 EK=109.601
+  df64_p E=-1650.9951233791 converged=True cycles=23 SCF=46.34s grad=9.95s dE=1.1e-11 dg=1.6e-09 | same density: max|dJ|=1.3e-12 max|dK|=2.2e-13 dEJ=1.7e-12 dEK=6.9e-13
+ALL SYSTEMS DONE
+=== 23:27:30 END

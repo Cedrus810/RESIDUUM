@@ -1,0 +1,30 @@
+test_modgemm_tma rc=0 | ALL TMA MODGEMM TESTS PASSED
+test_v0 rc=0 | ALL TASK 11 V0 + TASK 12 V1 TESTS PASSED
+test_epilogue rc=0 | ALL TASK 17 TESTS PASSED
+test_modgemm rc=0 | ALL TASK 10 TESTS PASSED
+test_abook_m1 rc=0 | ALL A-BOOK GPU CHECKS & 4096-POINT DUMPS PASSED
+test_batched rc=0 | ALL TASK 22 TESTS PASSED
+test_dgemm_shapes rc=0 | ALL TASK 16 TESTS PASSED
+test_contract rc=0 | ALL TASK 18 GPU TESTS PASSED
+test_runtime rc=0 | ALL TASK 19 RUNTIME TESTS PASSED
+memcheck_test_modgemm_tma rc=0 | ========= ERROR SUMMARY: 0 errors
+memcheck_test_batched rc=0 | ========= ERROR SUMMARY: 0 errors
+memcheck_test_contract rc=0 | ========= ERROR SUMMARY: 0 errors
+memcheck_test_fallback rc=0 | ========= ERROR SUMMARY: 0 errors
+memcheck_test_runtime rc=0 | ========= ERROR SUMMARY: 0 errors
+test_fallback rc=0 | ALL TASK 19 SYNC TESTS PASSED
+exports: 24 symbols, all residuum_*
+built build_abi (0.0.0)
+c_client rc=0 | C11 CLIENT PASSED
+test_api rc=0 | ALL TASK 21 TESTS PASSED
+memcheck_test_api rc=0 | ========= ERROR SUMMARY: 0 errors
+    N  batch |      ours    native  emulated ms |   ours native  emul. TFLOP/s | s, stages of ours
+   16   1000 |     0.555     0.027   125.161    |   0.01   0.30   0.00         | s=16  scan+pack 0.141 bound 0.102 encode 0.036 mul 0.243 crt 0.014
+   32   1000 |     0.786     0.048   126.762    |   0.08   1.37   0.00         | s=15  scan+pack 0.268 bound 0.111 encode 0.059 mul 0.293 crt 0.041
+   64   1000 |     1.521     0.326   127.204    |   0.34   1.61   0.00         | s=16  scan+pack 0.578 bound 0.136 encode 0.165 mul 0.492 crt 0.135
+  128   1000 |     3.421     2.527   128.936    |   1.23   1.66   0.03         | s=16  scan+pack 1.420 bound 0.343 encode 0.613 mul 0.490 crt 0.542
+  256    256 |     2.966     5.192    36.191    |   2.90   1.65   0.24         | s=16  scan+pack 0.970 bound 0.309 encode 0.627 mul 0.500 crt 0.553
+  512     64 |     2.808    10.326    10.259    |   6.12   1.66   1.67         | s=16  scan+pack 0.697 bound 0.320 encode 0.629 mul 0.588 crt 0.555
+ 1024     16 |     3.093    20.599     6.176    |  11.11   1.67   5.56         | s=16  scan+pack 0.621 bound 0.337 encode 0.625 mul 0.929 crt 0.560
+ 2048      4 |     3.805    41.143     6.058    |  18.06   1.67  11.34         | s=16  scan+pack 0.586 bound 0.394 encode 0.628 mul 1.610 crt 0.565
+ALL DONE

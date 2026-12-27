@@ -1,0 +1,10 @@
+# network nets/lj38_4096_0.06_file.txt n=4096, t = 3.411e+16, 2^60 steps, elements 4.7e-34 to 1.0e+00, P = 7.262503499417290e-09
+method,p,p_error,worst_p_error,at_squaring,not_positive,wrong_by_1e-6,ms,plans
+native,7.262503e-09,-3.11e-13,3.11e-13,60,0.0000%,0.0000%,5042.0,
+residuum,7.262503e-09,-1.78e-13,1.78e-13,45,0.0000%,0.0000%,4146.0,43xnative(reason 2) 2xs=21+outliers 1xs=22+outliers 3xs=23+outliers 11xs=24+outliers
+cublas_emulated,7.262503e-09,-2.33e-13,2.33e-13,60,0.0000%,0.0000%,4342.9,
+residuum_one_scale,7.262503e-09,-1.78e-13,1.78e-13,45,0.0000%,0.0000%,4008.7,43xnative(reason 2) 2xs=21+outliers 1xs=22+outliers 3xs=23+outliers 11xs=24+outliers
+gemmul8_int8_15_fast,2.281456e-17,-1.00e+00,1.00e+00,60,1.1475%,99.9987%,336.3,
+gemmul8_int8_17_fast,2.281782e-17,-1.00e+00,1.00e+00,60,0.6836%,99.9982%,369.9,
+gemmul8_int8_20_fast,9.084660e-10,-8.75e-01,8.75e-01,43,0.3418%,99.9473%,416.6,
+gemmul8_fp8_15_fast,1.044757e-09,-8.56e-01,8.56e-01,42,0.3174%,99.3004%,1014.5,

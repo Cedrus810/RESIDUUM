@@ -1,0 +1,6 @@
+PASS GPU statistics == host specification (222 matrices)
+PASS bases s = 2..24, V0 and V1 (92 cases)
+PASS contract mode bit-identical to the CPU reference: 167 V0, 167 V1; 9 rejected with C unchanged; cache 197 hits
+  bases: s2 x56 s7 x2 s8 x6 s9 x2 s10 x12 s11 x36 s12 x52 s13 x24 s14 x24 s15 x94 s18 x4 s19 x8 s20 x8 s21 x2 s22 x4
+PASS workspace / tolerance / non-finite rejections leave C unchanged
+ALL TASK 18 GPU TESTS PASSED

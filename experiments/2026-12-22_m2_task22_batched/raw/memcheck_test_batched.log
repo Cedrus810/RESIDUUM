@@ -1,0 +1,8 @@
+========= COMPUTE-SANITIZER
+PASS alpha = 0 / k = 0 without A and B, empty batches, bad arguments
+PASS one member with Inf / NaN: the batch equals the native batch (12 cases); C untouched without fallback
+PASS pointer arrays in any order, two members sharing A
+PASS parts of a batch under a limit (8), 3000 members, members of 300 x 200 x 272
+PASS batches of 1, 2, 17, 1000, shapes {4,16,33,128}^3, own dynamic range per member: 54 == reference member by member, 0 ran natively
+ALL TASK 22 TESTS PASSED
+========= ERROR SUMMARY: 0 errors

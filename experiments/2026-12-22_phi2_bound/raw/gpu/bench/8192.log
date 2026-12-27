@@ -1,0 +1,18 @@
+cuBLAS 130800
+GPU shared, timing repeated
+uniform n=8192 NativeCompat: s=16 outliers=0 windows=0x0 | scan 1.73 sync 0.01 product/split 0.00 encode 2.62 modgemm 22.34 crt 2.61 total 29.40 ms | max l1/inf 4191 4201
+GPU shared, timing repeated
+uniform n=8192 FastFp64: s=16 outliers=0 windows=0x0 | scan 1.60 sync 0.01 product/split 0.00 encode 2.63 modgemm 22.38 crt 2.61 total 29.27 ms | max l1/inf 4191 4201
+GPU shared, timing repeated
+normal n=8192 NativeCompat: s=17 outliers=0 windows=0x1 | scan 1.61 sync 0.01 product/split 2.58 encode 3.87 modgemm 23.96 crt 2.86 total 37.53 ms | max l1/inf 1979 2005
+normal n=8192 FastFp64: s=17 outliers=0 windows=0x0 | scan 1.61 sync 0.01 product/split 0.00 encode 2.89 modgemm 24.03 crt 2.86 total 31.44 ms | max l1/inf 1979 2005
+GPU shared, timing repeated
+GPU shared, timing repeated
+GPU shared, timing repeated
+phi=2 n=8192 NativeCompat: s=21 outliers=0 windows=0x2 | scan 1.61 sync 0.01 product/split 2.45 encode 5.51 modgemm 29.63 crt 3.88 total 46.39 ms | max l1/inf 117 108
+phi=2 n=8192 FastFp64: s=16 outliers=0 windows=0x0 | scan 1.61 sync 0.01 product/split 0.00 encode 2.65 modgemm 22.60 crt 2.64 total 29.54 ms | max l1/inf 117 108
+GPU shared, timing repeated
+GPU shared, timing repeated
+GPU shared, timing repeated
+phi=4 n=8192 NativeCompat: s=21 outliers=4 windows=0x2 | scan 1.61 sync 0.01 product/split 4.08 encode 6.91 modgemm 29.36 crt 6.60 total 51.36 ms | max l1/inf 35 34
+phi=4 n=8192 FastFp64: s=16 outliers=0 windows=0x0 | scan 1.61 sync 0.01 product/split 0.00 encode 2.67 modgemm 22.42 crt 2.83 total 29.57 ms | max l1/inf 19 22

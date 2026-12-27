@@ -43,4 +43,26 @@ RESIDUUM_HD bool quantize_one(uint64_t bits, int32_t a, uint32_t *limbs,
     limbs[i] = window(src, 2, 32 * i + (r < 0 ? r : 0));
   return sm < 0 && m;
 }
+// quantize_one with 4 limbs, without indexing by a variable (see pack_words).
+RESIDUUM_HD bool quantize_wide(uint64_t bits, int32_t a, uint32_t (&limbs)[4]) {
+  const auto [sm, e] = decode(bits);
+  uint64_t lo = sm < 0 ? -sm : sm, hi = 0;
+  const int r = a - e;
+  if (r > 53) {
+    lo = 0;
+  } else if (r > 0) {
+    const uint64_t half = 1ull << (r - 1), rem = lo & ((half << 1) - 1);
+    lo >>= r;
+    lo += rem > half || (rem == half && (lo & 1));
+  }
+  const bool nonzero = lo;
+  if (r < 0) {
+    const int up = -r;
+    hi = up < 64 ? lo >> (64 - up) : up < 128 ? lo << (up - 64) : 0;
+    lo = up < 64 ? lo << up : 0;
+  }
+  limbs[0] = uint32_t(lo), limbs[1] = uint32_t(lo >> 32);
+  limbs[2] = uint32_t(hi), limbs[3] = uint32_t(hi >> 32);
+  return sm < 0 && nonzero;
+}
 } // namespace residuum::arith

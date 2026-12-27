@@ -1,0 +1,39 @@
+bench 8192 rc=0
+uniform,8192,cublas_emulated,emulated,0,20,39.778,39.753,39.838,27.64,1.4,5.44e-18
+uniform,8192,contract_NativeCompat,emulated,16,20,32.875,32.277,33.219,33.44,0.5,3.40e-18
+normal,8192,cublas_emulated,emulated,0,20,41.493,41.434,41.593,26.50,1.33,9.50e-18
+normal,8192,contract_NativeCompat,emulated,17,20,38.052,37.200,38.359,28.90,5.11,5.21e-18
+phi=2,8192,cublas_emulated,emulated,0,20,47.030,46.994,47.237,23.38,1.67,1.32e-16
+phi=2,8192,contract_NativeCompat,emulated,21,20,48.010,47.463,48.393,22.90,0.5,6.74e-17
+phi=4,8192,cublas_emulated,emulated,0,20,56.890,56.795,57.333,19.33,1.5,2.22e-16
+phi=4,8192,contract_NativeCompat,emulated,21,20,51.484,50.870,51.701,21.36,0.5,1.03e-16
+bench 4096 rc=0
+uniform,4096,cublas_emulated,emulated,0,20,7.352,7.346,7.359,18.69,1.32,9.10e-18
+uniform,4096,contract_NativeCompat,emulated,16,20,4.816,4.804,4.889,28.54,0.499,6.98e-18
+normal,4096,cublas_emulated,emulated,0,20,7.568,7.556,7.584,18.16,1.26,9.20e-18
+normal,4096,contract_NativeCompat,emulated,17,20,5.654,5.620,5.803,24.31,2.28,5.14e-18
+phi=2,4096,cublas_emulated,emulated,0,20,8.287,8.277,8.294,16.58,1.32,1.41e-16
+phi=2,4096,contract_NativeCompat,emulated,20,20,6.958,6.923,7.284,19.75,0.5,7.16e-17
+phi=4,4096,cublas_emulated,emulated,0,20,9.588,9.577,9.593,14.34,1.55,2.05e-16
+phi=4,4096,contract_NativeCompat,emulated,21,20,8.723,8.535,8.963,15.76,0.499,9.47e-17
+bench 2048 rc=0
+uniform,2048,cublas_emulated,emulated,0,20,1.565,1.563,1.574,10.98,1.37,1.11e-17
+uniform,2048,contract_NativeCompat,emulated,16,20,0.883,0.881,0.884,19.46,0.5,6.04e-18
+normal,2048,cublas_emulated,emulated,0,20,1.599,1.597,1.603,10.74,1.19,1.40e-17
+normal,2048,contract_NativeCompat,emulated,17,20,1.006,1.003,1.008,17.08,3.95,1.08e-17
+phi=2,2048,cublas_emulated,emulated,0,20,1.698,1.695,1.699,10.12,1.34,1.30e-16
+phi=2,2048,contract_NativeCompat,emulated,20,20,1.295,1.294,1.299,13.26,0.5,6.66e-17
+phi=4,2048,cublas_emulated,emulated,0,20,1.876,1.872,1.882,9.16,1.55,2.06e-16
+phi=4,2048,contract_NativeCompat,emulated,21,20,1.654,1.652,1.657,10.39,0.5,1.02e-16
+GPU shared, timing repeated
+N=16384 s=16
+  classic    243.997 ms [ 243.843  244.017] n=4 | encA 7.64 encB 6.04 mul 218.57 crt 12.48
+GPU shared, timing repeated
+  strassen   231.978 ms [ 231.863  232.763] n=4 | encA 19.52 encB 7.19 mul 180.01 crt 25.44
+GPU shared, timing repeated
+GPU shared, timing repeated
+GPU shared, timing repeated
+GPU shared, timing repeated
+  classic    239.250 ms [ 238.739  239.377] n=4 | encA 7.19 encB 5.94 mul 213.69 crt 12.25
+  strassen -7.271 ms (+3.1%) against the faster classic run; C same
+QUEUE DONE

@@ -1,0 +1,4 @@
+PASS 180 shapes x 3 moduli x blocks of 128 and 256 rows vs exact host products (canary intact)
+PASS extreme same-sign residues over 1-4 INT32 chunks
+PASS 4096^3 x 4 moduli == cp.async kernel (one and many chunks)
+ALL TMA MODGEMM TESTS PASSED

@@ -1,0 +1,5 @@
+== cuBLAS emulation
+first: SCF E = -1216.869949766121 Ha, 11 cycles, 8.89 s
+first: MP2 correlation = -4.546974053683 Ha, 6.63 s
+second: SCF E = -1216.869949766120 Ha, 11 cycles, 7.88 s
+second: MP2 correlation = -4.546974053683 Ha, 6.62 s

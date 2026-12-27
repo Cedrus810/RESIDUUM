@@ -1,0 +1,11 @@
+emulated-eager@cutensor: CUBLAS_EMULATE_DOUBLE_PRECISION=1 CUBLAS_EMULATION_STRATEGY=eager python -B benchmarks/application/df_scf.py 4 mp2 def2-tzvppd ch3i
+ECP def2-tzvppd not found for  H
+ECP def2-tzvppd not found for  C
+/path/to/miniforge3/envs/pyscf-env/lib/python3.12/site-packages/pyscf/gto/basis/__init__.py:730: UserWarning: Basis may be available in basis-set-exchange. It is recommended to install basis-set-exchange: pip install basis-set-exchange
+  warnings.warn(
+4 CH3I, mp2/def2-tzvppd, 588 AOs, contraction by cuTENSOR
+first: SCF E = -1345.153954864383 Ha, 14 cycles, 6.08 s
+first: MP2 correlation = -3.186444315657 Ha, 4.79 s
+second: SCF E = -1345.153954864383 Ha, 14 cycles, 5.25 s
+second: MP2 correlation = -3.186444315657 Ha, 4.77 s
+status rc=0 peak_mib=26324

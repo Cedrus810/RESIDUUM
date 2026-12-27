@@ -1,0 +1,19 @@
+test_modgemm_tma rc=0 ALL TMA MODGEMM TESTS PASSED
+test_v0 rc=0 ALL TASK 11 V0 + TASK 12 V1 TESTS PASSED
+test_zgemm rc=0 ALL ZGEMM TESTS PASSED
+memcheck test_zgemm rc=0 ========= ERROR SUMMARY: 0 errors
+test_modgemm rc=0 ALL TASK 10 TESTS PASSED
+test_epilogue rc=0 ALL TASK 17 TESTS PASSED
+memcheck test_batched rc=0 ========= ERROR SUMMARY: 0 errors
+test_abook_m1 rc=0 ALL A-BOOK GPU CHECKS & 4096-POINT DUMPS PASSED
+test_matrix rc=0 PASS contracts hold on 152 problems (every entry)
+memcheck test_contract rc=0 ========= ERROR SUMMARY: 0 errors
+test_matrix complex rc=0 PASS contracts hold on 76 problems (complex, every entry)
+test_batched rc=0 ALL TASK 22 TESTS PASSED
+test_dgemm_shapes rc=0 ALL TASK 16 TESTS PASSED
+test_runtime rc=0 ALL TASK 19 RUNTIME TESTS PASSED
+test_contract rc=0 ALL TASK 18 GPU TESTS PASSED
+test_fallback rc=0 ALL TASK 19 SYNC TESTS PASSED
+test_api rc=0 ALL TASK 21 TESTS PASSED
+ALL TASK 25 HOST TESTS PASSED
+ALL TASK 24 TESTS PASSED

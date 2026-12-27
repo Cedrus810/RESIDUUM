@@ -1,0 +1,112 @@
+UpdateCTestConfiguration  from :/path/to/residuum/build/m2-cpu/DartConfiguration.tcl
+Test project /path/to/residuum/build/m2-cpu
+Constructing a list of tests
+Done constructing a list of tests
+Updating test list for fixtures
+Added 0 tests to meet fixture requirements
+Checking test dependency graph...
+Checking test dependency graph end
+test 12
+      Start 12: planner
+
+12: Test command: /path/to/residuum/build/m2-cpu/planner
+12: Working Directory: /path/to/residuum/build/m2-cpu
+12: Test timeout computed to be: 10000000
+test 7
+      Start  7: gemm_ref
+
+7: Test command: /path/to/residuum/build/m2-cpu/gemm_ref
+7: Working Directory: /path/to/residuum/tests/integer_oracle/golden
+7: Test timeout computed to be: 10000000
+test 6
+      Start  6: rns_crt
+
+6: Test command: /path/to/residuum/build/m2-cpu/rns_crt
+6: Working Directory: /path/to/residuum/tests/integer_oracle/golden
+6: Test timeout computed to be: 10000000
+test 4
+      Start  4: binary64
+
+4: Test command: /path/to/residuum/build/m2-cpu/binary64
+4: Working Directory: /path/to/residuum/tests/integer_oracle/golden
+4: Test timeout computed to be: 10000000
+test 5
+      Start  5: quantize
+
+5: Test command: /path/to/residuum/build/m2-cpu/quantize
+5: Working Directory: /path/to/residuum/tests/integer_oracle/golden
+5: Test timeout computed to be: 10000000
+test 2
+      Start  2: reference_contract
+
+2: Test command: /path/to/residuum/build/m2-cpu/reference_contract
+2: Working Directory: /path/to/residuum/build/m2-cpu
+2: Test timeout computed to be: 10000000
+test 3
+      Start  3: layout_offsets
+
+3: Test command: /path/to/residuum/build/m2-cpu/layout_offsets
+3: Working Directory: /path/to/residuum/build/m2-cpu
+3: Test timeout computed to be: 10000000
+test 1
+      Start  1: version
+
+1: Test command: /path/to/residuum/build/m2-cpu/version
+1: Working Directory: /path/to/residuum/build/m2-cpu
+1: Test timeout computed to be: 10000000
+test 8
+      Start  8: epilogue_bound_0
+
+8: Test command: /path/to/residuum/build/m2-cpu/epilogue_bound "0" "4"
+8: Working Directory: /path/to/residuum/build/m2-cpu
+8: Test timeout computed to be: 10000000
+test 9
+      Start  9: epilogue_bound_1
+
+9: Test command: /path/to/residuum/build/m2-cpu/epilogue_bound "1" "4"
+9: Working Directory: /path/to/residuum/build/m2-cpu
+9: Test timeout computed to be: 10000000
+test 10
+      Start 10: epilogue_bound_2
+
+10: Test command: /path/to/residuum/build/m2-cpu/epilogue_bound "2" "4"
+10: Working Directory: /path/to/residuum/build/m2-cpu
+10: Test timeout computed to be: 10000000
+test 11
+      Start 11: epilogue_bound_3
+
+11: Test command: /path/to/residuum/build/m2-cpu/epilogue_bound "3" "4"
+11: Working Directory: /path/to/residuum/build/m2-cpu
+11: Test timeout computed to be: 10000000
+3: PASS layout offsets (ld = 2^31+8, m = n = 46341) vs __int128
+ 1/12 Test  #4: binary64 .........................   Passed    0.20 sec
+ 2/12 Test  #5: quantize .........................   Passed    0.22 sec
+ 3/12 Test  #2: reference_contract ...............   Passed    0.22 sec
+ 4/12 Test  #1: version ..........................   Passed    0.20 sec
+ 5/12 Test  #3: layout_offsets ...................   Passed    0.25 sec
+ 6/12 Test  #6: rns_crt ..........................   Passed    0.96 sec
+ 7/12 Test  #7: gemm_ref .........................   Passed    1.06 sec
+10: PASS epilogue bound: 203772 elements checked (part 2 of 4 of 14 generator configs x 4 shapes x 4 (alpha,beta)), 0 non-finite outputs skipped
+ 8/12 Test #10: epilogue_bound_2 .................   Passed    2.57 sec
+9: PASS epilogue bound: 270159 elements checked (part 1 of 4 of 14 generator configs x 4 shapes x 4 (alpha,beta)), 1537 non-finite outputs skipped
+ 9/12 Test  #9: epilogue_bound_1 .................   Passed    3.61 sec
+11: PASS epilogue bound: 203772 elements checked (part 3 of 4 of 14 generator configs x 4 shapes x 4 (alpha,beta)), 0 non-finite outputs skipped
+10/12 Test #11: epilogue_bound_3 .................   Passed    3.90 sec
+12: PASS certify soundness: 697 certified plans, 23 native, 802652 elements vs GMP, 0 counterexamples, 0 infinite outputs skipped
+12: PASS directed rounding: 200000 cases vs GMP
+12: PASS basis choice monotone in K and tolerance: 8280 selections
+12:   integers |x| <= 1000, K=64: s = 4
+12: PASS directed cases
+12: PASS serialization: 1000 round trips, truncation, version
+12: PASS cache: 31 hits, 65 misses, always equal to a fresh search
+11/12 Test #12: planner ..........................   Passed    4.71 sec
+8: PASS epilogue bound: 271696 elements checked (part 0 of 4 of 14 generator configs x 4 shapes x 4 (alpha,beta)), 0 non-finite outputs skipped
+12/12 Test  #8: epilogue_bound_0 .................   Passed    5.28 sec
+
+100% tests passed out of 12
+
+Label Time Summary:
+core    =   0.67 sec*proc (3 tests)
+unit    =  23.19 sec*proc (12 tests)
+
+Total Test time (real) =   5.54 sec

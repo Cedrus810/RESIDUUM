@@ -1,0 +1,9 @@
+cuBLAS 130800
+uniform n=8192 NativeCompat: s=16 outliers=0 windows=0 | scan 1.73 sync 0.01 product/split 0.00 encode 2.66 modgemm 22.35 crt 2.61 total 29.46 ms | max l1/inf 4191 4201
+uniform n=8192 FastFp64: s=16 outliers=0 windows=0 | scan 1.60 sync 0.01 product/split 0.00 encode 2.63 modgemm 22.34 crt 2.61 total 29.22 ms | max l1/inf 4191 4201
+normal n=8192 NativeCompat: s=17 outliers=0 windows=1 | scan 1.61 sync 0.01 product/split 2.58 encode 3.85 modgemm 23.73 crt 2.83 total 37.46 ms | max l1/inf 1979 2005
+normal n=8192 FastFp64: s=17 outliers=0 windows=0 | scan 1.60 sync 0.01 product/split 0.00 encode 2.81 modgemm 23.76 crt 2.84 total 31.05 ms | max l1/inf 1979 2005
+phi=2 n=8192 NativeCompat: s=21 outliers=0 windows=2 | scan 1.60 sync 0.01 product/split 4.93 encode 5.47 modgemm 29.43 crt 3.79 total 47.87 ms | max l1/inf 117 108
+phi=2 n=8192 FastFp64: s=16 outliers=0 windows=0 | scan 1.60 sync 0.01 product/split 0.00 encode 2.63 modgemm 22.38 crt 2.61 total 29.27 ms | max l1/inf 117 108
+phi=4 n=8192 NativeCompat: s=21 outliers=4 windows=2 | scan 1.62 sync 0.01 product/split 6.56 encode 6.85 modgemm 29.41 crt 6.56 total 53.81 ms | max l1/inf 35 34
+phi=4 n=8192 FastFp64: s=16 outliers=0 windows=0 | scan 1.60 sync 0.01 product/split 0.00 encode 2.67 modgemm 22.40 crt 2.77 total 29.48 ms | max l1/inf 19 22

@@ -1,0 +1,34 @@
+Remark: The warnings can be suppressed with "-diag-suppress <warning-number>"
+Remark: The warnings can be suppressed with "-diag-suppress <warning-number>"
+sm_86 src/blas/batched/dgemm_batched.cu rc=0 
+sm_86 src/blas/gemm/dgemm.cu rc=0 
+sm_86 src/blas/gemm/dgemm_m1.cu rc=0 
+sm_86 src/blas/gemm/epilogue.cu rc=0 
+sm_86 src/dispatcher/features/product_stats.cu rc=0 src/dispatcher/features/product_stats.cu(151): warning #177-D: function "residuum::dispatch::<unnamed>::Sink::ratio" was declared but never referenced
+sm_86 src/dispatcher/features/scan_stats.cu rc=0 
+sm_86 src/kernels/native/cublas_native.cu rc=0 
+sm_86 src/kernels/sm120/crt_v0/crt_pack.cu rc=0 
+sm_86 src/kernels/sm120/encode/encode.cu rc=0 
+sm_86 src/kernels/sm120/encode/scan.cu rc=0 
+sm_86 src/kernels/sm120/guard/guard.cu rc=0 
+sm_86 src/kernels/sm120/int8_gemm/modgemm.cu rc=0 
+sm_86 src/kernels/sm120/outlier/outlier_pack.cu rc=0 
+sm_86 src/kernels/sm120/strassen/strassen.cu rc=0 
+sm_86 src/runtime/api.cu rc=0 
+sm_86 src/runtime/runtime.cu rc=0 
+sm_89 src/blas/batched/dgemm_batched.cu rc=0 
+sm_89 src/blas/gemm/dgemm.cu rc=0 
+sm_89 src/blas/gemm/dgemm_m1.cu rc=0 
+sm_89 src/blas/gemm/epilogue.cu rc=0 
+sm_89 src/dispatcher/features/product_stats.cu rc=0 src/dispatcher/features/product_stats.cu(151): warning #177-D: function "residuum::dispatch::<unnamed>::Sink::ratio" was declared but never referenced
+sm_89 src/dispatcher/features/scan_stats.cu rc=0 
+sm_89 src/kernels/native/cublas_native.cu rc=0 
+sm_89 src/kernels/sm120/crt_v0/crt_pack.cu rc=0 
+sm_89 src/kernels/sm120/encode/encode.cu rc=0 
+sm_89 src/kernels/sm120/encode/scan.cu rc=0 
+sm_89 src/kernels/sm120/guard/guard.cu rc=0 
+sm_89 src/kernels/sm120/int8_gemm/modgemm.cu rc=0 
+sm_89 src/kernels/sm120/outlier/outlier_pack.cu rc=0 
+sm_89 src/kernels/sm120/strassen/strassen.cu rc=0 
+sm_89 src/runtime/api.cu rc=0 
+sm_89 src/runtime/runtime.cu rc=0 

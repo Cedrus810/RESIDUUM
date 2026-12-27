@@ -1,6 +1,6 @@
 # C0 修订版 · 正确性与测量准备
 
-2026-12-16 fulda，RTX 5090，CUDA 13.4.92，sm_120a。[自检记录](../../experiments/2026-12-16_c0_check_fulda_193016/run.log) 35 组常数、随机与控制用例通过，memcheck 再跑 35 组，0 errors。22 个模式的[指令检查](../../experiments/2026-12-16_c0_check_fulda_193016/admission.json) 允许 21 个，INT4 数值通过但编译成 CALL，不能报原生吞吐。[原始 SASS](../../experiments/2026-12-16_c0_check_fulda_193016/sass.txt) 可复审。本轮只运行 --check，尚无稳态、带宽、重叠效率或 C2 排序结果。
+2026-12-16 fulda，RTX 5090，CUDA 13.4.92，sm_120a。[自检记录](../../experiments/2026-12-16_c0_check_fulda_193016/run.log) 35 组常数、随机与控制用例通过，memcheck 再跑 35 组，0 errors。22 个模式的[指令检查](../../experiments/2026-12-16_c0_check_fulda_193016/admission.json) 允许 21 个，INT4 数值通过但编译成 CALL，不能报原生吞吐。[原始 SASS](../../experiments/OMITTED.md) 可复审。本轮只运行 --check，尚无稳态、带宽、重叠效率或 C2 排序结果。
 
 ## 对照审阅记录
 

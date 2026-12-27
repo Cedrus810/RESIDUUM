@@ -1,0 +1,7 @@
+=== 23:18:43 start ../df64_k/bench.py 16 def2-tzvpp base_p base_p base_p df64_p df64_p
+base_p   E=-1223.385592309165 cycles=12 SCF=32.14s grad=6.80s dE=0.0e+00 dg=0.0e+00
+base_p   E=-1223.385592309166 cycles=12 SCF=30.89s grad=6.77s dE=1.4e-12 dg=5.8e-13
+base_p   E=-1223.385592309166 cycles=12 SCF=30.89s grad=6.77s dE=9.1e-13 dg=5.5e-13
+df64_p   E=-1223.385592309164 cycles=12 SCF=14.22s grad=3.76s dE=9.1e-13 dg=6.7e-12
+df64_p   E=-1223.385592309163 cycles=12 SCF=14.18s grad=3.76s dE=1.4e-12 dg=6.7e-12
+=== 23:21:14 END

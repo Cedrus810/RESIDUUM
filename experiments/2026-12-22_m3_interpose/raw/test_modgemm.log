@@ -1,0 +1,9 @@
+PASS golden (16 matrices x 16 moduli)
+PASS tails (512 shapes) & all 4 tile configs + canary/ldr
+PASS extreme chunk (K up to 266240) & expected-mismatch overflow trap
+PASS modgemm_tn (16 tail+aligned shapes, multi-chunk K=195)
+PASS modgemm_tn 512x512x512 full exact (SingleChunk + MultiChunk)
+PASS modgemm_tn + modgemm_tn_batched fast_path N=2048 (s=16, 256x16 exact + full single-vs-batched memcmp)
+PASS modgemm_tn + modgemm_tn_batched fast_path N=4096 (s=16, 256x16 exact + full single-vs-batched memcmp)
+PASS modgemm_tn + modgemm_tn_batched fast_path N=8192 (s=4, 256x4 exact + full single-vs-batched memcmp)
+ALL TASK 10 TESTS PASSED

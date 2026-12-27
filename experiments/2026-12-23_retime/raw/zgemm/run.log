@@ -1,0 +1,30 @@
+== 2026-12-23 18:44:39 n=2048 process=0
+cuBLAS 13.8.0, heating 0 s
+== 2026-12-23 18:44:50 n=2048 process=1
+cuBLAS 13.8.0, heating 0 s
+== 2026-12-23 18:45:02 n=2048 process=2
+cuBLAS 13.8.0, heating 0 s
+== 2026-12-23 18:45:14 n=4096 process=0
+cuBLAS 13.8.0, heating 90 s
+== 2026-12-23 18:47:55 n=4096 process=1
+cuBLAS 13.8.0, heating 90 s
+== 2026-12-23 18:50:37 n=4096 process=2
+cuBLAS 13.8.0, heating 90 s
+== 2026-12-23 19:04:58 n=2048 process=0
+nothing left to do
+== 2026-12-23 19:04:58 n=2048 process=1
+nothing left to do
+== 2026-12-23 19:04:58 n=2048 process=2
+nothing left to do
+== 2026-12-23 19:04:58 n=4096 process=0
+nothing left to do
+== 2026-12-23 19:04:58 n=4096 process=1
+nothing left to do
+== 2026-12-23 19:04:58 n=4096 process=2
+cuBLAS 13.8.0, heating 90 s
+== 2026-12-23 19:06:58 n=8192 process=0
+cuBLAS 13.8.0, heating 90 s
+== 2026-12-23 19:14:36 n=8192 process=1
+cuBLAS 13.8.0, heating 90 s
+== 2026-12-23 19:22:13 n=8192 process=2
+cuBLAS 13.8.0, heating 90 s

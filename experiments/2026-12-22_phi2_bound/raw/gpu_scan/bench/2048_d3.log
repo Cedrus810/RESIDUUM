@@ -1,0 +1,3 @@
+cuBLAS 130800
+phi=4 n=2048 NativeCompat: s=21 outliers=4 windows=0x2 | scan 0.25 sync 0.01 product/split 0.24 encode 0.59 modgemm 0.52 crt 0.41 total 2.52 ms | max l1/inf 25 25
+phi=4 n=2048 FastFp64: s=15 outliers=0 windows=0x0 | scan 0.08 sync 0.01 product/split 0.00 encode 0.15 modgemm 0.39 crt 0.12 total 0.78 ms | max l1/inf 15 13

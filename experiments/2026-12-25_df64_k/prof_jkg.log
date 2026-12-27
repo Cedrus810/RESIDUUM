@@ -1,0 +1,50 @@
+=== 17:06:00 start df64_jkg
+df64_jkg E=-1223.385592309163 cycles=12 SCF=22.47s grad=4.84s dE=0.0e+00 dg=0.0e+00
+df64_jkg E=-1223.385592309163 cycles=12 SCF=21.54s grad=4.73s dE=9.1e-13 dg=6.6e-13
+== gradient 4.73 s, kernels 4.64 s
+     2.82 s  59.6%    389  gradient, general
+     0.74 s  15.7%    361  gradient, unrolled
+     0.67 s  14.1%  11797  other
+     0.41 s   8.6%    642  matrix products
+== SCF 21.54 s, kernels 21.28 s
+     6.45 s  30.0%   7644  K, unrolled (df64)
+     4.71 s  21.9%    416  J, general
+     4.48 s  20.8%   2106  K, general
+     2.08 s   9.7%  62406  other
+     2.06 s   9.6%   7733  matrix products
+     1.50 s   7.0%    299  J, unrolled
+== 4.73 s, a kernel runs 4.64 s
+      2820 ms  59.6%    389  rys_ejk_ip1_kernel
+       280 ms   5.9%     68  d884gemm_64x32_16x4_tn
+       139 ms   2.9%     80  rys_ejk_ip1_1000
+       132 ms   2.8%     60  d884gemm_64x64_16x4_tn
+       130 ms   2.8%     20  rys_ejk_ip1_1110
+        99 ms   2.1%     48  rys_ejk_ip1_1010
+        92 ms   1.9%      1  sum_ejk_int3c2e_ip1_kernel
+        83 ms   1.8%     32  rys_ejk_ip1_2010
+        78 ms   1.7%    408  nvjet_sm120_ddd_mma_128x16x16__23...
+        66 ms   1.4%     65  rys_ejk_ip1_0000
+        63 ms   1.3%     14  d884gemm_128x64_16x3_t
+        59 ms   1.2%     30  rys_ejk_ip1_1100
+        57 ms   1.2%     20  rys_ejk_ip1_2100
+        48 ms   1.0%     40  rys_ejk_ip1_2000
+        44 ms   0.9%     14  nvjet_sm120_ddd_mma_32x32x16_1_13...
+        36 ms   0.8%     16  rys_ejk_ip1_2020
+== 21.54 s, a kernel runs 21.28 s
+      4709 ms  21.9%    416  md_j_1dm_kernel
+      4475 ms  20.8%   2106  rys_k_kernel
+       936 ms   4.3%   4896  nvjet_sm120_ddd_mma_128x16x16__23...
+       738 ms   3.4%   1040  rys_k_1000
+       726 ms   3.4%    624  rys_k_1010
+       710 ms   3.3%    546  d884gemm_64x64_16x4_tn
+       535 ms   2.5%    364  d884gemm_64x32_16x4_tn
+       443 ms   2.1%    845  rys_k_0000
+       399 ms   1.9%     52  md_j_3_2
+       399 ms   1.9%    520  rys_k_2000
+       394 ms   1.8%    390  rys_k_1100
+       369 ms   1.7%    416  rys_k_2010
+       338 ms   1.6%    208  rys_k_2110
+       280 ms   1.3%    260  rys_k_1110
+       267 ms   1.2%     78  rys_k_2111
+       239 ms   1.1%    208  rys_k_3110
+=== 17:07:00 PROF DONE

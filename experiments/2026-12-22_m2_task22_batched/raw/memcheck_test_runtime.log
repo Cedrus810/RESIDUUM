@@ -1,0 +1,9 @@
+========= COMPUTE-SANITIZER
+PASS FixedPlan returns behind a blocked stream in 0.46 ms; destroy waits
+PASS PreparedMatrix: 80 products (A, B, both; also FixedPlan) == reference, 48 misuses refused, validate, too few bits, NaN
+PASS one handle, 50 calls alternating between two streams
+PASS two threads, two handles, two streams, 10 calls each
+PASS graph capture of a FixedPlan, 10 replays with new data; SyncPlan refused
+PASS FixedPlan: 256 proved calls == SyncPlan, 256 unproved == native or C untouched (16 plans with outlier split, 36 with |A||B| windows)
+ALL TASK 19 RUNTIME TESTS PASSED
+========= ERROR SUMMARY: 0 errors

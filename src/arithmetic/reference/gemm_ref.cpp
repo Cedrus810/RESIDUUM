@@ -43,6 +43,25 @@ void encode(const basis::Table &t, const std::vector<Integer<4>> &x,
     for (auto &z : x)
       r.push_back(residue_centered(z.limb, 4, z.neg, t.moduli[l]));
 }
+// max over the vectors of sum_h |x_h|; x as quantize() leaves it.
+Integer<basis::kMaxLimbs> longest(const std::vector<Integer<4>> &x, i64 count, i64 k, bool rows) {
+  Integer<basis::kMaxLimbs> most;
+  for (i64 i = 0; i < count; ++i) {
+    Integer<basis::kMaxLimbs> sum;
+    for (i64 h = 0; h < k; ++h) {
+      const auto &z = x[rows ? i + h * count : h + i * k];
+      uint64_t carry = 0;
+      for (int l = 0; l < basis::kMaxLimbs; ++l) {
+        carry += uint64_t(sum.limb[l]) + (l < 4 ? z.limb[l] : 0);
+        sum.limb[l] = uint32_t(carry);
+        carry >>= 32;
+      }
+    }
+    if (compare(sum.limb, most.limb, basis::kMaxLimbs) > 0)
+      most = sum;
+  }
+  return most;
+}
 bool valid(i64 rows, i64 cols, i64 ld) {
   return rows > 0 && cols > 0 && ld >= rows &&
          ld <= INT64_MAX / cols / sizeof(double);
@@ -61,8 +80,15 @@ RefStatus gemm_with_budget(BitBudget q, const basis::Table &t, i64 m, i64 n,
       !quantize(B, ldb, n, k, false, q.qb, d.Y, d.b, d.exact_b, v))
     return RefStatus::NonFinite;
   d.certificate = certify(t, k, u.limb, v.limb, 4, 32);
-  if (!d.certificate.unique_crt)
-    return RefStatus::PlanRejected;
+  if (!d.certificate.unique_crt) {
+    // Fewer elements than K may be large: 2 max |X_i|_1 max |Y| < P, from the integers themselves.
+    constexpr int L = basis::kMaxLimbs;
+    uint32_t top_u[L]{}, top_v[L]{};
+    std::copy(u.limb, u.limb + 4, top_u), std::copy(v.limb, v.limb + 4, top_v);
+    if (!certify(t, 1, longest(d.X, m, k, true).limb, top_v, L, 32).unique_crt &&
+        !certify(t, 1, longest(d.Y, n, k, false).limb, top_u, L, 32).unique_crt)
+      return RefStatus::PlanRejected;
+  }
   encode(t, d.X, d.xr);
   encode(t, d.Y, d.yr);
   d.residues.resize(m * n * t.s);

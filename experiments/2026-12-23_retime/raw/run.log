@@ -1,0 +1,21 @@
+2026-12-23 18:24:19 library tests
+test_api rc=0 ALL TASK 21 TESTS PASSED
+ALL TASK 25 HOST TESTS PASSED
+ALL TASK 24 TESTS PASSED
+2026-12-23 18:25:10 real matrices
+2026-12-23 18:25:31 rc=0
+2026-12-23 18:25:31 host BLAS break-even
+measured; no numpy here: run tools/autotune/fit_host.py on /path/to/residuum/experiments/2026-12-23_retime/out/host elsewhere
+2026-12-23 18:26:32 rc=0
+2026-12-23 18:26:32 DGEMM
+2026-12-23 18:44:39 rc=0
+2026-12-23 18:44:39 ZGEMM
+2026-12-23 19:04:57 real matrices
+2026-12-23 19:04:57 rc=0
+2026-12-23 19:04:57 host BLAS break-even
+2026-12-23 19:04:57 rc=0
+2026-12-23 19:04:57 DGEMM
+2026-12-23 19:04:58 rc=0
+2026-12-23 19:04:58 ZGEMM
+2026-12-23 19:29:51 rc=0
+2026-12-23 19:29:51 finished

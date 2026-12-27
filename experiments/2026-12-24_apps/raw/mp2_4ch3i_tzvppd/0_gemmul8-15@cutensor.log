@@ -1,0 +1,11 @@
+gemmul8-15@cutensor: LD_PRELOAD=/path/to/residuum/third_party/GEMMul8/lib/libgemmul8.so GEMMUL8_BACKEND_GEMM=INT8 GEMMUL8_NUM_MOD_D_GEMM=15 GEMMUL8_FASTMODE_D_GEMM=1 python -B benchmarks/application/df_scf.py 4 mp2 def2-tzvppd ch3i
+ECP def2-tzvppd not found for  C
+ECP def2-tzvppd not found for  H
+/path/to/miniforge3/envs/pyscf-env/lib/python3.12/site-packages/pyscf/gto/basis/__init__.py:730: UserWarning: Basis may be available in basis-set-exchange. It is recommended to install basis-set-exchange: pip install basis-set-exchange
+  warnings.warn(
+4 CH3I, mp2/def2-tzvppd, 588 AOs, contraction by cuTENSOR
+first: SCF E = -1345.153954864119 Ha, 14 cycles, 4.01 s
+first: MP2 correlation = -3.186444315656 Ha, 2.89 s
+second: SCF E = -1345.153954864120 Ha, 14 cycles, 3.35 s
+second: MP2 correlation = -3.186444315656 Ha, 2.87 s
+status rc=0 peak_mib=27884

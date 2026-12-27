@@ -1,0 +1,112 @@
+#!/usr/bin/env python3
+"""gen_md_general_df64.py md_contract_j.cu > md_contract_j_df64.cu
+
+Rewrites the general J kernel for one density matrix, md_j_1dm_kernel, like gen_md_j_df64.py does
+the unrolled ones. The rest of the file, with the kernel for several matrices, is unchanged."""
+import re
+import sys
+
+import gen_md_j_df64 as j
+
+k = j.k
+k.ARRAYS |= {"Rt", "Rt_tmp", "vj_kl"}
+
+ITER = '''
+#define BOYS_LARGE
+%s
+__device__
+inline void iter_Rt_n_df64(residuum::df64 *Rt, residuum::df64 rx, residuum::df64 ry, residuum::df64 rz, int l,
+                      int nsq_per_block, int gout_id, int gout_stride)
+{
+    int nf2 = (l + 1) * (l + 2) / 2;
+    int nf3 = nf2 * (l + 3) / 3;
+    int offsets = nf3 * l / 4 - l;
+    uint16_t *p1 = c_Rt_idx + offsets;
+    int8_t *tuv_fac = c_Rt_tuv_fac + offsets;
+    residuum::df64 Rt_tmp[RT_TMP_SIZE];
+    nf2 -= 1;
+    nf3 -= 1;
+    for (int n = 0; n < RT_TMP_SIZE; ++n) {
+        int i = n * gout_stride + gout_id;
+        if (i >= nf3) break;
+        const residuum::df64 r = i < l ? rz : i < nf2 ? ry : rx;
+        const int m = i < l ? i : i < nf2 ? i - l : i - nf2;
+        Rt_tmp[n] = residuum::fma(r, Rt[m*nsq_per_block],
+                                  residuum::mul_f(Rt[p1[i]*nsq_per_block], float(tuv_fac[i])));
+    }
+    __syncthreads();
+    for (int n = 0; n < RT_TMP_SIZE; ++n) {
+        int i = n * gout_stride + gout_id;
+        if (i >= nf3) break;
+        Rt[(i+1)*nsq_per_block] = Rt_tmp[n];
+    }
+}
+''' % j.HELPER
+
+FIXED = {
+    "double theta = aij * akl / (aij + akl);": [
+        "const df64 rs = residuum::rsqrt(aij + akl), pq = aij * akl;", "const df64 theta = pq * (rs * rs);"],
+    "double *vj_kl = vj_kl_cache + sq_kl;": ["df64 *vj_kl = vj_kl_cache + sq_kl;"],
+    "double val = 0.;": ["df64 val{0.0f, 0.0f};"],
+    "val *= efg_phase[k];": ["val = residuum::mul_f(val, float(efg_phase[k]));"],
+    "val += __shfl_down_sync(mask, val, offset);": ["val = val + mddf::shfl_down(mask, val, offset);"],
+    "vj_kl[k*bsizey] += val;": ["vj_kl[k*bsizey] = vj_kl[k*bsizey] + val;"],
+    "double dm_kl = efg_phase[k] * dm[kl_loc0+k];": ["df64 dm_kl = residuum::mul_f(df64(dm[kl_loc0+k]), float(efg_phase[k]));"],
+    "iter_Rt_n(Rt, xpq, ypq, zpq, n, nsq_per_block, gout_id, gout_stride);": [
+        "iter_Rt_n_df64(Rt, xpq, ypq, zpq, n, nsq_per_block, gout_id, gout_stride);"],
+    "boys_fn(gamma_inc, theta, rr, omega, fac/(aij*akl*sqrt(aij+akl)), order, 0, nsq_per_block);": [
+        "mddf::boys_fn_n(gamma_inc, nsq_per_block, order, theta, rr, omega, fac * rs / pq);"],
+}
+
+
+def quartet(l):
+    ind, s = re.match(r"(\s*)(.*)", l).groups()
+    s = re.sub(r"\s*//.*", "", s)
+    if s in FIXED:
+        return [ind + x for x in FIXED[s]]
+    if s.startswith("#pragma"):
+        return [ind + s]
+    if m := re.fullmatch(r"(Rt\[.*?\]) = (.*);", s):
+        return [ind + "%s = %s;" % (m[1], k.expr(m[2]))]
+    if m := re.fullmatch(r"(val|vj_ij\[n\]) \+= (s \* .*);", s):
+        return [ind + "%s = %s;" % (m[1], k.expr(m[2], m[1]))]
+    if m := re.fullmatch(r"double s = (Rt\[.*\]);", s):
+        return [ind + "df64 s = %s;" % m[1]]
+    return j.quartet(l)
+
+
+src = open(sys.argv[1]).read()
+a = src.index("__global__\nvoid md_j_1dm_kernel(")
+b = src.index("\n}\n", a) + 3
+text = src[a:b]
+
+
+def sub(p, r, s, n=1):
+    s, c = re.subn(p, r, s, flags=re.M)
+    assert c == n, (p, c)
+    return s
+
+
+x = text.index("        for (int batch_kl = 0; batch_kl < tiley; ++batch_kl) {")
+y = text.index("        {\n            double *vj_cache = Rp_cache + t_id;")
+head, body, tail = text[:x], text[x:y], text[y:]
+head = sub(r"extern __shared__ double vj_kl_cache\[\];", "using residuum::df64;\n    extern __shared__ double vj_kl_shared[];\n"
+           "    df64 *vj_kl_cache = reinterpret_cast<df64 *>(vj_kl_shared);", head)
+head = sub(r"double \*(Rq_cache|Rp_cache|dm_ij_cache|gamma_inc|Rt) =", r"df64 *\1 =", head, 5)
+head = sub(r"vj_kl_cache\[n\] = 0;", "vj_kl_cache[n] = df64{0.0f, 0.0f};", head)
+head = sub(r"(R[pq]_cache\[.*?\]) = ([xyz]ij|[xyz]kl|aij|akl);", r"\1 = df64(\2);", head, 8)
+head = sub(r"(R[pq]_cache\[.*?\]) = ([12])e5;", r"\1 = df64{\2e5f, 0.0f};", head, 6)
+head = sub(r"(R[pq]_cache\[.*?\]) = 1\.;", r"\1 = df64{1.0f, 0.0f};", head, 2)
+head = sub(r"(dm_ij_cache\[n\*threadsx\]) = (dm\[ij_loc0\+n\]);", r"\1 = df64(\2);", head)
+head = sub(r"double vj_ij\[", "df64 vj_ij[", head)
+head = sub(r"vj_ij\[n\] = 0\.;", "vj_ij[n] = df64{0.0f, 0.0f};", head)
+body = re.sub(r"(boys_fn\(.*,)\n\s*(order, 0, nsq_per_block\);)", r"\1 \2", body)
+out = []
+for l in body.rstrip().split("\n"):
+    out += quartet(l)
+tail = sub(r"double \*vj_cache = Rp_cache", "df64 *vj_cache = Rp_cache", tail)
+tail = sub(r"vj_cache\[0\] \+= (vj_cache\[.*?\]);", r"vj_cache[0] = vj_cache[0] + \1;", tail)
+tail = sub(r"(atomicAdd\(vj\+ij_loc0\+i, vj_cache\[0\])\);", r"\1.to_double());", tail)
+tail = sub(r"(atomicAdd\(vj\+kl_loc0\+kl, vj_kl_cache\[.*\])\);", r"\1.to_double());", tail)
+sys.stdout.write("// Generated by gen_md_general_df64.py from gpu4pyscf's md_contract_j.cu. Do not edit.\n" +
+                 src[:a] + ITER + "\n" + head + "\n".join(out) + "\n" + tail + src[b:])

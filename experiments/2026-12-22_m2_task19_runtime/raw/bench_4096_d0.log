@@ -1,0 +1,13 @@
+n=4096 uniform
+sync                           4.281 ms   +0.0%  32.11 TFLOP/s | s=16 strassen=0 block 4096x4096x4096 ws 768 MiB | scan 0.26 sync 0.01 product 0.00 encode 0.63 mul 2.95 crt 0.42 native 0.00
+fixed, no native               4.693 ms   +9.6%  29.29 TFLOP/s | s=16 strassen=0 block 4096x4096x4096 ws 768 MiB | scan 0.27 sync 0.00 product 0.00 encode 0.65 mul 3.18 crt 0.45 native 0.00
+fixed, native every time      87.091 ms +1934.5%   1.58 TFLOP/s | s=16 strassen=0 block 4096x4096x4096 ws 768 MiB | scan 0.27 sync 0.00 product 0.00 encode 0.64 mul 2.94 crt 0.42 native 82.66
+  prepared: s=16 q=55, 256 MiB each
+prepared A                     3.800 ms  -11.2%  36.16 TFLOP/s | s=16 strassen=0 block 4096x4096x4096 ws 512 MiB | scan 0.12 sync 0.01 product 0.00 encode 0.30 mul 2.96 crt 0.43 native 0.00
+prepared A and B               3.690 ms  -13.8%  37.25 TFLOP/s | s=16 strassen=0 block 4096x4096x4096 ws 256 MiB | scan 0.01 sync 0.01 product 0.00 encode 0.00 mul 3.26 crt 0.45 native 0.00
+K panels                       5.622 ms  +31.3%  24.45 TFLOP/s | s=16 strassen=0 block 4096x4096x2048 ws 768 MiB | scan 0.26 sync 0.01 product 0.00 encode 0.67 mul 4.27 crt 0.44 native 0.00
+M/N blocks, same limit         4.681 ms   +9.4%  29.36 TFLOP/s | s=16 strassen=0 block 4096x4096x4096 ws 768 MiB | scan 0.27 sync 0.01 product 0.00 encode 0.66 mul 3.28 crt 0.45 native 0.00
+K panels                       7.742 ms  +80.9%  17.75 TFLOP/s | s=16 strassen=0 block 4096x4096x1024 ws 640 MiB | scan 0.26 sync 0.01 product 0.00 encode 0.68 mul 6.34 crt 0.44 native 0.00
+M/N blocks, same limit         4.794 ms  +12.0%  28.67 TFLOP/s | s=16 strassen=0 block 4096x2048x4096 ws 512 MiB | scan 0.27 sync 0.01 product 0.00 encode 0.67 mul 3.39 crt 0.45 native 0.00
+K panels                      11.912 ms +178.3%  11.54 TFLOP/s | s=16 strassen=0 block 4096x4096x512 ws 576 MiB | scan 0.26 sync 0.01 product 0.00 encode 0.72 mul 10.46 crt 0.44 native 0.00
+M/N blocks, same limit         4.794 ms  +12.0%  28.67 TFLOP/s | s=16 strassen=0 block 4096x2048x4096 ws 512 MiB | scan 0.27 sync 0.01 product 0.00 encode 0.67 mul 3.39 crt 0.45 native 0.00

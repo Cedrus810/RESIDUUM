@@ -1,0 +1,4 @@
+cuBLAS 130800
+GPU shared, timing repeated
+phi=4 n=8192 NativeCompat: s=21 outliers=4 windows=0x2 | scan 1.08 sync 0.01 product/split 4.08 encode 6.21 modgemm 29.42 crt 6.08 total 50.04 ms | max l1/inf 35 34
+phi=4 n=8192 FastFp64: s=16 outliers=0 windows=0x0 | scan 0.87 sync 0.01 product/split 0.00 encode 2.67 modgemm 22.44 crt 1.84 total 27.86 ms | max l1/inf 19 22

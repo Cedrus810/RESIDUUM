@@ -1,0 +1,2 @@
+src/runtime/runtime.cu(137): error: identifier "cudaDeviceGetName" is undefined
+1 error detected in the compilation of "src/runtime/runtime.cu".

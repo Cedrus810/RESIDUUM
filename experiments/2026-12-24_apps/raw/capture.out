@@ -1,0 +1,13 @@
+status rc=0
+136 products, 2.5G in /path/to/residuum/experiments/2026-12-24_apps/raw/aug8w-saved
+method              products  beyond contract  and beyond native  failed  worst ratio
+cublas_emulated          136               18                  0       0        5.147
+cublas_native            136              130                  0       0        27.29
+gemmul8_int8_14          136              136                113       0    5.962e+15
+gemmul8_int8_15          136              100                 59       0    5.898e+15
+gemmul8_int8_16          136               38                 23       0    5.803e+15
+gemmul8_int8_17          136               23                 15       0    5.803e+15
+gemmul8_int8_18          136               16                 13       0    5.803e+15
+gemmul8_int8_19          136               12                 12       0    5.713e+15
+gemmul8_int8_20          136               12                 11       0    5.713e+15
+residuum                 136                9                  0       0        7.771

@@ -1,0 +1,57 @@
+native@cupy: CONTRACT_ENGINE=cupy python -B benchmarks/application/df_scf.py 16 mp2 def2-tzvpp
+/path/to/miniforge3/envs/pyscf-env/lib/python3.12/site-packages/gpu4pyscf/lib/cutensor.py:154: UserWarning: using cupy as the tensor contraction engine.
+  warnings.warn(f'using {contract_engine} as the tensor contraction engine.')
+16 H2O, mp2/def2-tzvpp, 944 AOs, contraction by cupy
+first: SCF E = -1216.869949766121 Ha, 11 cycles, 7.71 s
+Traceback (most recent call last):
+  File "/path/to/residuum/benchmarks/application/df_scf.py", line 67, in <module>
+    _, seconds = timed(mp.kernel)
+                 ^^^^^^^^^^^^^^^^
+  File "/path/to/residuum/benchmarks/application/df_scf.py", line 48, in timed
+    value = f()
+            ^^^
+  File "/path/to/miniforge3/envs/pyscf-env/lib/python3.12/site-packages/gpu4pyscf/mp/dfmp2.py", line 198, in kernel
+    self._kernel_impl(*args, **kwargs)
+  File "/path/to/miniforge3/envs/pyscf-env/lib/python3.12/site-packages/gpu4pyscf/mp/dfmp2.py", line 74, in kernel
+    result = dfmp2_drivers.dfmp2_kernel_one_gpu(
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/path/to/miniforge3/envs/pyscf-env/lib/python3.12/site-packages/gpu4pyscf/mp/dfmp2_drivers.py", line 81, in dfmp2_kernel_one_gpu
+    cderi_ovl_gpu = get_j3c_ovl(mol, intopt, [occ_coeff], [vir_coeff], [cderi_ovl_gpu], log=log)[0]
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/path/to/miniforge3/envs/pyscf-env/lib/python3.12/site-packages/gpu4pyscf/mp/dfmp2_addons.py", line 935, in get_j3c_ovl_gpu_bdiv
+    get_j3c_ovl_cart_bdiv_gpu(intopt, occ_coeff_set, vir_coeff_set, j3c_ovl_cart_set, aux_batch_size, log=log)
+  File "/path/to/miniforge3/envs/pyscf-env/lib/python3.12/site-packages/gpu4pyscf/mp/dfmp2_addons.py", line 785, in get_j3c_ovl_cart_bdiv_gpu
+    contract('uvP, ui -> ivP', j3c_expand_pair, occ_coeff_cart, out=j3c_obx_sorted)
+  File "/path/to/miniforge3/envs/pyscf-env/lib/python3.12/site-packages/gpu4pyscf/lib/cutensor.py", line 157, in contract
+    return _contract_einsum(pattern, a, b, alpha, beta, out, einsum)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/path/to/miniforge3/envs/pyscf-env/lib/python3.12/site-packages/gpu4pyscf/lib/cutensor.py", line 60, in _contract_einsum
+    out[:] = einsum(pattern, a, b)
+             ^^^^^^^^^^^^^^^^^^^^^
+  File "/path/to/miniforge3/envs/pyscf-env/lib/python3.12/site-packages/cupy/linalg/_einsum.py", line 672, in einsum
+    arr_out, sub_out = reduced_binary_einsum(
+                       ^^^^^^^^^^^^^^^^^^^^^^
+  File "/path/to/miniforge3/envs/pyscf-env/lib/python3.12/site-packages/cupy/linalg/_einsum.py", line 414, in reduced_binary_einsum
+    tmp1, shapes1 = _flatten_transpose(arr1, [bs1, cs1, ts1])
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/path/to/miniforge3/envs/pyscf-env/lib/python3.12/site-packages/cupy/linalg/_einsum.py", line 298, in _flatten_transpose
+    a.transpose(transpose_axes).reshape(
+  File "cupy/_core/core.pyx", line 1041, in cupy._core.core._ndarray_base.reshape
+  File "cupy/_core/_routines_manipulation.pyx", line 93, in cupy._core._routines_manipulation._ndarray_reshape
+  File "cupy/_core/_routines_manipulation.pyx", line 376, in cupy._core._routines_manipulation._reshape
+  File "cupy/_core/core.pyx", line 887, in cupy._core.core._ndarray_base.copy
+  File "cupy/_core/core.pyx", line 811, in cupy._core.core._ndarray_base.astype
+  File "cupy/_core/core.pyx", line 770, in cupy._core.core._ndarray_base._astype
+  File "cupy/_core/core.pyx", line 176, in cupy._core.core.ndarray.__new__
+  File "cupy/_core/core.pyx", line 282, in cupy._core.core._ndarray_base._init
+  File "cupy/cuda/memory.pyx", line 904, in cupy.cuda.memory.alloc
+  File "/path/to/miniforge3/envs/pyscf-env/lib/python3.12/site-packages/gpu4pyscf/lib/cupy_helper.py", line 1223, in malloc
+    return cuda_malloc(size)
+           ^^^^^^^^^^^^^^^^^
+  File "cupy/cuda/memory.pyx", line 769, in cupy.cuda.memory._malloc
+  File "cupy/cuda/memory.pyx", line 770, in cupy.cuda.memory._malloc
+  File "cupy/cuda/memory.pyx", line 119, in cupy.cuda.memory.Memory.__init__
+  File "cupy_backends/cuda/api/runtime.pyx", line 519, in cupy_backends.cuda.api.runtime.malloc
+  File "cupy_backends/cuda/api/runtime.pyx", line 146, in cupy_backends.cuda.api.runtime.check_status
+cupy_backends.cuda.api.runtime.CUDARuntimeError: cudaErrorMemoryAllocation: out of memory
+status rc=1 peak_mib=32090

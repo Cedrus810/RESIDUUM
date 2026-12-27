@@ -1,0 +1,10 @@
+=== 16:33:13 start
+written, 0 classes over 1e-9, cuda: no error
+compared, 0 classes over 1e-9, cuda: no error
+base     E=-1223.385592309165 cycles=12 SCF=48.63s grad=10.52s dE=0.0e+00 dg=0.0e+00
+base     E=-1223.385592309164 cycles=12 SCF=47.86s grad=10.49s dE=4.5e-13 dg=3.4e-13
+df64_jk  E=-1223.385592309163 cycles=12 SCF=21.43s grad=7.34s dE=1.8e-12 dg=1.2e-12
+df64_jkg E=-1223.385592309164 cycles=12 SCF=21.46s grad=4.70s dE=4.5e-13 dg=6.9e-12
+df64_jkg E=-1223.385592309164 cycles=12 SCF=21.42s grad=4.70s dE=4.5e-13 dg=7.2e-12
+base     E=-1223.385592309164 cycles=12 SCF=47.92s grad=10.45s dE=4.5e-13 dg=6.1e-13
+=== 16:38:09 QUEUE DONE

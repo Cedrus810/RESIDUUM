@@ -1,0 +1,8 @@
+/path/to/gpu4pyscf_df64/venv/lib64/python3.12/site-packages/gpu4pyscf/lib/cutensor.py:154: UserWarning: using cupy as the tensor contraction engine.
+  warnings.warn(f'using {contract_engine} as the tensor contraction engine.')
+base     E=-1223.385592309166 cycles=12 SCF=48.61s grad=10.47s dE=0.0e+00 dg=0.0e+00
+base     E=-1223.385592309165 cycles=12 SCF=47.89s grad=10.49s dE=4.5e-13 dg=4.2e-13
+df64_k2  E=-1223.385592309162 cycles=12 SCF=31.02s grad=7.39s dE=4.1e-12 dg=1.4e-12
+df64_jk  E=-1223.385592309163 cycles=12 SCF=21.43s grad=7.40s dE=2.3e-12 dg=1.1e-12
+df64_jk  E=-1223.385592309165 cycles=12 SCF=21.43s grad=7.41s dE=4.5e-13 dg=1.1e-12
+base     E=-1223.385592309165 cycles=12 SCF=47.98s grad=10.47s dE=9.1e-13 dg=5.0e-13

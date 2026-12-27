@@ -50,9 +50,11 @@ struct EventTimer {
 M1Workspace::~M1Workspace() {
   if (ptr)
     cudaFree(ptr);
+  if (head)
+    cudaFree(head);
 }
 
-int M1Workspace::ensure(size_t bytes) {
+static int grow(void *&ptr, size_t &capacity, size_t bytes) {
   if (bytes <= capacity)
     return 0;
   if (ptr) {
@@ -67,6 +69,23 @@ int M1Workspace::ensure(size_t bytes) {
     return int(M1Status::AllocFailed);
   capacity = bytes;
   return 0;
+}
+
+static int grow(M1Workspace &w, void *&ptr, size_t &capacity, size_t bytes) {
+  if (bytes <= capacity)
+    return 0;
+  if (w.frozen)
+    return int(M1Status::AllocFailed);
+  int rc = grow(ptr, capacity, bytes);
+  if (rc && w.reclaim) {
+    w.reclaim();
+    rc = grow(ptr, capacity, bytes);
+  }
+  return rc;
+}
+int M1Workspace::ensure(size_t bytes) { return grow(*this, ptr, capacity, bytes); }
+int M1Workspace::ensure_head(size_t bytes) {
+  return grow(*this, head, head_capacity, bytes);
 }
 
 int dgemm_m1(cudaStream_t s, const M1Plan &plan, int64_t m, int64_t n,
@@ -198,7 +217,16 @@ int dgemm_m1(cudaStream_t s, const M1Plan &plan, int64_t m, int64_t n,
   } else {
     // 4. Batched 3D-grid multi-modulus INT8 MMA GEMM (or per-modulus fallback)
     timer.begin(s);
-    if (use_tn) {
+    if (use_tn && plan.launch == 1) {
+      for (int l = 0; l < t->s; ++l) {
+        ModGemmConfig cfg = plan.cfg;
+        cfg.chunk = cert.chunk[l];
+        if (modgemm_tn(s, cfg, t->moduli[l], m, n, k, d_xr + int64_t(l) * m * k,
+                       d_yr + int64_t(l) * k * n, d_R + int64_t(l) * m * n,
+                       m) != 0)
+          return int(M1Status::ExecutionFailed);
+      }
+    } else if (use_tn) {
       if (modgemm_tn_batched(s, t->s, t->moduli, cert.chunk, m, n, k, d_xr,
                              d_yr, d_R, m) != 0)
         return int(M1Status::ExecutionFailed);

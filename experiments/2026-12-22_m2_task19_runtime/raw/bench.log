@@ -1,0 +1,56 @@
+n=4096 uniform
+sync                           4.281 ms   +0.0%  32.11 TFLOP/s | s=16 strassen=0 block 4096x4096x4096 ws 768 MiB | scan 0.26 sync 0.01 product 0.00 encode 0.63 mul 2.95 crt 0.42 native 0.00
+fixed, no native               4.693 ms   +9.6%  29.29 TFLOP/s | s=16 strassen=0 block 4096x4096x4096 ws 768 MiB | scan 0.27 sync 0.00 product 0.00 encode 0.65 mul 3.18 crt 0.45 native 0.00
+fixed, native every time      87.091 ms +1934.5%   1.58 TFLOP/s | s=16 strassen=0 block 4096x4096x4096 ws 768 MiB | scan 0.27 sync 0.00 product 0.00 encode 0.64 mul 2.94 crt 0.42 native 82.66
+  prepared: s=16 q=55, 256 MiB each
+prepared A                     3.800 ms  -11.2%  36.16 TFLOP/s | s=16 strassen=0 block 4096x4096x4096 ws 512 MiB | scan 0.12 sync 0.01 product 0.00 encode 0.30 mul 2.96 crt 0.43 native 0.00
+prepared A and B               3.690 ms  -13.8%  37.25 TFLOP/s | s=16 strassen=0 block 4096x4096x4096 ws 256 MiB | scan 0.01 sync 0.01 product 0.00 encode 0.00 mul 3.26 crt 0.45 native 0.00
+K panels                       5.622 ms  +31.3%  24.45 TFLOP/s | s=16 strassen=0 block 4096x4096x2048 ws 768 MiB | scan 0.26 sync 0.01 product 0.00 encode 0.67 mul 4.27 crt 0.44 native 0.00
+M/N blocks, same limit         4.681 ms   +9.4%  29.36 TFLOP/s | s=16 strassen=0 block 4096x4096x4096 ws 768 MiB | scan 0.27 sync 0.01 product 0.00 encode 0.66 mul 3.28 crt 0.45 native 0.00
+K panels                       7.742 ms  +80.9%  17.75 TFLOP/s | s=16 strassen=0 block 4096x4096x1024 ws 640 MiB | scan 0.26 sync 0.01 product 0.00 encode 0.68 mul 6.34 crt 0.44 native 0.00
+M/N blocks, same limit         4.794 ms  +12.0%  28.67 TFLOP/s | s=16 strassen=0 block 4096x2048x4096 ws 512 MiB | scan 0.27 sync 0.01 product 0.00 encode 0.67 mul 3.39 crt 0.45 native 0.00
+K panels                      11.912 ms +178.3%  11.54 TFLOP/s | s=16 strassen=0 block 4096x4096x512 ws 576 MiB | scan 0.26 sync 0.01 product 0.00 encode 0.72 mul 10.46 crt 0.44 native 0.00
+M/N blocks, same limit         4.794 ms  +12.0%  28.67 TFLOP/s | s=16 strassen=0 block 4096x2048x4096 ws 512 MiB | scan 0.27 sync 0.01 product 0.00 encode 0.67 mul 3.39 crt 0.45 native 0.00
+n=4096 normal
+sync                           5.066 ms   +0.0%  27.13 TFLOP/s | s=17 strassen=0 block 4096x4096x4096 ws 816 MiB | scan 0.26 sync 0.01 product 0.49 encode 0.69 mul 3.22 crt 0.48 native 0.00
+fixed, no native               5.450 ms   +7.6%  25.22 TFLOP/s | s=17 strassen=0 block 4096x4096x4096 ws 816 MiB | scan 0.27 sync 0.00 product 0.49 encode 0.71 mul 3.35 crt 0.50 native 0.00
+fixed, native every time      87.850 ms +1634.0%   1.56 TFLOP/s | s=17 strassen=0 block 4096x4096x4096 ws 816 MiB | scan 0.27 sync 0.00 product 0.48 encode 0.68 mul 3.12 crt 0.47 native 82.65
+  prepared: s=17 q=59, 272 MiB each
+prepared A                     4.582 ms   -9.6%  30.00 TFLOP/s | s=17 strassen=0 block 4096x4096x4096 ws 544 MiB | scan 0.11 sync 0.01 product 0.51 encode 0.34 mul 3.15 crt 0.48 native 0.00
+prepared A and B               4.371 ms  -13.7%  31.45 TFLOP/s | s=17 strassen=0 block 4096x4096x4096 ws 272 MiB | scan 0.01 sync 0.01 product 0.51 encode 0.00 mul 3.37 crt 0.50 native 0.00
+K panels                       6.479 ms  +27.9%  21.21 TFLOP/s | s=17 strassen=0 block 4096x4096x2048 ws 816 MiB | scan 0.26 sync 0.01 product 0.51 encode 0.73 mul 4.53 crt 0.49 native 0.00
+M/N blocks, same limit         5.453 ms   +7.6%  25.20 TFLOP/s | s=17 strassen=0 block 4096x4096x4096 ws 816 MiB | scan 0.26 sync 0.01 product 0.51 encode 0.73 mul 3.43 crt 0.50 native 0.00
+K panels                       8.741 ms  +72.5%  15.72 TFLOP/s | s=17 strassen=0 block 4096x4096x1024 ws 680 MiB | scan 0.26 sync 0.01 product 0.50 encode 0.72 mul 6.74 crt 0.49 native 0.00
+M/N blocks, same limit         5.549 ms   +9.5%  24.77 TFLOP/s | s=17 strassen=0 block 4096x2048x4096 ws 544 MiB | scan 0.27 sync 0.01 product 0.51 encode 0.73 mul 3.52 crt 0.51 native 0.00
+K panels                      13.245 ms +161.4%  10.38 TFLOP/s | s=17 strassen=0 block 4096x4096x512 ws 612 MiB | scan 0.26 sync 0.01 product 0.51 encode 0.75 mul 11.20 crt 0.49 native 0.00
+M/N blocks, same limit         5.567 ms   +9.9%  24.69 TFLOP/s | s=17 strassen=0 block 4096x2048x4096 ws 544 MiB | scan 0.26 sync 0.01 product 0.51 encode 0.73 mul 3.52 crt 0.51 native 0.00
+n=8192 uniform
+sync                          30.634 ms   +0.0%  35.89 TFLOP/s | s=16 strassen=1 block 8192x8192x8192 ws 5376 MiB | scan 0.88 sync 0.01 product 0.00 encode 3.93 mul 23.48 crt 2.90 native 0.00
+fixed, no native              31.453 ms   +2.7%  34.96 TFLOP/s | s=16 strassen=1 block 8192x8192x8192 ws 5376 MiB | scan 0.89 sync 0.00 product 0.00 encode 3.87 mul 22.98 crt 2.91 native 0.00
+fixed, native every time     677.990 ms +2113.2%   1.62 TFLOP/s | s=16 strassen=1 block 8192x8192x8192 ws 5376 MiB | scan 0.88 sync 0.00 product 0.00 encode 3.77 mul 20.55 crt 2.72 native 649.38
+  prepared: s=16 q=55, 1024 MiB each
+prepared A                    29.350 ms   -4.2%  37.46 TFLOP/s | s=16 strassen=0 block 8192x8192x8192 ws 2048 MiB | scan 0.40 sync 0.01 product 0.00 encode 1.46 mul 25.87 crt 1.85 native 0.00
+prepared A and B              27.789 ms   -9.3%  39.57 TFLOP/s | s=16 strassen=0 block 8192x8192x8192 ws 1024 MiB | scan 0.01 sync 0.01 product 0.00 encode 0.00 mul 25.90 crt 1.86 native 0.00
+K panels                      34.776 ms  +13.5%  31.62 TFLOP/s | s=16 strassen=0 block 8192x8192x4096 ws 3072 MiB | scan 0.88 sync 0.01 product 0.00 encode 2.89 mul 29.17 crt 1.79 native 0.00
+M/N blocks, same limit        31.269 ms   +2.1%  35.16 TFLOP/s | s=16 strassen=0 block 8192x8192x8192 ws 3072 MiB | scan 0.88 sync 0.01 product 0.00 encode 2.93 mul 25.91 crt 1.85 native 0.00
+K panels                      42.770 ms  +39.6%  25.71 TFLOP/s | s=16 strassen=0 block 8192x8192x2048 ws 2560 MiB | scan 0.88 sync 0.01 product 0.00 encode 2.79 mul 37.30 crt 1.80 native 0.00
+M/N blocks, same limit        31.269 ms   +2.1%  35.16 TFLOP/s | s=16 strassen=0 block 8192x4096x8192 ws 2048 MiB | scan 0.88 sync 0.01 product 0.00 encode 2.91 mul 25.53 crt 1.81 native 0.00
+K panels                      59.105 ms  +92.9%  18.60 TFLOP/s | s=16 strassen=0 block 8192x8192x1024 ws 2304 MiB | scan 0.89 sync 0.01 product 0.00 encode 2.71 mul 53.67 crt 1.80 native 0.00
+M/N blocks, same limit        31.389 ms   +2.5%  35.03 TFLOP/s | s=16 strassen=0 block 8192x4096x8192 ws 2048 MiB | scan 0.88 sync 0.01 product 0.00 encode 2.92 mul 25.74 crt 1.84 native 0.00
+n=8192 normal
+sync                          35.005 ms   +0.0%  31.41 TFLOP/s | s=17 strassen=1 block 8192x8192x8192 ws 5712 MiB | scan 0.88 sync 0.01 product 2.54 encode 4.19 mul 24.64 crt 3.03 native 0.00
+fixed, no native              35.820 ms   +2.3%  30.70 TFLOP/s | s=17 strassen=1 block 8192x8192x8192 ws 5712 MiB | scan 0.89 sync 0.00 product 2.50 encode 4.10 mul 24.48 crt 3.03 native 0.00
+fixed, native every time     682.036 ms +1848.4%   1.61 TFLOP/s | s=17 strassen=1 block 8192x8192x8192 ws 5712 MiB | scan 0.88 sync 0.00 product 2.43 encode 3.98 mul 21.84 crt 2.82 native 649.38
+  prepared: s=17 q=59, 1088 MiB each
+prepared A                    33.470 ms   -4.4%  32.85 TFLOP/s | s=17 strassen=0 block 8192x8192x8192 ws 2176 MiB | scan 0.39 sync 0.01 product 2.55 encode 1.59 mul 27.12 crt 2.07 native 0.00
+prepared A and B              31.980 ms   -8.6%  34.38 TFLOP/s | s=17 strassen=0 block 8192x8192x8192 ws 1088 MiB | scan 0.01 sync 0.01 product 2.58 encode 0.00 mul 27.15 crt 2.06 native 0.00
+K panels                      39.642 ms  +13.2%  27.74 TFLOP/s | s=17 strassen=0 block 8192x8192x4096 ws 3264 MiB | scan 0.88 sync 0.01 product 2.50 encode 3.07 mul 31.06 crt 2.00 native 0.00
+M/N blocks, same limit        35.673 ms   +1.9%  30.82 TFLOP/s | s=17 strassen=0 block 8192x8192x8192 ws 3264 MiB | scan 0.89 sync 0.01 product 2.58 encode 3.20 mul 27.25 crt 2.06 native 0.00
+K panels                      48.125 ms  +37.5%  22.85 TFLOP/s | s=17 strassen=0 block 8192x8192x2048 ws 2720 MiB | scan 0.88 sync 0.01 product 2.51 encode 2.97 mul 39.69 crt 2.00 native 0.00
+M/N blocks, same limit        35.581 ms   +1.6%  30.90 TFLOP/s | s=17 strassen=0 block 8192x4096x8192 ws 2176 MiB | scan 0.88 sync 0.01 product 2.53 encode 3.10 mul 27.03 crt 2.02 native 0.00
+K panels                      65.667 ms  +87.6%  16.74 TFLOP/s | s=17 strassen=0 block 8192x8192x1024 ws 2448 MiB | scan 0.89 sync 0.01 product 2.51 encode 2.88 mul 57.36 crt 2.00 native 0.00
+M/N blocks, same limit        35.734 ms   +2.1%  30.77 TFLOP/s | s=17 strassen=0 block 8192x4096x8192 ws 2176 MiB | scan 0.88 sync 0.01 product 2.55 encode 3.17 mul 27.23 crt 2.03 native 0.00
+uniform,4096,cublas_emulated,emulated,0,20,7.362,7.354,7.369,18.67,1.32,9.10e-18
+uniform,4096,contract_NativeCompat,emulated,16,20,4.428,4.408,4.438,31.04,0.499,6.98e-18
+phi=2,8192,cublas_emulated,emulated,0,20,46.744,46.703,46.850,23.52,1.67,1.32e-16
+phi=2,8192,contract_NativeCompat,emulated,21,20,43.766,43.317,44.040,25.12,0.5,6.74e-17

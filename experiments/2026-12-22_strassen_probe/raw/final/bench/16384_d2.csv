@@ -1,0 +1,6 @@
+dist,n,method,path,s,reps,ms_median,ms_p10,ms_p90,eff_tflops,max_ulp,max_e_elem
+phi=2,16384,cublas_native,native,0,3,5101.463,5101.226,5101.567,1.72,1.96e+04,9.32e-15
+phi=2,16384,cublas_emulated,emulated,0,20,371.202,370.438,371.842,23.70,1.82,1.35e-16
+phi=2,16384,fixed_s16,emulated,16,20,244.940,244.549,245.767,35.91,5.61e+04,1.74e-14
+phi=2,16384,contract_NativeCompat,emulated,21,20,357.740,357.124,358.288,24.59,0.499,5.80e-17
+phi=2,16384,contract_FastFp64,emulated,17,20,228.207,227.806,228.498,38.54,3.27e+03,7.75e-16

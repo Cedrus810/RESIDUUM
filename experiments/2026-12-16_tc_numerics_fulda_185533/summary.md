@@ -29,6 +29,6 @@ fulda，SM120，驱动 615.71.09，NVCC 13.4.92，显式 compute_120a → sm_120
 
 ## 可复核证据
 
-[逐例结果](observations.csv) · [分组统计](summary.json) · [检查器](memcheck.log) · [输入](inputs.bin) · [输出](answers.bin)
+[逐例结果](observations.csv) · [分组统计](summary.json) · [检查器](memcheck.log) · [输入](../OMITTED.md) · [输出](answers.bin)
 
 运行 `python3 -B tools/fingerprint/verify_tc.py experiments/2026-12-16_tc_numerics_fulda_185533` 可在 CPU 重建并反解输入、核对 CPU 参考和 CSV、原始输出与分组统计。整数位模式以十进制存储；rne_full 是两次运算的精确数学总和最终一次舍入。first_mismatch 对照此参考，first_loss 检查结果是否等于大项，两者独立。原始测量命令为 `bash tools/fingerprint/run_tc.sh`。首轮 15,604 样本被本次扩充覆盖，不合并计数。

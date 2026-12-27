@@ -1,0 +1,10 @@
+PASS V0 epilogue table (160 cases: 10 (alpha,beta) x 4 shapes x 4 ops, incl. alpha=-0.0)
+PASS V0 beta=0 with NaN old C -> no NaN (alpha 1, -2.5, 0)
+PASS V0 NaN/Inf alpha/beta follow the literal table
+PASS V0 failure never commits (NaN/Inf input, beta 0.5/0; PlanRejected)
+PASS V1 epilogue table (160 cases: 10 (alpha,beta) x 4 shapes x 4 ops, incl. alpha=-0.0)
+PASS V1 beta=0 with NaN old C -> no NaN (alpha 1, -2.5, 0)
+PASS V1 NaN/Inf alpha/beta follow the literal table
+PASS V1 failure never commits (NaN/Inf input, beta 0.5/0; PlanRejected)
+PASS alpha=+-0 with null A/B (beta 0 / 1 byte-identical / 0.5)
+ALL TASK 17 TESTS PASSED

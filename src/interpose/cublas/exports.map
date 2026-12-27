@@ -1,0 +1,14 @@
+libcublas.so.13 {
+  global: cublasDgemm_v2; cublasDgemm_v2_64; cublasZgemm_v2; cublasZgemm_v2_64; cublasGemmEx; cublasGemmEx_64;
+    cublasDgemmStridedBatched; cublasDgemmStridedBatched_64;
+    cublasGemmStridedBatchedEx; cublasGemmStridedBatchedEx_64; cublasDestroy_v2;
+  local: *;
+};
+libcutensor.1.7.0 {
+  global: cutensorDestroy;
+};
+libcutensor.2.0.0 {
+  global: cutensorCreateTensorDescriptor; cutensorDestroyTensorDescriptor; cutensorCreateContraction;
+    cutensorOperationDescriptorSetAttribute; cutensorDestroyOperationDescriptor; cutensorCreatePlan;
+    cutensorDestroyPlan; cutensorContract;
+};

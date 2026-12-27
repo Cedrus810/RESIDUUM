@@ -1,0 +1,4 @@
+{
+  global: dgemm_*; cblas_dgemm*; scipy_dgemm_*; scipy_cblas_dgemm*;
+  local: *;
+};

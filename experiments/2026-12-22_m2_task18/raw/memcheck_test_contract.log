@@ -1,0 +1,6 @@
+========= COMPUTE-SANITIZER
+PASS contract mode bit-identical to the CPU reference: 24 V0, 24 V1; 1 rejected with C unchanged; cache 4 hits
+  bases: s2 x6 s11 x4 s12 x12 s13 x2 s14 x6 s15 x12 s20 x6
+PASS workspace / tolerance / non-finite rejections leave C unchanged
+ALL TASK 18 GPU TESTS PASSED
+========= ERROR SUMMARY: 0 errors

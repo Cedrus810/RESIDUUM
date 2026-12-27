@@ -1,0 +1,12 @@
+N=16384 s=16
+  classic      213.775 ms  [  213.451   214.104]  n=5
+  pre4 A         5.669 ms  [    5.657     5.686]  n=176
+  pre7 A         8.061 ms  [    8.036    13.219]  n=112
+  pre4 B         9.267 ms  [    9.255     9.277]  n=92
+  pre7 B        13.211 ms  [   13.179    13.236]  n=68
+  7 half       180.938 ms  [  179.788   181.494]  n=5
+  post4          5.663 ms  [    5.647     5.702]  n=176
+  post7          7.651 ms  [    7.604     7.667]  n=131
+  classic 658.3 TOPS, half 680.6 TOPS
+  products save 32.837 ms; separate passes: net +3.914 ms (+1.9%); fused estimate: net +24.514 ms (+13.0%); result same
+  DISTURBED: 184700, <other process>

@@ -1,0 +1,5 @@
+# markov n=4096 barrier=60 kT, 2^24 steps, elements 1.3e-67 to 6.4e-03, P(left minimum -> x>0) = 1.045722212730804e-24
+method,p_cross,p_cross_error,p_minimum_to_minimum_error,negative_or_zero_elements,wrong_by_1e-6,ms,plans
+residuum,1.045722e-24,4.87e-12,4.85e-12,0.0000%,0.0000%,1733.0,19xnative(reason 2) 2xs=15 1xs=16+outliers 1xs=18+outliers 1xs=23+outliers
+residuum_panels4,1.045722e-24,7.28e-12,7.26e-12,0.0000%,0.0000%,1359.5,56xnative(reason 2) 8xs=15 4xs=16+outliers 6xs=18 4xs=18+outliers 4xs=19 2xs=20 2xs=21 2xs=22 4xs=23+outliers 4xs=24+outliers
+residuum_panels8,1.045722e-24,8.09e-12,8.07e-12,0.0000%,0.0000%,1288.1,96xnative(reason 2) 16xs=15 14xs=16 8xs=16+outliers 2xs=17 8xs=18+outliers 2xs=19 12xs=20 2xs=21 14xs=22 4xs=22+outliers 4xs=23+outliers 2xs=24 8xs=24+outliers

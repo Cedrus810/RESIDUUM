@@ -1,0 +1,15 @@
+=== 16:42:09 start
+== h2o4_qz: 12 atoms, 460 functions, l up to 4, largest exponent 6.14e+04
+  base  E=-305.8701641942 converged=True cycles=9 SCF=28.00s grad=9.33s max|J|=22.2 max|K|=9.81 EJ=282.53 EK=35.7176
+  df64  E=-305.8701641942 converged=True cycles=9 SCF=14.70s grad=2.49s dE=2.3e-13 dg=1.0e-12 | same density: max|dJ|=1.4e-13 max|dK|=1.1e-13 dEJ=1.7e-13 dEK=3.5e-13
+== mixed: 20 atoms, 494 functions, l up to 3, largest exponent 5.65e+05
+  base  E=-7023.0427540442 converged=True cycles=10 SCF=111.34s grad=43.68s max|J|=160 max|K|=47.5 EJ=4297.34 EK=304.833
+  df64  E=-7023.0427540441 converged=True cycles=10 SCF=35.58s grad=21.07s dE=1.8e-11 dg=1.6e-12 | same density: max|dJ|=4.7e-13 max|dK|=1.6e-12 dEJ=4.5e-12 dEK=2.3e-12
+== ferrocene: 21 atoms, 514 functions, l up to 4, largest exponent 3.01e+05
+  base  E=-1650.9951233791 converged=True cycles=23 SCF=331.18s grad=85.63s max|J|=111 max|K|=34.8 EJ=1636.92 EK=109.601
+  df64  E=-1650.9951233791 converged=True cycles=23 SCF=138.95s grad=32.24s dE=6.4e-12 dg=7.8e-09 | same density: max|dJ|=1.3e-12 max|dK|=3.2e-13 dEJ=2.2e-12 dEK=9.3e-13
+== h2o8_aug: 24 atoms, 736 functions, l up to 3, largest exponent 1.53e+04
+  base  E=-611.7012886234 converged=True cycles=12 SCF=46.04s grad=14.52s max|J|=27.6 max|K|=9.88 EJ=775.431 EK=71.3844
+  df64  E=-611.7012886234 converged=True cycles=12 SCF=23.16s grad=5.64s dE=2.7e-12 dg=5.1e-12 | same density: max|dJ|=4.7e-13 max|dK|=6.2e-14 dEJ=1.2e-14 dEK=3.0e-13
+ALL SYSTEMS DONE
+=== 16:58:49 QUEUE DONE

@@ -35,9 +35,20 @@ int modgemm_tn(cudaStream_t s, const ModGemmConfig &cfg, uint32_t p, int64_t m,
 
 // Multi-modulus 3D-grid batched TN GEMM: runs all `num_moduli` planes in one
 // launch (eliminates per-modulus wave-tail quantization on 170 SMs).
+// Uses the TMA kernel (256x128x128 blocks) when M > 128, K % 16 == 0 and the
+// inputs are 16-byte aligned, else the cp.async kernel below; same bits.
+// batch > 1: that many independent products per modulus. Plane z = l * batch + b of
+// Ap, Bp and Rp is member b modulo moduli[l]; num_moduli * batch <= 65535.
 int modgemm_tn_batched(cudaStream_t s, int num_moduli, const uint32_t *moduli,
                        const int *chunks, int64_t m, int64_t n, int64_t k,
                        const int8_t *Ap_all, const int8_t *Bp_all,
-                       uint8_t *Rp_all, int64_t ldr);
+                       uint8_t *Rp_all, int64_t ldr, int batch = 1);
+
+// The 128x128x64 cp.async kernel alone (fallback and test reference).
+int modgemm_tn_batched_cpasync(cudaStream_t s, int num_moduli,
+                               const uint32_t *moduli, const int *chunks,
+                               int64_t m, int64_t n, int64_t k,
+                               const int8_t *Ap_all, const int8_t *Bp_all,
+                               uint8_t *Rp_all, int64_t ldr, int batch = 1);
 
 } // namespace residuum::sm120

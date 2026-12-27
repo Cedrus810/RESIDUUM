@@ -1,0 +1,3 @@
+cuBLAS 130800
+uniform n=8192 NativeCompat: s=16 strassen=1 outliers=0 windows=0x0 | scan 1.04 sync 0.01 product/split 0.00 encode 5.32 modgemm 20.60 crt 2.74 total 32.40 ms | max l1/inf 4191 4201
+uniform n=8192 FastFp64: s=16 strassen=1 outliers=0 windows=0x0 | scan 0.87 sync 0.01 product/split 0.00 encode 3.79 modgemm 20.61 crt 2.72 total 28.03 ms | max l1/inf 4191 4201

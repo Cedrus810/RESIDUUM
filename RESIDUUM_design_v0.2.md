@@ -14,12 +14,7 @@
 
 **消费卡原生 FP64 太慢。RESIDUUM 把卡上所有计算单元（各精度 Tensor Core、FP32 / INT32 CUDA core、原生 FP64）都用起来，在明确的数值契约下给 FP64 计算提速。**
 
-用户原话（2026-12-16）：
-
-> 「我们要做的 不只是 INT8  要做 就是要做 fp64 加速 玩意儿。。。 fp32等 都大量纳入。。。。 我们要做的是  因为 消费卡 fp64太慢 要给 fp64+++++++速度」
-> 「就是  本身消费级gpu  我们只能有啥用啥 你理解吧。。。」
-> 「但是 你要考虑 科学计算 时候 tensor core 的确就是在吃灰。。。」
-> 「简单说压榨 没一点算力 同意吧」
+2026-12-16 确定的三点：INT8 只是手段，FP32 等单元同样纳入；消费卡上有啥用啥；科学计算时闲置的 Tensor Core 要用起来。
 
 ### 0.2 原则
 
@@ -317,9 +312,9 @@ struct Contract    { AccuracyPolicy accuracy; double atol, rtol; bool determinis
 
 ## 8. 数值契约
 
-| 策略 | 含义 | 认证口径（U1–U3 待用户确认） |
+| 策略 | 含义 | 认证口径（U1–U3，用户 2026-12-22 确认按默认） |
 |---|---|---|
-| `NATIVE_COMPAT`（默认） | 预定义的 FP64 forward error bound，含 $\gamma_K=Ku/(1-Ku)$ 部分 | 第一版充分条件：全部行列 exact；否则回退原生 |
+| `NATIVE_COMPAT`（默认） | 预定义的 FP64 forward error bound，含 $\gamma_K=Ku/(1-Ku)$ 部分 | bound ≤ u·\|A\|\|B\|（2026-12-22 放宽）：全部行列 exact，或由 INT8 下界平面证明；否则回退原生 |
 | `BOUNDED` | 用户给 atol / rtol | 逐元素 atol + rtol·‖A_i‖₁‖B_j‖∞ |
 | `FAST_FP64` | 显式 opt-in，normalized 1e-14 | 行列范数代理 |
 | `CORRECT_ROUND`（研究） | 精确乘积后一次 RNE | 全 exact 时 RNS 路径已满足；一般情形需要 superaccumulator |
@@ -471,7 +466,7 @@ tools/report/{metrics,ceilings}.py
 
 | v0.1 | v0.2 | 变化 |
 |---|---|---|
-| §0 项目定义 | §0 | 目标改为「FP64 加速、有啥用啥」，加入用户原话 |
+| §0 项目定义 | §0 | 目标改为「FP64 加速、有啥用啥」 |
 | §1 现状 | §1 | 补 BF16x9 只面向数据中心卡 |
 | §2 硬件模型 | §2 | 首发改为 SM120；单元表扩展到全部单元；补「不得当作公理」 |
 | §3 架构 | §3 | 加 RIR 层和设备端原语层 |

@@ -1,0 +1,4 @@
+========= COMPUTE-SANITIZER
+PASS alpha=+-0 with null A/B (beta 0 / 1 byte-identical / 0.5)
+PASS memcheck subset
+========= ERROR SUMMARY: 0 errors

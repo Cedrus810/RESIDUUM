@@ -1,5 +1,5 @@
 {
-  "device": "GPU-2c8d9bfb-18ca-582e-fab8-dcb01e3da0d0, NVIDIA GeForce RTX 5090, 615.71.09, 00000000:02:00.0, 575.00 W",
+  "device": "GPU-<redacted>, NVIDIA GeForce RTX 5090, 615.71.09, 00000000:02:00.0, 575.00 W",
   "nvcc": "nvcc: NVIDIA (R) Cuda compiler driver\nCopyright (c) 2005-2026 NVIDIA Corporation\nBuilt on Tue_Sep_01_08:45:21_PDT_2026\nCuda compilation tools, release 13.4, V13.4.92\nBuild cuda_13.4.r13.4/compiler.38855100_0\n",
   "allowed": {
     "mma_f16_f32acc": true,

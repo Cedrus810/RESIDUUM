@@ -1,0 +1,9 @@
+cuBLAS 130800
+uniform n=2048 NativeCompat: s=16 outliers=0 windows=0x0 | scan 0.24 sync 0.01 product/split 0.00 encode 0.16 modgemm 0.42 crt 0.17 total 1.09 ms | max l1/inf 1074 1079
+uniform n=2048 FastFp64: s=16 outliers=0 windows=0x0 | scan 0.13 sync 0.01 product/split 0.00 encode 0.16 modgemm 0.43 crt 0.17 total 0.92 ms | max l1/inf 1074 1079
+normal n=2048 NativeCompat: s=17 outliers=0 windows=0x1 | scan 0.13 sync 0.01 product/split 0.22 encode 0.17 modgemm 0.44 crt 0.18 total 1.59 ms | max l1/inf 566 563
+normal n=2048 FastFp64: s=17 outliers=0 windows=0x0 | scan 0.13 sync 0.01 product/split 0.00 encode 0.17 modgemm 0.43 crt 0.18 total 0.95 ms | max l1/inf 566 563
+phi=2 n=2048 NativeCompat: s=20 outliers=0 windows=0x2 | scan 0.13 sync 0.01 product/split 0.09 encode 0.34 modgemm 0.52 crt 0.27 total 1.83 ms | max l1/inf 59 55
+phi=2 n=2048 FastFp64: s=16 outliers=0 windows=0x0 | scan 0.13 sync 0.01 product/split 0.00 encode 0.16 modgemm 0.43 crt 0.17 total 0.92 ms | max l1/inf 59 55
+phi=4 n=2048 NativeCompat: s=21 outliers=4 windows=0x2 | scan 0.13 sync 0.01 product/split 0.23 encode 1.20 modgemm 0.53 crt 0.47 total 3.09 ms | max l1/inf 25 25
+phi=4 n=2048 FastFp64: s=15 outliers=0 windows=0x0 | scan 0.13 sync 0.01 product/split 0.00 encode 0.15 modgemm 0.39 crt 0.19 total 0.90 ms | max l1/inf 15 13

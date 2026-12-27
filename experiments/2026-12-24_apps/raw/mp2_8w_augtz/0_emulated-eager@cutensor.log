@@ -1,0 +1,7 @@
+emulated-eager@cutensor: CUBLAS_EMULATE_DOUBLE_PRECISION=1 CUBLAS_EMULATION_STRATEGY=eager python -B benchmarks/application/df_scf.py 8 mp2 aug-cc-pvtz
+8 H2O, mp2/aug-cc-pvtz, 736 AOs, contraction by cuTENSOR
+first: SCF E = -608.443501276575 Ha, 11 cycles, 17.42 s
+first: MP2 correlation = -2.300603588730 Ha, 2.59 s
+second: SCF E = -608.443501276575 Ha, 11 cycles, 4.38 s
+second: MP2 correlation = -2.300603588730 Ha, 2.56 s
+status rc=0 peak_mib=25528

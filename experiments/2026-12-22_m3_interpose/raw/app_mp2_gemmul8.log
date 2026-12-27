@@ -1,0 +1,10 @@
+== GEMMul8 hook, 15 moduli
+first: SCF E = -1216.869949766095 Ha, 11 cycles, 6.33 s
+first: MP2 correlation = -4.546974053683 Ha, 2.98 s
+second: SCF E = -1216.869949766095 Ha, 11 cycles, 5.28 s
+second: MP2 correlation = -4.546974053683 Ha, 2.94 s
+== GEMMul8 hook, 20 moduli
+first: SCF E = -1216.869949766118 Ha, 11 cycles, 8.27 s
+first: MP2 correlation = -4.546974053683 Ha, 3.30 s
+second: SCF E = -1216.869949766118 Ha, 11 cycles, 6.41 s
+second: MP2 correlation = -4.546974053683 Ha, 3.28 s

@@ -23,12 +23,16 @@ RESIDUUM_HD Decoded decode(uint64_t bits) {
   return {bits >> 63 ? -m : m, exp ? exp - 1075 : (m ? -1074 : 0)};
 }
 RESIDUUM_HD int width(uint64_t v) {
+#ifdef __CUDA_ARCH__
+  return 64 - __clzll(v); // __clzll(0) == 64
+#else
   int n = 0;
   while (v) {
     ++n;
     v >>= 1;
   }
   return n;
+#endif
 }
 RESIDUUM_HD int bit_length(const uint32_t *a, int n) {
   while (n && !a[n - 1])
@@ -71,5 +75,56 @@ RESIDUUM_HD uint64_t pack_rne(const uint32_t *a, int n, bool neg, int32_t e) {
   // Adding the implicit bit carries into the exponent even at the normal
   // boundary.
   return sign | ((uint64_t(t + 1074) << 52) + q);
+}
+// Same value as pack_rne for W 64-bit words, without indexing by a variable: the kernels
+// would keep the array on the stack in device memory for that.
+template <int W>
+RESIDUUM_HD uint64_t pack_words(const uint64_t (&a)[W], bool neg, int32_t e) {
+  uint64_t w[W];
+  for (int i = 0; i < W; ++i)
+    w[i] = a[i];
+  int top = 64 * W - 1 + e; // exponent of the leading bit
+  for (int step = 1; step < W; ++step)
+    if (!w[W - 1]) {
+      for (int i = W - 1; i; --i)
+        w[i] = w[i - 1];
+      w[0] = 0;
+      top -= 64;
+    }
+  if (!w[W - 1])
+    return 0;
+  const int lead = 64 - width(w[W - 1]);
+  top -= lead;
+  uint64_t m = w[W - 1], rest = 0; // m gets its leading bit at 63
+  if constexpr (W > 1) {
+    if (lead)
+      m = m << lead | w[W - 2] >> (64 - lead);
+    rest = w[W - 2] << lead;
+    for (int i = 0; i + 2 < W; ++i)
+      rest |= w[i];
+  } else {
+    m <<= lead;
+  }
+  const uint64_t sign = uint64_t(neg) << 63;
+  if (top > 1023)
+    return sign | 2047ull << 52;
+  if (top < -1075)
+    return sign;
+  const int t = top - 52 < -1074 ? -1074 : top - 52;
+  const int drop = t - top + 63; // 11 for normal results, up to 64
+  uint64_t q = drop == 64 ? 0 : m >> drop;
+  const uint64_t half = 1ull << (drop - 1);
+  if (m & half)
+    q += (m & (half - 1)) || rest || (q & 1);
+  return sign | ((uint64_t(t + 1074) << 52) + q);
+}
+template <int N>
+RESIDUUM_HD uint64_t pack_limbs(const uint32_t (&a)[N], bool neg, int32_t e) {
+  uint64_t w[(N + 1) / 2];
+  for (int i = 0; i < (N + 1) / 2; ++i)
+    w[i] = a[2 * i];
+  for (int i = 0; 2 * i + 1 < N; ++i)
+    w[i] |= uint64_t(a[2 * i + 1]) << 32;
+  return pack_words(w, neg, e);
 }
 } // namespace residuum::arith

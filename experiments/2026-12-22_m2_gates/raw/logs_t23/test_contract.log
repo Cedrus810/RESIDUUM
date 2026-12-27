@@ -1,0 +1,8 @@
+PASS GPU statistics == host specification (222 matrices)
+PASS bases s = 2..24, V0, V1, Strassen and K panels (184 cases)
+PASS GPU |A||B| bound == host specification (48 products)
+PASS contract mode bit-identical to the CPU reference: 169 V0, 173 V1, 169 Strassen, 169 K panels; 3 rejected with C unchanged; 12 split; cache 575 hits
+  bases: s2 x112 s7 x4 s8 x12 s9 x4 s10 x24 s11 x72 s12 x104 s13 x48 s14 x48 s15 x200 s16 x12 s17 x12 s18 x8 s19 x1 s20 x4 s21 x4 s22 x9 s23 x2
+PASS outlier split bit-identical to the host reference: 35 problems (8 also in blocks), 7 of 48 not provable
+PASS workspace / tolerance / non-finite rejections leave C unchanged
+ALL TASK 18 GPU TESTS PASSED

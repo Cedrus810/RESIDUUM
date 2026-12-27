@@ -1,0 +1,6 @@
+8 H2O, mp2/aug-cc-pvtz, 736 AOs, contraction by cuTENSOR
+first: SCF E = -608.443501276575 Ha, 11 cycles, 4.13 s
+first: MP2 correlation = -2.300603588730 Ha, 2.03 s
+second: SCF E = -608.443501276575 Ha, 11 cycles, 3.20 s
+second: MP2 correlation = -2.300603588730 Ha, 2.00 s
+status rc=0

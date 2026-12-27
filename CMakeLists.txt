@@ -20,6 +20,8 @@ add_library(arithmetic INTERFACE)
 target_include_directories(arithmetic INTERFACE src)
 add_library(residuum_reference STATIC src/arithmetic/reference/gemm_ref.cpp)
 target_link_libraries(residuum_reference PUBLIC arithmetic)
+add_library(residuum_planner STATIC src/dispatcher/planner/planner.cpp src/dispatcher/planner/certify.cpp src/dispatcher/planner/tuning.cpp)
+target_link_libraries(residuum_planner PUBLIC arithmetic residuum::headers)
 if(RESIDUUM_ENABLE_CUDA)
   set(CMAKE_CUDA_ARCHITECTURES "${RESIDUUM_CUDA_ARCHS}")
   enable_language(CUDA)
@@ -31,6 +33,51 @@ if(RESIDUUM_ENABLE_CUDA)
   add_library(device_check OBJECT tests/common/device_check.cu)
   target_link_libraries(device_check PRIVATE arithmetic)
   set_target_properties(device_check PROPERTIES CUDA_STANDARD 20 CUDA_STANDARD_REQUIRED YES)
+  # The public library: C ABI only, everything else hidden. SM120 kernels.
+  if("120" IN_LIST RESIDUUM_CUDA_ARCHS)
+    add_library(residuum SHARED
+      src/runtime/api.cu src/runtime/runtime.cu
+      src/blas/batched/dgemm_batched.cu src/blas/complex/expand.cu
+      src/kernels/sm120/complex/gaussian.cu
+      src/blas/gemm/dgemm.cu src/blas/gemm/dgemm_m1.cu src/blas/gemm/epilogue.cu
+      src/dispatcher/features/scan_stats.cu src/dispatcher/features/product_stats.cu
+      src/dispatcher/planner/planner.cpp src/dispatcher/planner/certify.cpp
+      src/dispatcher/planner/tuning.cpp src/kernels/native/cublas_native.cu
+      src/kernels/sm120/crt_fused/fused_v1.cu src/kernels/sm120/crt_v0/crt_pack.cu
+      src/kernels/sm120/encode/encode.cu src/kernels/sm120/encode/scan.cu
+      src/kernels/sm120/guard/guard.cu src/kernels/sm120/int8_gemm/modgemm.cu
+      src/kernels/sm120/outlier/outlier_pack.cu src/kernels/sm120/repair/repair.cu
+      src/kernels/sm120/strassen/strassen.cu)
+    add_library(residuum::residuum ALIAS residuum)
+    target_link_libraries(residuum PUBLIC residuum::headers PRIVATE CUDA::cublas)
+    target_include_directories(residuum PRIVATE src third_party/cutlass/include)
+    target_compile_options(residuum PRIVATE "$<$<COMPILE_LANGUAGE:CUDA>:--expt-relaxed-constexpr;--expt-extended-lambda>")
+    target_link_options(residuum PRIVATE "LINKER:--version-script=${PROJECT_SOURCE_DIR}/src/runtime/exports.map" "LINKER:--no-undefined")
+    set_target_properties(residuum PROPERTIES
+      CUDA_ARCHITECTURES 120 CUDA_STANDARD 20 CUDA_STANDARD_REQUIRED YES
+      POSITION_INDEPENDENT_CODE ON CXX_VISIBILITY_PRESET hidden CUDA_VISIBILITY_PRESET hidden
+      VERSION ${PROJECT_VERSION} SOVERSION ${PROJECT_VERSION_MAJOR}
+      LINK_DEPENDS "${PROJECT_SOURCE_DIR}/src/runtime/exports.map")
+    # LD_PRELOAD for programs that call cublasDgemm (docs/interpose.md).
+    add_library(residuum_interpose SHARED src/interpose/cublas/interpose.cpp src/interpose/cutensor/interpose.cpp
+      src/dispatcher/planner/tuning.cpp)
+    target_include_directories(residuum_interpose PRIVATE src)
+    target_link_libraries(residuum_interpose PRIVATE residuum CUDA::cublas CUDA::cudart ${CMAKE_DL_LIBS})
+    target_link_options(residuum_interpose PRIVATE "LINKER:--version-script=${PROJECT_SOURCE_DIR}/src/interpose/cublas/exports.map" "LINKER:--no-undefined")
+    set_target_properties(residuum_interpose PROPERTIES CXX_VISIBILITY_PRESET hidden INSTALL_RPATH "$ORIGIN"
+      BUILD_RPATH "$ORIGIN"
+      LINK_DEPENDS "${PROJECT_SOURCE_DIR}/src/interpose/cublas/exports.map")
+    # LD_PRELOAD for programs that call cblas_dgemm or dgemm_ (docs/host_blas.md).
+    foreach(abi lp64 ilp64)
+      add_library(residuum_blas_${abi} SHARED src/interpose/host/host_blas.cpp src/interpose/host/host_tuning.cpp)
+      target_link_libraries(residuum_blas_${abi} PRIVATE residuum CUDA::cudart ${CMAKE_DL_LIBS})
+      target_link_options(residuum_blas_${abi} PRIVATE "LINKER:--version-script=${PROJECT_SOURCE_DIR}/src/interpose/host/exports.map" "LINKER:--no-undefined")
+      set_target_properties(residuum_blas_${abi} PROPERTIES CXX_VISIBILITY_PRESET hidden INSTALL_RPATH "$ORIGIN"
+        BUILD_RPATH "$ORIGIN"
+        LINK_DEPENDS "${PROJECT_SOURCE_DIR}/src/interpose/host/exports.map")
+    endforeach()
+    target_compile_definitions(residuum_blas_ilp64 PRIVATE RESIDUUM_ILP64)
+  endif()
 endif()
 if(RESIDUUM_ENABLE_ORACLE)
   foreach(dep GMP GMPXX MPFR)
@@ -49,18 +96,47 @@ if(BUILD_TESTING)
     target_compile_definitions(version PRIVATE EXPECTED_${part}=${PROJECT_VERSION_${part}})
   endforeach()
   add_test(NAME version COMMAND version)
+  add_library(abi_layout OBJECT tests/abi/layout.c)
+  target_link_libraries(abi_layout PRIVATE residuum::headers)
+  target_compile_options(abi_layout PRIVATE -pedantic -Wall -Wextra -Werror)
   add_executable(reference_contract tests/common/reference_contract.cpp)
   target_link_libraries(reference_contract PRIVATE residuum_reference)
   add_test(NAME reference_contract COMMAND reference_contract)
-  set_tests_properties(version reference_contract PROPERTIES LABELS "unit;core")
+  add_executable(flatten tests/common/test_flatten.cpp)
+  target_include_directories(flatten PRIVATE src)
+  add_test(NAME flatten COMMAND flatten)
+  add_executable(test_df64 tests/common/test_df64.cpp)
+  target_link_libraries(test_df64 PRIVATE residuum::headers)
+  add_test(NAME test_df64 COMMAND test_df64)
+  add_executable(layout_offsets tests/common/layout_offsets.cpp)
+  target_link_libraries(layout_offsets PRIVATE arithmetic)
+  add_test(NAME layout_offsets COMMAND layout_offsets)
+  find_package(Threads REQUIRED)
+  add_executable(sample_error tests/common/test_sample_error.cpp benchmarks/gemm/sample_error.cpp)
+  target_link_libraries(sample_error PRIVATE Threads::Threads)
+  add_test(NAME sample_error COMMAND sample_error)
+  set_tests_properties(version reference_contract flatten test_df64 layout_offsets sample_error PROPERTIES LABELS "unit;core")
   if(RESIDUUM_ENABLE_ORACLE)
-    foreach(name binary64 quantize rns_crt gemm_ref)
+    foreach(name binary64 quantize rns_crt gemm_ref exact_acc partial epilogue_bound)
       add_executable(${name} tests/integer_oracle/test_${name}.cpp)
       target_include_directories(${name} PRIVATE tests ${GMP_INCLUDE_DIR} ${GMPXX_INCLUDE_DIR} ${MPFR_INCLUDE_DIR})
       target_link_libraries(${name} PRIVATE residuum_reference ${GMPXX_LIBRARY} ${MPFR_LIBRARY} ${GMP_LIBRARY})
-      add_test(NAME ${name} COMMAND ${name})
-      set_tests_properties(${name} PROPERTIES LABELS unit WORKING_DIRECTORY "${PROJECT_SOURCE_DIR}/tests/integer_oracle/golden")
+      if(NOT name STREQUAL "epilogue_bound")
+        add_test(NAME ${name} COMMAND ${name})
+        set_tests_properties(${name} PROPERTIES LABELS unit WORKING_DIRECTORY "${PROJECT_SOURCE_DIR}/tests/integer_oracle/golden")
+      endif()
     endforeach()
     target_sources(gemm_ref PRIVATE tests/mpfr_oracle/exact_gemm.cpp tests/common/generators.cpp)
+    target_sources(epilogue_bound PRIVATE tests/common/generators.cpp)
+    # The slowest unit test: four independent parts that ctest -j can overlap.
+    foreach(part RANGE 3)
+      add_test(NAME epilogue_bound_${part} COMMAND epilogue_bound ${part} 4)
+      set_tests_properties(epilogue_bound_${part} PROPERTIES LABELS unit)
+    endforeach()
+    add_executable(planner tests/contract_suite/test_planner.cpp tests/common/generators.cpp)
+    target_include_directories(planner PRIVATE tests ${GMP_INCLUDE_DIR} ${GMPXX_INCLUDE_DIR} ${MPFR_INCLUDE_DIR})
+    target_link_libraries(planner PRIVATE residuum_planner residuum_reference ${GMPXX_LIBRARY} ${MPFR_LIBRARY} ${GMP_LIBRARY})
+    add_test(NAME planner COMMAND planner)
+    set_tests_properties(planner PROPERTIES LABELS unit)
   endif()
 endif()

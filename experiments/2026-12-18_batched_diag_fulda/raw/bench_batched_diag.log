@@ -1,0 +1,30 @@
+N= 2048 batched vs per-modulus R planes: IDENTICAL
+N= 2048 batched  encoded  back-to-back     median= 558.91 TOPS  p10= 557.57  p90= 560.70  sm_clk= 180 MHz  power= 18.5 W
+N= 2048 batched  random   back-to-back     median= 555.95 TOPS  p10= 555.62  p90= 558.11  sm_clk= 180 MHz  power= 18.5 W
+N= 2048 batched  encoded  idle20ms         median= 509.06 TOPS  p10= 503.48  p90= 515.54  sm_clk= 180 MHz  power= 18.5 W
+N= 2048 per-mod  encoded  back-to-back     median= 435.71 TOPS  p10= 434.91  p90= 436.55  sm_clk=2355 MHz  power= 43.7 W
+N= 2048 per-mod  random   back-to-back     median= 435.62 TOPS  p10= 434.96  p90= 436.44  sm_clk=2355 MHz  power= 43.7 W
+N= 2048 per-mod  encoded  idle20ms         median= 404.75 TOPS  p10= 398.14  p90= 406.26  sm_clk=2422 MHz  power= 62.9 W
+N= 2048 V0 pipeline launch=batched      modgemm median= 576.85 TOPS (p10= 574.42 p90= 579.23) | end-to-end median= 17.86 FP64 TFLOP/s (p10= 17.83 p90= 17.90)
+N= 2048 V0 pipeline launch=per-modulus  modgemm median= 429.37 TOPS (p10= 428.55 p90= 430.70) | end-to-end median= 15.37 FP64 TFLOP/s (p10= 15.34 p90= 15.42)
+
+N= 4096 batched vs per-modulus R planes: IDENTICAL
+N= 4096 batched  encoded  back-to-back     median= 594.69 TOPS  p10= 593.40  p90= 619.07  sm_clk=2460 MHz  power=138.5 W
+N= 4096 batched  random   back-to-back     median= 527.25 TOPS  p10= 521.00  p90= 539.70  sm_clk=2460 MHz  power=138.5 W
+N= 4096 batched  encoded  idle20ms         median= 612.48 TOPS  p10= 609.58  p90= 613.22  sm_clk=2385 MHz  power=240.9 W
+N= 4096 per-mod  encoded  back-to-back     median= 557.32 TOPS  p10= 556.47  p90= 558.55  sm_clk=2827 MHz  power=266.7 W
+N= 4096 per-mod  random   back-to-back     median= 502.10 TOPS  p10= 500.01  p90= 507.19  sm_clk=2827 MHz  power=266.7 W
+N= 4096 per-mod  encoded  idle20ms         median= 553.75 TOPS  p10= 551.47  p90= 554.32  sm_clk=2670 MHz  power=358.9 W
+N= 4096 V0 pipeline launch=batched      modgemm median= 611.93 TOPS (p10= 592.69 p90= 614.05) | end-to-end median= 25.75 FP64 TFLOP/s (p10= 25.10 p90= 25.81)
+N= 4096 V0 pipeline launch=per-modulus  modgemm median= 501.73 TOPS (p10= 499.16 p90= 504.76) | end-to-end median= 22.08 FP64 TFLOP/s (p10= 21.99 p90= 22.19)
+
+N= 8192 batched vs per-modulus R planes: IDENTICAL
+N= 8192 batched  encoded  back-to-back     median= 545.34 TOPS  p10= 543.20  p90= 550.40  sm_clk=2917 MHz  power=167.0 W
+N= 8192 batched  random   back-to-back     median= 540.61 TOPS  p10= 540.33  p90= 540.74  sm_clk=2032 MHz  power=437.1 W
+N= 8192 batched  encoded  idle20ms         median= 641.56 TOPS  p10= 629.19  p90= 642.31  sm_clk=2002 MHz  power=563.7 W
+N= 8192 per-mod  encoded  back-to-back     median= 532.76 TOPS  p10= 531.67  p90= 537.20  sm_clk=2527 MHz  power=521.7 W
+N= 8192 per-mod  random   back-to-back     median= 529.23 TOPS  p10= 529.05  p90= 529.47  sm_clk=2130 MHz  power=528.1 W
+N= 8192 per-mod  encoded  idle20ms         median= 624.98 TOPS  p10= 611.81  p90= 626.55  sm_clk=2040 MHz  power=581.3 W
+N= 8192 V0 pipeline launch=batched      modgemm median= 544.33 TOPS (p10= 536.55 p90= 549.14) | end-to-end median= 27.64 FP64 TFLOP/s (p10= 27.20 p90= 27.86)
+N= 8192 V0 pipeline launch=per-modulus  modgemm median= 528.75 TOPS (p10= 527.20 p90= 529.54) | end-to-end median= 26.91 FP64 TFLOP/s (p10= 26.87 p90= 26.94)
+

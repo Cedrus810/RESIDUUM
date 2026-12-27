@@ -1,0 +1,10 @@
+# network nets/chig_4096_0.5925_file.txt n=4096, t = 1.469e-05, 2^31 steps, elements 2.9e-08 to 2.7e-02, P = 4.283493048649655e-05
+method,p,p_error,worst_p_error,at_squaring,not_positive,wrong_by_1e-6,ms,plans
+native,4.283493e-05,1.49e-14,1.49e-14,31,0.0000%,0.0000%,2604.6,
+residuum,4.283493e-05,9.55e-15,1.03e-14,14,0.0000%,0.0000%,1669.4,17xnative(reason 2) 7xs=17 2xs=19 2xs=22 2xs=24 1xs=24+outliers
+cublas_emulated,4.283493e-05,1.60e-14,1.62e-14,26,0.0000%,0.0000%,1432.7,
+residuum_one_scale,4.283493e-05,9.55e-15,1.03e-14,14,0.0000%,0.0000%,1611.6,17xnative(reason 2) 7xs=17 2xs=19 2xs=22 2xs=24 1xs=24+outliers
+gemmul8_int8_15_fast,4.283493e-05,-1.31e-09,1.00e+00,1,0.0000%,0.0000%,176.0,
+gemmul8_int8_17_fast,4.283493e-05,-1.28e-11,1.00e+00,1,0.0000%,0.0000%,192.8,
+gemmul8_int8_20_fast,4.283493e-05,-9.77e-15,1.00e+00,1,0.0000%,0.0000%,215.7,
+gemmul8_fp8_15_fast,4.283493e-05,-5.22e-15,1.00e+00,1,0.0000%,0.0000%,523.4,

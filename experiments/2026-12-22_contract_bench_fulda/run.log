@@ -1,0 +1,5 @@
+START 2026-12-22 09:26:05
+name, driver_version, clocks.current.sm [MHz], temperature.gpu, power.limit [W]
+NVIDIA GeForce RTX 5090, 620.70.10, 180 MHz, 41.94, 575.00 W
+pid, process_name
+END rc=0 49s 2026-12-22 09:26:54

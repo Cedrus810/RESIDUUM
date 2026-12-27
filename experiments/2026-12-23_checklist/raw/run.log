@@ -1,0 +1,6 @@
+base/benchmarks/gemm/bench_versions.cu:136 rc=3: runtime::prepare(h, nullptr, {}, runtime::Role::A, 'N', n, n, A, n, &pa)
+benchmarks/gemm/bench_versions.cu:136 rc=3: runtime::prepare(h, nullptr, {}, runtime::Role::A, 'N', n, n, A, n, &pa)
+benchmarks/gemm/bench_versions.cu:136 rc=3: runtime::prepare(h, nullptr, {}, runtime::Role::A, 'N', n, n, A, n, &pa)
+base/benchmarks/gemm/bench_versions.cu:136 rc=3: runtime::prepare(h, nullptr, {}, runtime::Role::A, 'N', n, n, A, n, &pa)
+base/benchmarks/gemm/bench_versions.cu:136 rc=3: runtime::prepare(h, nullptr, {}, runtime::Role::A, 'N', n, n, A, n, &pa)
+benchmarks/gemm/bench_versions.cu:136 rc=3: runtime::prepare(h, nullptr, {}, runtime::Role::A, 'N', n, n, A, n, &pa)

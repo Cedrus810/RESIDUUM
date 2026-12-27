@@ -1,0 +1,3 @@
+cuBLAS 130800
+normal n=8192 NativeCompat: s=17 strassen=1 outliers=0 windows=0x1 | scan 1.03 sync 0.01 product/split 2.51 encode 5.53 modgemm 22.02 crt 2.89 total 36.98 ms | max l1/inf 1979 2005
+normal n=8192 FastFp64: s=17 strassen=1 outliers=0 windows=0x0 | scan 0.87 sync 0.01 product/split 0.00 encode 3.98 modgemm 22.03 crt 2.85 total 29.77 ms | max l1/inf 1979 2005

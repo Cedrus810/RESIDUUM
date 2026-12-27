@@ -1,0 +1,7 @@
+# markov n=2048 barrier=60 kT, 2^22 steps, elements 2.5e-67 to 1.3e-02, P(left minimum -> x>0) = 1.041408470625486e-24
+method,p_cross,p_cross_error,p_minimum_to_minimum_error,negative_or_zero_elements,wrong_by_1e-6,ms,plans
+residuum,1.041408e-24,-4.33e-12,-4.32e-12,0.0000%,0.0000%,263.3,17xnative(reason 2) 2xs=15 1xs=16+outliers 1xs=19+outliers 1xs=24
+residuum_panels4,1.041408e-24,-4.11e-12,-4.10e-12,0.0000%,0.0000%,198.8,52xnative(reason 2) 8xs=15 4xs=16+outliers 8xs=18 2xs=18+outliers 2xs=19 2xs=19+outliers 2xs=20 2xs=21 2xs=22 2xs=23+outliers 2xs=24+outliers
+residuum_panels8,1.041408e-24,-2.78e-12,-2.78e-12,0.0000%,0.0000%,207.9,80xnative(reason 2) 16xs=15 16xs=16 8xs=16+outliers 6xs=18+outliers 8xs=19 2xs=19+outliers 6xs=20 2xs=21 14xs=22 6xs=23+outliers 2xs=24 10xs=24+outliers
+residuum_panels16,1.041408e-24,-2.17e-12,-2.18e-12,0.0000%,0.0000%,243.0,114xnative(reason 2) 42xs=15 1xs=15+outliers 36xs=16 15xs=16+outliers 18xs=17 4xs=18 14xs=18+outliers 12xs=19 2xs=19+outliers 12xs=20 2xs=20+outliers 28xs=21 5xs=22 4xs=22+outliers 6xs=23 14xs=23+outliers 7xs=24 16xs=24+outliers
+residuum_panels32,1.041408e-24,-7.50e-13,-7.57e-13,0.0000%,0.0000%,400.1,168xnative(reason 2) 6xs=14+outliers 74xs=15 60xs=15+outliers 132xs=16 30xs=16+outliers 42xs=17 62xs=18 14xs=19 2xs=19+outliers 14xs=20 30xs=20+outliers 14xs=21 8xs=22 2xs=23 2xs=23+outliers 6xs=24 38xs=24+outliers

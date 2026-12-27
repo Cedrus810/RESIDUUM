@@ -1,0 +1,7 @@
+markov 2048 15 22 rc=0 
+markov 2048 30 22 rc=0 
+markov 2048 45 22 rc=0 
+markov 2048 60 22 rc=0 
+markov 4096 30 24 rc=0 
+markov 4096 60 24 rc=0 
+finished 

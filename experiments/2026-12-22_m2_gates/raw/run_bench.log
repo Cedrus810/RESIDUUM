@@ -1,0 +1,4 @@
+crossover rc=0
+gemmul8 4096 rc=0
+gemmul8 8192 rc=0
+gemmul8 2048 rc=0

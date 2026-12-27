@@ -1,0 +1,4 @@
+PASS native fallback == direct native call (36 cases: NaN/Inf, unprovable, workspace)
+PASS M/N blocks bit-identical to one block (24 problems x 2-3 limits, up to 25 blocks)
+PASS device memory exhaustion degrades to 768 x 768 blocks, same bits, no leak
+ALL TASK 19 SYNC TESTS PASSED

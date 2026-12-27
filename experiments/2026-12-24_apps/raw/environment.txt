@@ -1,0 +1,24 @@
+== 2026-12-24 08:17:43 app mp2_16w python -B benchmarks/application/df_scf.py 16 mp2 def2-tzvpp
+NVIDIA GeForce RTX 5090, 620.70.10, 575.00 W
+Build cuda_13.4.r13.4/compiler.38855100_0
+GEMMul8 a94ac1c3d3b0d0e03d9613be2689a93a4c8c9239
+build /path/to/residuum/build_sk
+LD_LIBRARY_PATH=/path/to/miniforge3/envs/pyscf-env/lib/python3.12/site-packages /path/to/miniforge3/envs/pyscf-env/lib/python3.1/site-packages/nvidia/cu13/lib:/path/to/miniforge3/envs/pyscf-env/lib/python3.12/site-packages /path/to/miniforge3/envs/pyscf-env/lib/python3.1/site-packages/cutensor/lib
+== 2026-12-24 08:42:45 app mp2_8w_augtz python -B benchmarks/application/df_scf.py 8 mp2 aug-cc-pvtz
+NVIDIA GeForce RTX 5090, 620.70.10, 575.00 W
+Build cuda_13.4.r13.4/compiler.38855100_0
+GEMMul8 a94ac1c3d3b0d0e03d9613be2689a93a4c8c9239
+build /path/to/residuum/build_sk
+LD_LIBRARY_PATH=/path/to/miniforge3/envs/pyscf-env/lib/python3.12/site-packages/nvidia/cu13/lib:/path/to/miniforge3/envs/pyscf-env/lib/python3.12/site-packages/cutensor/lib
+== 2026-12-24 08:59:39 app mp2_4ch3i_tzvppd python -B benchmarks/application/df_scf.py 4 mp2 def2-tzvppd ch3i
+NVIDIA GeForce RTX 5090, 620.70.10, 575.00 W
+Build cuda_13.4.r13.4/compiler.38855100_0
+GEMMul8 a94ac1c3d3b0d0e03d9613be2689a93a4c8c9239
+build /path/to/residuum/build_sk
+LD_LIBRARY_PATH=/path/to/miniforge3/envs/pyscf-env/lib/python3.12/site-packages/nvidia/cu13/lib:/path/to/miniforge3/envs/pyscf-env/lib/python3.12/site-packages/cutensor/lib
+== 2026-12-24 09:02:50 app mp2_16w python -B benchmarks/application/df_scf.py 16 mp2 def2-tzvpp
+NVIDIA GeForce RTX 5090, 620.70.10, 575.00 W
+Build cuda_13.4.r13.4/compiler.38855100_0
+GEMMul8 a94ac1c3d3b0d0e03d9613be2689a93a4c8c9239
+build /path/to/residuum/build_sk
+LD_LIBRARY_PATH=/path/to/miniforge3/envs/pyscf-env/lib/python3.12/site-packages/nvidia/cu13/lib:/path/to/miniforge3/envs/pyscf-env/lib/python3.12/site-packages/cutensor/lib

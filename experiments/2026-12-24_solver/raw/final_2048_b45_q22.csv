@@ -1,0 +1,9 @@
+# markov n=2048 barrier=45 kT, 2^22 steps, elements 8.0e-51 to 1.1e-02, P(left minimum -> x>0) = 2.546235307893207e-18
+method,p_cross,p_cross_error,p_minimum_to_minimum_error,negative_or_zero_elements,wrong_by_1e-6,ms,plans
+native,2.546235e-18,-6.02e-12,-5.89e-12,0.0000%,0.0000%,253.6,
+residuum,2.546235e-18,-1.03e-12,-9.58e-13,0.0000%,0.0000%,168.5,9xnative(reason 2) 1xs=14+outliers 1xs=15 1xs=16+outliers 1xs=19+outliers 3xs=20/128 1xs=21/128 1xs=24 2xs=24+outliers/256 2xs=24/128
+cublas_emulated,2.546235e-18,-6.01e-12,-5.88e-12,0.0000%,0.0000%,222.9,
+residuum_one_scale,2.546235e-18,-1.13e-12,-1.05e-12,0.0000%,0.0000%,216.8,17xnative(reason 2) 1xs=14+outliers 1xs=15 1xs=16+outliers 1xs=19+outliers 1xs=24
+gemmul8_int8_15_fast,8.215151e-21,-9.97e-01,-9.97e-01,0.0000%,64.3749%,12.5,
+gemmul8_int8_20_fast,2.510856e-18,-1.39e-02,-1.40e-02,0.0000%,47.7588%,17.0,
+gemmul8_fp8_15_fast,2.528824e-18,-6.84e-03,-6.95e-03,0.0000%,46.0131%,48.6,

@@ -1,0 +1,15 @@
+FP64 instructions in scan_stats: 14 of 2016
+ptxas info    : Compiling entry function '_ZN8residuum8dispatch46_GLOBAL__N__1e6f8898_13_scan_stats_cu_0c5355e415exponent_kernelElPKNS0_7VecNormEiPi' for 'sm_120'
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 14 registers, used 0 barriers
+ptxas info    : Compiling entry function '_ZN8residuum8dispatch46_GLOBAL__N__1e6f8898_13_scan_stats_cu_0c5355e413reduce_kernelEllPKNS0_7VecNormEPNS0_9SideStatsE' for 'sm_120'
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 44 registers, used 1 barriers, 14336 bytes smem
+ptxas info    : Compiling entry function '_ZN8residuum8dispatch46_GLOBAL__N__1e6f8898_13_scan_stats_cu_0c5355e411norm_kernelEillPKmlPNS0_7VecNormEPNS0_9SideStatsE' for 'sm_120'
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 39 registers, used 1 barriers, 224 bytes smem
+真 FP64 指令数: 0
+      6 F2I.FTZ.U32.TRUNC.NTZ
+      1 F2I.U64.TRUNC
+      6 I2F.U32.RP
+      1 I2F.U64.RP

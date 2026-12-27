@@ -1,0 +1,7 @@
+gemmul8-15@cutensor: LD_PRELOAD=/path/to/residuum/third_party/GEMMul8/lib/libgemmul8.so GEMMUL8_BACKEND_GEMM=INT8 GEMMUL8_NUM_MOD_D_GEMM=15 GEMMUL8_FASTMODE_D_GEMM=1 python -B benchmarks/application/df_scf.py 8 mp2 aug-cc-pvtz
+8 H2O, mp2/aug-cc-pvtz, 736 AOs, contraction by cuTENSOR
+first: SCF E = -608.443501276571 Ha, 11 cycles, 2.93 s
+first: MP2 correlation = -2.300603588730 Ha, 1.85 s
+second: SCF E = -608.443501276571 Ha, 11 cycles, 2.63 s
+second: MP2 correlation = -2.300603588730 Ha, 1.83 s
+status rc=0 peak_mib=29906

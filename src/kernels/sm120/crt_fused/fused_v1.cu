@@ -2,6 +2,7 @@
 #include "arithmetic/crt/wide_uint.h"
 #include "arithmetic/rns/residue.h"
 #include "arithmetic/rounding/binary64.h"
+#include "arithmetic/rounding/epilogue.h"
 #include <cute/tensor.hpp>
 
 namespace residuum::sm120 {
@@ -46,14 +47,15 @@ struct ChunkParam {
 // 128 threads (2x2 warps, each warp 32x16 = 2x2 MMA atoms = 16 outputs/thread).
 // Register-resident WideUint<N> CRT state (16 x 5 = 80 regs for s=16),
 // 3-stage cp.async SMEM = 18 KiB -> high occupancy, zero global residue traffic.
-template <int N, bool SingleChunk>
+template <int N, bool SingleChunk, int Mode>
 __global__ void __launch_bounds__(128, 3)
 fused_v1_64x32_kernel(basis::Table t, ChunkParam chunks, int64_t m, int64_t n,
                       int64_t k, const int8_t *__restrict__ Ap_all,
                       const int8_t *__restrict__ Bp_all,
                       const int32_t *__restrict__ a_exp,
                       const int32_t *__restrict__ b_exp,
-                      uint64_t *__restrict__ C, int64_t ldc) {
+                      uint64_t *__restrict__ C, int64_t ldc,
+                      Epilogue epi) {
   constexpr int BM = 64, BN = 32, BK = 64, Stages = 3, Threads = 128;
 
   // L2 CTA swizzle along M in groups of 8
@@ -297,8 +299,12 @@ fused_v1_64x32_kernel(basis::Table t, ChunkParam chunks, int64_t m, int64_t n,
                       int cidx) {
         if (gr < m && gc < n) {
           bool neg = mod_center<N>(crt[mi][ni][cidx], t.P, sum_pm1);
-          C[gc * ldc + gr] =
-              pack_rne(crt[mi][ni][cidx].limb, N, neg, ea + eb);
+          uint64_t tbits = pack_rne(crt[mi][ni][cidx].limb, N, neg, ea + eb);
+          uint64_t *dst = C + gc * ldc + gr;
+          if constexpr (Mode == 2)
+            *dst = epilogue_apply<Mode>(epi, tbits, *dst);
+          else
+            *dst = epilogue_apply<Mode>(epi, tbits, 0);
         }
       };
       emit(r0, c0, ea0, eb0, 0);
@@ -314,7 +320,9 @@ fused_v1_64x32_kernel(basis::Table t, ChunkParam chunks, int64_t m, int64_t n,
 int fused_v1(cudaStream_t s, const FusedConfig &cfg, const basis::Table &t,
              int64_t m, int64_t n, int64_t k, const int8_t *Ap_rowmajor,
              const int8_t *Bp_colmajor, const int32_t *a, const int32_t *b,
-             double *C, int64_t ldc) {
+             double *C, int64_t ldc, const Epilogue &epi) {
+  if (epi.mode < 0 || epi.mode > 2)
+    return 1;
   if (t.s < 2 || t.s > basis::kMaxModuli || t.crt_e_limbs < 1 ||
       t.crt_e_limbs > basis::kMaxLimbs || m <= 0 || n <= 0 || k <= 0 ||
       ldc < m || !Ap_rowmajor || !Bp_colmajor || !a || !b || !C ||
@@ -339,15 +347,24 @@ int fused_v1(cudaStream_t s, const FusedConfig &cfg, const basis::Table &t,
   dim3 block(128);
   auto *out = reinterpret_cast<uint64_t *>(C);
 
-  auto launch = [&](auto n_c) {
+  auto launch_mode = [&](auto n_c, auto mode_c) {
     constexpr int N = decltype(n_c)::value;
+    constexpr int M = decltype(mode_c)::value;
     if (all_single) {
-      fused_v1_64x32_kernel<N, true><<<grid, block, 0, s>>>(
-          t, chunks, m, n, k, Ap_rowmajor, Bp_colmajor, a, b, out, ldc);
+      fused_v1_64x32_kernel<N, true, M><<<grid, block, 0, s>>>(
+          t, chunks, m, n, k, Ap_rowmajor, Bp_colmajor, a, b, out, ldc, epi);
     } else {
-      fused_v1_64x32_kernel<N, false><<<grid, block, 0, s>>>(
-          t, chunks, m, n, k, Ap_rowmajor, Bp_colmajor, a, b, out, ldc);
+      fused_v1_64x32_kernel<N, false, M><<<grid, block, 0, s>>>(
+          t, chunks, m, n, k, Ap_rowmajor, Bp_colmajor, a, b, out, ldc, epi);
     }
+  };
+  auto launch = [&](auto n_c) {
+    if (epi.mode == 0)
+      launch_mode(n_c, Int<0>{});
+    else if (epi.mode == 1)
+      launch_mode(n_c, Int<1>{});
+    else
+      launch_mode(n_c, Int<2>{});
   };
 
   switch (t.crt_e_limbs) {

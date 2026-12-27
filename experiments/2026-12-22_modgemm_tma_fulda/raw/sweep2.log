@@ -1,0 +1,60 @@
+N=8192
+production                           539.2 TOPS [ 538.6  540.3]  2332 MHz   255 W  util 66.4%  same
+probe 128x128 w2x4 st3 swz0 dbl0 g8   547.1 TOPS [ 546.5  549.8]  2535 MHz   541 W  util 62.0%  same
+probe 128x128 w2x4 st3 swz1 dbl0 g8   567.7 TOPS [ 565.3  569.6]  2145 MHz   533 W  util 76.0%  same
+probe 128x128 w2x2 st3 swz1 dbl1 g8   593.6 TOPS [ 593.1  594.6]  2550 MHz   542 W  util 66.9%  same
+probe 256x128 w4x2 st3 swz1 dbl1 g4   626.6 TOPS [ 624.7  631.5]  2595 MHz   545 W  util 69.4%  same
+probe 128x256 w2x4 st3 swz1 dbl1 g8   627.9 TOPS [ 627.0  636.8]  2190 MHz   528 W  util 82.3%  same
+tma 128x128x64 w2x2 st3 ep0 g8 mode0   629.5 TOPS [ 628.9  631.4]  2437 MHz   542 W  util 74.2%  same
+tma 256x128x64 w4x2 st3 ep0 g4 mode0   636.5 TOPS [ 635.6  642.9]  2370 MHz   528 W  util 77.1%  same
+tma 256x128x64 w4x2 st3 ep1 g4 mode0   655.2 TOPS [ 653.2  659.4]  2670 MHz   539 W  util 70.5%  same
+tma 256x128x64 w4x2 st4 ep1 g4 mode0   655.9 TOPS [ 654.9  663.6]  2497 MHz   536 W  util 75.4%  same
+tma 128x256x64 w2x4 st3 ep1 g8 mode0   654.8 TOPS [ 653.7  663.1]  2280 MHz   529 W  util 82.5%  same
+tma 256x128x128 w4x2 st2 ep0 g4 mode0   653.4 TOPS [ 652.3  655.4]  2692 MHz   528 W  util 69.7%  same
+tma 256x128x128 w4x2 st2 ep1 g4 mode0   673.5 TOPS [ 671.6  680.2]  2407 MHz   533 W  util 80.4%  same
+tma 256x128x128 w4x2 st2 ep1 g8 mode0   664.9 TOPS [ 664.4  666.3]  2227 MHz   530 W  util 85.8%  same
+tma 256x128x64 w4x2 st3 ep1 g4 mode1   854.3 TOPS [ 853.5  856.5]  2790 MHz   543 W  util 87.9%  -
+tma 256x128x64 w4x2 st3 ep1 g4 mode2   904.3 TOPS [ 904.0  904.6]  2745 MHz   584 W  util 94.6%  -
+production (again)                   530.5 TOPS [ 530.3  531.0]  1987 MHz   576 W  util 76.7%  same
+N=4096
+production                           506.4 TOPS [ 504.8  513.5]  2092 MHz   377 W  util 69.5%  same
+probe 128x128 w2x4 st3 swz0 dbl0 g8   527.0 TOPS [ 525.7  536.4]  2010 MHz   578 W  util 75.3%  same
+probe 128x128 w2x4 st3 swz1 dbl0 g8   545.2 TOPS [ 543.8  554.5]  2182 MHz   571 W  util 71.8%  same
+probe 128x128 w2x2 st3 swz1 dbl1 g8   565.6 TOPS [ 563.5  576.2]  2062 MHz   577 W  util 78.8%  same
+probe 256x128 w4x2 st3 swz1 dbl1 g4   598.7 TOPS [ 597.0  608.2]  2377 MHz   572 W  util 72.3%  same
+probe 128x256 w2x4 st3 swz1 dbl1 g8   599.7 TOPS [ 597.6  611.3]  2340 MHz   573 W  util 73.6%  same
+tma 128x128x64 w2x2 st3 ep0 g8 mode0   587.8 TOPS [ 585.9  593.7]  2025 MHz   573 W  util 83.4%  same
+tma 256x128x64 w4x2 st3 ep0 g4 mode0   601.7 TOPS [ 599.6  609.2]  2565 MHz   571 W  util 67.4%  same
+tma 256x128x64 w4x2 st3 ep1 g4 mode0   627.7 TOPS [ 626.2  639.6]  2362 MHz   573 W  util 76.3%  same
+tma 256x128x64 w4x2 st4 ep1 g4 mode0   626.6 TOPS [ 624.0  637.0]  2490 MHz   572 W  util 72.3%  same
+tma 128x256x64 w2x4 st3 ep1 g8 mode0   626.6 TOPS [ 624.4  637.4]  2385 MHz   572 W  util 75.5%  same
+tma 256x128x128 w4x2 st2 ep0 g4 mode0   615.4 TOPS [ 613.7  625.9]  2445 MHz   572 W  util 72.3%  same
+tma 256x128x128 w4x2 st2 ep1 g4 mode0   641.6 TOPS [ 639.6  655.2]  2475 MHz   573 W  util 74.5%  same
+tma 256x128x128 w4x2 st2 ep1 g8 mode0   638.9 TOPS [ 636.2  649.7]  2302 MHz   574 W  util 79.7%  same
+tma 256x128x64 w4x2 st3 ep1 g4 mode1   804.8 TOPS [ 803.3  810.6]  2677 MHz   573 W  util 86.3%  -
+tma 256x128x64 w4x2 st3 ep1 g4 mode2   847.1 TOPS [ 846.4  847.8]  2745 MHz   575 W  util 88.6%  -
+cutlass batched 128x128              585.6 TOPS [ 584.0  588.8]  1912 MHz   575 W  util 88.0%  -
+cutlass batched 256x128              594.3 TOPS [ 593.7  595.3]  1965 MHz   574 W  util 86.9%  -
+cutlass batched 128x256              595.3 TOPS [ 594.3  596.6]  1965 MHz   574 W  util 87.0%  -
+production (again)                   502.4 TOPS [ 501.7  503.1]  1942 MHz   576 W  util 74.3%  same
+N=2048
+production                           447.8 TOPS [ 444.0  458.4]  2077 MHz   489 W  util 61.9%  same
+probe 128x128 w2x4 st3 swz0 dbl0 g8   468.1 TOPS [ 465.6  471.4]  1965 MHz   541 W  util 68.4%  same
+probe 128x128 w2x4 st3 swz1 dbl0 g8   478.3 TOPS [ 476.5  481.6]  1942 MHz   575 W  util 70.7%  same
+probe 128x128 w2x2 st3 swz1 dbl1 g8   503.4 TOPS [ 501.5  506.1]  2047 MHz   575 W  util 70.6%  same
+probe 256x128 w4x2 st3 swz1 dbl1 g4   536.3 TOPS [ 533.3  539.7]  2340 MHz   575 W  util 65.8%  same
+probe 128x256 w2x4 st3 swz1 dbl1 g8   539.6 TOPS [ 537.1  542.0]  2392 MHz   575 W  util 64.8%  same
+tma 128x128x64 w2x2 st3 ep0 g8 mode0   501.5 TOPS [ 499.4  505.1]  2017 MHz   575 W  util 71.4%  same
+tma 256x128x64 w4x2 st3 ep0 g4 mode0   503.1 TOPS [ 501.3  505.1]  2565 MHz   574 W  util 56.3%  same
+tma 256x128x64 w4x2 st3 ep1 g4 mode0   571.8 TOPS [ 569.4  574.3]  2400 MHz   575 W  util 68.4%  same
+tma 256x128x64 w4x2 st4 ep1 g4 mode0   569.4 TOPS [ 567.0  571.9]  2452 MHz   575 W  util 66.7%  same
+tma 128x256x64 w2x4 st3 ep1 g8 mode0   570.8 TOPS [ 569.3  574.3]  2400 MHz   575 W  util 68.3%  same
+tma 256x128x128 w4x2 st2 ep0 g4 mode0   511.9 TOPS [ 510.8  514.7]  2557 MHz   575 W  util 57.5%  same
+tma 256x128x128 w4x2 st2 ep1 g4 mode0   581.7 TOPS [ 579.1  584.2]  2490 MHz   575 W  util 67.1%  same
+tma 256x128x128 w4x2 st2 ep1 g8 mode0   580.4 TOPS [ 578.8  584.2]  2400 MHz   575 W  util 69.5%  same
+tma 256x128x64 w4x2 st3 ep1 g4 mode1   699.5 TOPS [ 695.9  700.1]  2655 MHz   575 W  util 75.7%  -
+tma 256x128x64 w4x2 st3 ep1 g4 mode2   726.1 TOPS [ 724.6  727.9]  2767 MHz   575 W  util 75.4%  -
+cutlass batched 128x128              522.9 TOPS [ 520.8  525.1]  1807 MHz   575 W  util 83.1%  -
+cutlass batched 256x128              520.8 TOPS [ 517.7  523.8]  1965 MHz   575 W  util 76.1%  -
+cutlass batched 128x256              519.7 TOPS [ 516.7  523.0]  1957 MHz   575 W  util 76.3%  -
+production (again)                   444.1 TOPS [ 441.4  446.4]  1942 MHz   575 W  util 65.7%  same

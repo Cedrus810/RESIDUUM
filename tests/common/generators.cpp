@@ -71,6 +71,40 @@ Pair generate(Family family, int m, int k, int n, uint64_t seed, double phi) {
             (1 + std::uniform_int_distribution<int>(-4, 4)(rng) * 0x1p-50);
       }
   }
+  if (family == Family::Band) {
+    const auto fall = [&](int x, int y, int nx, int ny) { // the diagonal runs from corner to corner
+      const double t = (double(x) / nx - double(y) / ny) * k / phi;
+      return std::exp2(-t * t);
+    };
+    for (int h = 0; h < k; ++h) {
+      for (int i = 0; i < m; ++i)
+        d.a[size_t(h) * m + i] *= fall(i, h, m, k);
+      for (int j = 0; j < n; ++j)
+        d.b[size_t(j) * k + h] *= fall(h, j, k, n);
+    }
+  }
+  if (family == Family::Blocks) {
+    for (int h = 0; h < k; ++h) {
+      for (int i = 0; i < m; ++i)
+        if ((i < m / 2) != (h < k / 2))
+          d.a[size_t(h) * m + i] = std::ldexp(d.a[size_t(h) * m + i], -int(phi));
+      for (int j = 0; j < n; ++j)
+        if ((j < n / 2) != (h < k / 2))
+          d.b[size_t(j) * k + h] = std::ldexp(d.b[size_t(j) * k + h], -int(phi));
+    }
+  }
+  if (family == Family::Rare) {
+    const int q = (k + 3) / 4; // rows 5, 102, ... are nonzero for h < q only
+    for (int h = q; h < k; ++h)
+      for (int i = 5; i < m; i += 97)
+        d.a[size_t(h) * m + i] = 0;
+    for (int h = 0; h < q && k > 1; ++h) {
+      for (int j = 7; j < n; j += 101)
+        d.b[size_t(j) * k + h] = std::ldexp(d.b[size_t(j) * k + h], -int(phi));
+      for (int j = 9; j < n; j += 103)
+        d.b[size_t(j) * k + h] = 0;
+    }
+  }
   if (family == Family::RankDef)
     for (int h = 0; h < k; ++h)
       for (int i = 1; i < m; ++i)

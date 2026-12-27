@@ -1,6 +1,6 @@
 # RESIDUUM 施工计划稿 v0.1 — A 册：总则 + M0 + M1
 
-> **给施工方（人或 agent）：** 本计划只写规格：文件、接口签名、行为约定、必测用例（输入 → 期望）、验收判据。**不提供实现代码**，实现由施工方完成，Claude 负责按本计划逐条验收。步骤用 `- [ ]` 勾选跟踪。
+> **给施工方（人或 agent）：** 本计划只写规格：文件、接口签名、行为约定、必测用例（输入 → 期望）、验收判据。**不提供实现代码**，实现由施工方完成，验收方按本计划逐条验收。步骤用 `- [ ]` 勾选跟踪。
 > B 册（M2–M6）：`docs/plans/2026-12-16-residuum-construction-plan-B-m2-m6.md`。总则（必读、Global Constraints、工程约定、D/U 项）只在 A 册写一次，B 册同样适用。
 > **2026-12-16 范围扩展：** 用户要求所有计算单元都作为 FP64 加速后端，见 [ADR-0006](../adr/0006-scope-fp64-acceleration-all-units.md) 与 [C 册](2026-12-16-residuum-construction-plan-C-fp64-backends.md)。GC13 与 B 册 Task 18/20 按 C 册调整。
 
@@ -10,14 +10,14 @@
 
 **Tech Stack：** C++20 + CUDA C++、C11 public headers、CMake + Ninja、GMP/MPFR（仅 CPU oracle）、Python 3 + NumPy（仅生成器 / 参考 / 分析）、CUTLASS/CuTe（锁定 commit，见 D4）、cuBLAS（基线与 Path C fallback）、Nsight Compute。
 
-**Spec：** `/home/ruigengji/RESIDUUM/RESIDUUM_design.md`（RFC 0001 v0.1）。本计划里的 `§x` 一律指设计稿章节。
+**Spec：** `/path/to/residuum/RESIDUUM_design.md`（RFC 0001 v0.1）。本计划里的 `§x` 一律指设计稿章节。
 
 **环境事实（2026-12-16 只读核对，不是规定）：**
 
 | 机器 | GPU | 工具链 | 缺什么 |
 |---|---|---|---|
-| fulda（`ssh cyanus@192.168.4.199`） | RTX 5090 32607 MiB，compute cap 12.0，驱动 615.71.09 | CUDA 13.4.2 在 `/usr/local/cuda-13.4`（cuBLAS 13.8.0.4，带 `ncu`、`compute-sanitizer`）；g++ 14.3.1；Python 3.12.14；24 核 / 62 GB；能看到 NFS `/home/ruigengji/RESIDUUM` | `nvcc` 不在 PATH；没有 `cmake`、`ninja`；没有 `/usr/include/gmp.h`、`mpfr.h` |
-| 181（本机 kasuga01） | RTX 2080 Ti 11 GB，compute cap 7.5 | CUDA 13.5.37 在 `/opt/cuda`（cuBLAS 13.10.0.20）；gcc 16.2.1；cmake 4.5.1；~~ninja~~（2026-12-16 验收时核对：181 没有 ninja，`cpu-181` 用 Unix Makefiles）；`/usr/include/gmp.h`、`mpfr.h`；Python 3.14.10 + numpy 2.5.5 | Python 没有 gmpy2、mpmath、pytest；没有 CUTLASS |
+| fulda（`ssh user@host`） | RTX 5090 32607 MiB，compute cap 12.0，驱动 615.71.09 | CUDA 13.4.2 在 `/usr/local/cuda-13.4`（cuBLAS 13.8.0.4，带 `ncu`、`compute-sanitizer`）；g++ 14.3.1；Python 3.12.14；24 核 / 62 GB；能看到 NFS `/path/to/residuum` | `nvcc` 不在 PATH；没有 `cmake`、`ninja`；没有 `/usr/include/gmp.h`、`mpfr.h` |
+| 181（本机） | RTX 2080 Ti 11 GB，compute cap 7.5 | CUDA 13.5.37 在 `/opt/cuda`（cuBLAS 13.10.0.20）；gcc 16.2.1；cmake 4.5.1；~~ninja~~（2026-12-16 验收时核对：181 没有 ninja，`cpu-181` 用 Unix Makefiles）；`/usr/include/gmp.h`、`mpfr.h`；Python 3.14.10 + numpy 2.5.5 | Python 没有 gmpy2、mpmath、pytest；没有 CUTLASS |
 
 机器表里没有 RTX 4090（SM89）和 RTX 3090（SM86）。
 
@@ -39,7 +39,7 @@
 
 ### 已定
 
-- **D1 首发 GPU 平台 = fulda 的 RTX 5090（SM120）。** 用户 2026-12-16 原话："fulda 不是有 5090嘛"。设计稿写的首发是 4090（SM89），本计划改为：所有 GPU Task 的首发架构目录是 `src/kernels/sm120/`；`sm89/`、`sm86/` 在有硬件之前只要求**能编译**（`-arch=sm_89` / `sm_86` 通过），按 §10"无硬件时仅声明编译状态，不称运行支持"。设计稿里针对 Ada 的数字（64K registers/SM、100 KiB SMEM/SM）不得照搬到 SM120，一律以 Task 6 的设备属性查询和实测为准。
+- **D1 首发 GPU 平台 = fulda 的 RTX 5090（SM120）。** 设计稿写的首发是 4090（SM89），本计划改为：所有 GPU Task 的首发架构目录是 `src/kernels/sm120/`；`sm89/`、`sm86/` 在有硬件之前只要求**能编译**（`-arch=sm_89` / `sm_86` 通过），按 §10"无硬件时仅声明编译状态，不称运行支持"。设计稿里针对 Ada 的数字（64K registers/SM、100 KiB SMEM/SM）不得照搬到 SM120，一律以 Task 6 的设备属性查询和实测为准。
 - **D2 CPU 侧工作（算术层、oracle、生成器）在 181 上做**，因为 181 有 GMP/MPFR 头文件、cmake、ninja，fulda 没有。
 
 ### 待定（施工到对应 Task 前必须由用户拍板；没拍板就停在该 Task 之前，其余照做）
@@ -222,7 +222,7 @@ RESIDUUM/
 - [ ] 181：`cmake --preset cpu-181 && cmake --build --preset cpu-181 && ctest --preset cpu-181 -L unit` 配置、构建、运行成功（此时只有一个占位测试：`version.h` 的宏可被 C11 与 C++20 编译单元包含）。
 - [ ] 181：`RESIDUUM_ENABLE_ORACLE=ON` 且人为把 GMP 路径指空 → 配置阶段报错并指出缺 GMP。
 
-**验收：** 上述两条的命令与输出贴在交付说明里；目录与"文件结构总览"一致；ADR-0002 逐字引用 D1 的用户原话与日期。
+**验收：** 上述两条的命令与输出贴在交付说明里；目录与"文件结构总览"一致；ADR-0002 引用 D1 的决定与日期。
 
 ---
 

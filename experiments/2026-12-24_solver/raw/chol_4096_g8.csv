@@ -1,0 +1,26 @@
+# chol n=4096 nb=512 D=1..1e-8, Gaussian kernel, length 0.1, nugget 1e-8
+# reference: 5 refinements, last relative correction 8.4e-23
+method,failed_column,backward_rowwise,forward_max,forward_componentwise,plans
+native,0,2.89e-16,3.76e-07,1.01e-03,
+residuum,0,1.44e-16,9.73e-08,3.24e-04,2xs=19 1xs=19+outliers 3xs=22 1xs=23
+cublas_emulated,0,1.71e-16,1.04e-07,2.99e-04,
+gemmul8_int8_14_fast,0,1.48e-16,1.02e-07,5.72e-04,
+gemmul8_int8_15_fast,0,2.08e-16,9.53e-08,3.19e-04,
+gemmul8_int8_16_fast,0,1.84e-16,9.74e-08,3.25e-04,
+gemmul8_int8_17_fast,0,1.96e-16,9.74e-08,3.23e-04,
+gemmul8_int8_18_fast,0,1.46e-16,9.73e-08,3.24e-04,
+gemmul8_int8_19_fast,0,2.06e-16,9.73e-08,3.24e-04,
+gemmul8_int8_20_fast,0,1.58e-16,9.73e-08,3.24e-04,
+gemmul8_int8_14_acc,0,1.65e-16,9.91e-08,5.72e-04,
+gemmul8_int8_15_acc,0,1.64e-16,9.51e-08,3.26e-04,
+gemmul8_int8_16_acc,0,1.59e-16,9.73e-08,3.25e-04,
+gemmul8_int8_17_acc,0,1.93e-16,9.74e-08,3.23e-04,
+gemmul8_int8_18_acc,0,1.79e-16,9.73e-08,3.24e-04,
+gemmul8_int8_19_acc,0,1.72e-16,9.73e-08,3.24e-04,
+gemmul8_int8_20_acc,0,2.12e-16,9.73e-08,3.24e-04,
+gemmul8_fp8_12_fast,0,1.46e-16,9.73e-08,3.23e-04,
+gemmul8_fp8_13_fast,0,1.55e-16,9.73e-08,3.24e-04,
+gemmul8_fp8_15_fast,0,1.74e-16,9.73e-08,3.24e-04,
+gemmul8_fp8_12_acc,0,1.54e-16,9.73e-08,3.23e-04,
+gemmul8_fp8_13_acc,0,1.70e-16,9.73e-08,3.23e-04,
+gemmul8_fp8_15_acc,0,1.96e-16,9.73e-08,3.24e-04,

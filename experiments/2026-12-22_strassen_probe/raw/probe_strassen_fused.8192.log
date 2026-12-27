@@ -1,0 +1,5 @@
+N=8192 s=16
+  classic     31.626 ms [  31.029   31.772] n=14 | encA 1.48 encB 1.48 mul 25.70 crt 3.02
+  strassen    34.954 ms [  34.431   35.060] n=12 | encA 3.82 encB 1.79 mul 22.93 crt 6.49
+  classic     31.695 ms [  31.272   31.851] n=13 | encA 1.49 encB 1.48 mul 25.82 crt 3.05
+  strassen +3.328 ms (-9.5%) against the faster classic run; C same

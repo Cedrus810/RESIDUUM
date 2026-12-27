@@ -1,0 +1,6 @@
+uniform N= 2048 | Native:  1.49 | cuBLAS-Emu:  10.97 | V0-TN(s=16):  19.08 (12.8x Nat, +73.9% Emu) [scan=0.12 enc=0.15 gemm=0.42 crt=0.16 tot=0.90 ms] | V1-Fused:  8.76
+uniform N= 4096 | Native:  1.66 | cuBLAS-Emu:  18.71 | V0-TN(s=16):  29.25 (17.6x Nat, +56.3% Emu) [scan=0.43 enc=0.62 gemm=2.95 crt=0.65 tot=4.70 ms] | V1-Fused: 11.29
+uniform N= 8192 | Native:  1.70 | cuBLAS-Emu:  27.66 | V0-TN(s=16):  33.97 (20.0x Nat, +22.8% Emu) [scan=1.63 enc=2.85 gemm=24.93 crt=2.95 tot=32.41 ms] | V1-Fused: 12.41
+phi=4   N= 2048 | Native:  1.48 | cuBLAS-Emu:   9.18 | V0-TN(s=16):  18.80 (12.7x Nat, +104.9% Emu) [scan=0.12 enc=0.16 gemm=0.42 crt=0.17 tot=0.91 ms] | V1-Fused:  8.71
+phi=4   N= 4096 | Native:  1.66 | cuBLAS-Emu:  14.42 | V0-TN(s=16):  28.95 (17.4x Nat, +100.7% Emu) [scan=0.43 enc=0.63 gemm=2.97 crt=0.70 tot=4.79 ms] | V1-Fused: 11.22
+phi=4   N= 8192 | Native:  1.69 | cuBLAS-Emu:  19.60 | V0-TN(s=16):  33.89 (20.0x Nat, +72.9% Emu) [scan=1.67 enc=2.81 gemm=25.00 crt=3.06 tot=32.58 ms] | V1-Fused: 12.38

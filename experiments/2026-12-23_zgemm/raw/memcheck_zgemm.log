@@ -1,0 +1,12 @@
+========= COMPUTE-SANITIZER
+  108 products, 33 of them 2M and bit-identical to the 4M reference; largest error 0.496 of the bound
+PASS contract: 9 operations, 3 dynamic ranges, exact reference
+PASS alpha, beta: 8 pairs, bit-identical to the locked order
+PASS beta alone, NaN / Inf / unprovable as native ZGEMM, refusals leave C, bad arguments
+PASS workspace limit: 3 of 4 limits in blocks, bit-identical
+  cancelling real part, binary64 data: ours 2.99e+11 ulp (0.219 of the bound), four DGEMMs 1.49e+11 ulp (0.344)
+  cancelling real part, 40-bit data: ours 0.5 ulp (0.207 of the bound), four DGEMMs 1.43e+09 ulp (0.425)
+PASS cancellation between Re Re and Im Im
+PASS C interface
+ALL ZGEMM TESTS PASSED
+========= ERROR SUMMARY: 0 errors

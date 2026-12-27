@@ -1,0 +1,7 @@
+# markov n=2048 barrier=60 kT, 2^22 steps, elements 2.5e-67 to 1.3e-02, P(left minimum -> x>0) = 1.041408470625486e-24
+residuum_one_scale,1.041408e-24,-4.33e-12,-4.32e-12,0.0000%,0.0000%,266.6,17xnative(reason 2) 2xs=15 1xs=16+outliers 1xs=19+outliers 1xs=24
+# markov n=2048 barrier=60 kT, 2^22 steps, elements 2.5e-67 to 1.3e-02, P(left minimum -> x>0) = 1.041408470625486e-24
+residuum_scaled4,1.041408e-24,-4.33e-12,-4.32e-12,0.0000%,0.0000%,276.0,17xnative(reason 2) 2xs=15/512 1xs=17/512 1xs=20/512 1xs=24
+residuum_scaled8,1.041408e-24,-4.33e-12,-4.32e-12,0.0000%,0.0000%,236.2,17xnative(reason 2) 2xs=15/256 1xs=17/256 1xs=20/256 1xs=24
+residuum_scaled16,1.041408e-24,-4.26e-12,-4.25e-12,0.0000%,0.0000%,188.4,9xnative(reason 2) 2xs=15/128 1xs=17/128 1xs=20/128 6xs=21/128 1xs=23/128 1xs=24 1xs=24/128
+experiments/2026-12-24_solver/solver.cu:140 rc=1: runtime::dgemm(h, nullptr, {}, 'N', tb ? 'T' : 'N', m, n, k, al, A, la, B, lb, be, C, lc, {.scaled_k = scaled < -1 ? k / -scaled : scaled})

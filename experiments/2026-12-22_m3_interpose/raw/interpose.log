@@ -1,0 +1,6 @@
+PASS preload without RESIDUUM_INTERPOSE: bit-identical
+PASS RESIDUUM_INTERPOSE=1: 1051 calls, each seen once; Inf/NaN, capture, pedantic, alpha = 0, bad arguments bit-identical
+PASS every call refused by residuum: bit-identical to cuBLAS
+PASS CUBLAS_EMULATE_DOUBLE_PRECISION=1 is respected
+PASS statically linked cuBLAS: not intercepted, unchanged
+ALL TASK 24 TESTS PASSED

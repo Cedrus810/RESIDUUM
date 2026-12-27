@@ -1,0 +1,4 @@
+========= COMPUTE-SANITIZER
+PASS 80 shapes x 3 moduli vs exact host products (canary intact)
+ALL TMA MODGEMM TESTS PASSED
+========= ERROR SUMMARY: 0 errors

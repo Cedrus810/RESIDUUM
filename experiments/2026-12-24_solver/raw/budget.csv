@@ -1,0 +1,12 @@
+budget,m,n,k,dist,s,strassen,block_m,block_n,block_k,workspace_mib,ms_median,modgemm_ms,modgemm_launch_ms
+performance,8192,8192,8192,uniform,16,1,8192,8192,8192,5376,29.881,22.773,22.773
+balanced,8192,8192,8192,uniform,16,0,8192,8192,8192,3072,29.596,24.954,24.954
+background,8192,8192,8192,uniform,16,0,4096,4096,8192,1280,30.606,24.880,6.220
+budget,m,n,k,dist,s,strassen,block_m,block_n,block_k,workspace_mib,ms_median,modgemm_ms,modgemm_launch_ms
+performance,8192,8192,8192,phi=4,20,0,8192,8192,8192,4352,43.846,30.710,30.710
+balanced,8192,8192,8192,phi=4,20,0,8192,8192,8192,4352,44.174,30.772,30.772
+background,8192,8192,8192,phi=4,20,0,4096,4096,8192,2112,45.880,31.131,7.783
+budget,m,n,k,dist,s,strassen,block_m,block_n,block_k,workspace_mib,ms_median,modgemm_ms,modgemm_launch_ms
+performance,8192,8192,16384,phi=4,20,0,8192,8192,16384,7424,87.301,64.998,64.998
+balanced,8192,8192,16384,phi=4,20,0,8192,8192,16384,7424,87.662,64.650,64.650
+background,8192,8192,16384,phi=4,20,0,4096,4096,16384,3904,89.056,63.910,15.978

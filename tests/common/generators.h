@@ -15,7 +15,10 @@ enum class Family {
   Zero,
   MinNormal,
   Subnormal,
-  NearOverflow
+  NearOverflow,
+  Rare, // a few rows and columns meet only in elements 2^-phi times smaller, or in zeros
+  Blocks, // two halves of the indices; a and b are 2^-phi times smaller between the halves
+  Band // elements fall off as 2^-(distance from the diagonal / phi)^2, down to nothing
 };
 struct Pair {
   std::vector<double> a, b;

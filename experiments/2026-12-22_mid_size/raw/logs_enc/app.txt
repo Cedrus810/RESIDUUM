@@ -1,0 +1,21 @@
+== mp2 16 cutensor, native
+16 H2O, mp2/def2-tzvpp, 944 AOs, contraction by cuTENSOR
+first: SCF E = -1216.869949766122 Ha, 11 cycles, 12.61 s
+first: MP2 correlation = -4.546974053683 Ha, 10.89 s
+second: SCF E = -1216.869949766120 Ha, 11 cycles, 6.96 s
+second: MP2 correlation = -4.546974053683 Ha, 10.87 s
+== mp2 16 cutensor, RESIDUUM
+16 H2O, mp2/def2-tzvpp, 944 AOs, contraction by cuTENSOR
+first: SCF E = -1216.869949766118 Ha, 11 cycles, 8.01 s
+first: MP2 correlation = -4.546974053683 Ha, 3.67 s
+second: SCF E = -1216.869949766118 Ha, 11 cycles, 5.48 s
+second: MP2 correlation = -4.546974053683 Ha, 3.65 s
+== hf 16 cutensor, native
+16 H2O, hf/def2-tzvpp, 944 AOs, contraction by cuTENSOR
+first: SCF E = -1216.869949766122 Ha, 11 cycles, 7.09 s
+second: SCF E = -1216.869949766121 Ha, 11 cycles, 6.43 s
+== hf 16 cutensor, RESIDUUM
+16 H2O, hf/def2-tzvpp, 944 AOs, contraction by cuTENSOR
+first: SCF E = -1216.869949766118 Ha, 11 cycles, 5.97 s
+second: SCF E = -1216.869949766118 Ha, 11 cycles, 6.49 s
+finished

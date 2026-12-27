@@ -1,0 +1,30 @@
+== hf 16, cuTENSOR
+16 H2O, hf/def2-tzvpp, 944 AOs, contraction by cuTENSOR
+first: SCF E = -1216.869949766120 Ha, 11 cycles, 7.37 s
+second: SCF E = -1216.869949766121 Ha, 11 cycles, 6.36 s
+== hf 16, CuPy native
+16 H2O, hf/def2-tzvpp, 944 AOs, contraction by cupy
+first: SCF E = -1216.869949766121 Ha, 11 cycles, 8.39 s
+second: SCF E = -1216.869949766121 Ha, 11 cycles, 7.92 s
+== hf 16, RESIDUUM
+16 H2O, hf/def2-tzvpp, 944 AOs, contraction by cupy
+first: SCF E = -1216.869949766121 Ha, 11 cycles, 8.03 s
+second: SCF E = -1216.869949766122 Ha, 11 cycles, 7.45 s
+== mp2 16, cuTENSOR
+16 H2O, mp2/def2-tzvpp, 944 AOs, contraction by cuTENSOR
+first: SCF E = -1216.869949766122 Ha, 11 cycles, 8.19 s
+first: MP2 correlation = -4.546974053683 Ha, 10.89 s
+second: SCF E = -1216.869949766121 Ha, 11 cycles, 6.28 s
+second: MP2 correlation = -4.546974053683 Ha, 10.88 s
+== mp2 16, CuPy native
+  File "cupy/cuda/memory.pyx", line 770, in cupy.cuda.memory._malloc
+  File "cupy/cuda/memory.pyx", line 119, in cupy.cuda.memory.Memory.__init__
+  File "cupy_backends/cuda/api/runtime.pyx", line 519, in cupy_backends.cuda.api.runtime.malloc
+  File "cupy_backends/cuda/api/runtime.pyx", line 146, in cupy_backends.cuda.api.runtime.check_status
+cupy_backends.cuda.api.runtime.CUDARuntimeError: cudaErrorMemoryAllocation: out of memory
+== mp2 16, RESIDUUM
+  File "cupy/cuda/memory.pyx", line 770, in cupy.cuda.memory._malloc
+  File "cupy/cuda/memory.pyx", line 119, in cupy.cuda.memory.Memory.__init__
+  File "cupy_backends/cuda/api/runtime.pyx", line 519, in cupy_backends.cuda.api.runtime.malloc
+  File "cupy_backends/cuda/api/runtime.pyx", line 146, in cupy_backends.cuda.api.runtime.check_status
+cupy_backends.cuda.api.runtime.CUDARuntimeError: cudaErrorMemoryAllocation: out of memory

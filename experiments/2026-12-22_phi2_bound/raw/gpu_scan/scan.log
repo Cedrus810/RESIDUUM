@@ -1,0 +1,6 @@
+n=2048 which=0 0.033 ms, 1002 GB/s for one pass over X
+n=2048 which=1 0.023 ms, 1436 GB/s for one pass over X
+n=4096 which=0 0.136 ms, 984 GB/s for one pass over X
+n=4096 which=1 0.103 ms, 1303 GB/s for one pass over X
+n=8192 which=0 0.477 ms, 1126 GB/s for one pass over X
+n=8192 which=1 0.368 ms, 1457 GB/s for one pass over X

@@ -1,0 +1,20 @@
+864 x 864 x 2176, 64 pairs
+residuum               loop 0.3708 ms (0.3703 - 0.3718)   single 0.3818 ms
+gemmul8 20 moduli      loop 0.2438 ms (0.2432 - 0.2508)   single 0.2580 ms
+gemmul8 15 moduli      loop 0.1883 ms (0.1875 - 0.1889)   single 0.1919 ms
+cublas emulated        loop 0.5761 ms (0.5758 - 0.5767)   single 0.9829 ms
+cublas native          loop 2.3295 ms (2.3294 - 2.3297)   single 2.3338 ms
+stages us: scan 43 sync 10 product 78 encode 50 modgemm 148 crt 37 total 376
+  1 x s=19 outliers=0 windows=0x1
+  4 x s=19 outliers=0 windows=0x2
+  2 x s=19 outliers=4 windows=0x2
+  2 x s=20 outliers=0 windows=0x1
+ 11 x s=20 outliers=0 windows=0x2
+ 14 x s=20 outliers=4 windows=0x2
+  8 x s=21 outliers=0 windows=0x2
+  6 x s=21 outliers=4 windows=0x2
+  4 x s=22 outliers=0 windows=0x2
+  2 x s=22 outliers=4 windows=0x2
+  2 x s=23 outliers=0 windows=0x1
+  8 x s=24 outliers=0 windows=0x1
+checksum 5c586676a4f51004

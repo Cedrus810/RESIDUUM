@@ -1,0 +1,7 @@
+residuum@cutensor: LD_PRELOAD=/path/to/residuum/build_sk/abi/libresiduum_interpose.so RESIDUUM_INTERPOSE=1 RESIDUUM_TUNING=/path/to/residuum/tools/autotune/data/rtx5090.txt RESIDUUM_INTERPOSE_LOG=/path/to/residuum/experiments/2026-12-24_apps/raw/mp2_16w/0_residuum@cutensor.jsonl python -B benchmarks/application/df_scf.py 16 mp2 def2-tzvpp
+16 H2O, mp2/def2-tzvpp, 944 AOs, contraction by cuTENSOR
+first: SCF E = -1216.869949766118 Ha, 11 cycles, 5.87 s
+first: MP2 correlation = -4.546974053683 Ha, 3.56 s
+second: SCF E = -1216.869949766118 Ha, 11 cycles, 5.42 s
+second: MP2 correlation = -4.546974053683 Ha, 3.53 s
+status rc=0 peak_mib=28876

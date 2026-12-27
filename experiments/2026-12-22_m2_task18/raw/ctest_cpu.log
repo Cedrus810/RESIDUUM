@@ -1,0 +1,27 @@
+Test project /path/to/residuum/build/m2-cpu
+    Start 8: epilogue_bound
+    Start 9: planner
+    Start 7: gemm_ref
+    Start 6: rns_crt
+    Start 4: binary64
+    Start 5: quantize
+    Start 2: reference_contract
+    Start 3: layout_offsets
+    Start 1: version
+1/9 Test #4: binary64 .........................   Passed    0.22 sec
+2/9 Test #5: quantize .........................   Passed    0.22 sec
+3/9 Test #2: reference_contract ...............   Passed    0.21 sec
+4/9 Test #3: layout_offsets ...................   Passed    0.21 sec
+5/9 Test #1: version ..........................   Passed    0.20 sec
+6/9 Test #6: rns_crt ..........................   Passed    0.97 sec
+7/9 Test #7: gemm_ref .........................   Passed    1.12 sec
+8/9 Test #9: planner ..........................   Passed    4.82 sec
+9/9 Test #8: epilogue_bound ...................   Passed   14.85 sec
+
+100% tests passed out of 9
+
+Label Time Summary:
+core    =   0.61 sec*proc (3 tests)
+unit    =  22.81 sec*proc (9 tests)
+
+Total Test time (real) =  14.90 sec

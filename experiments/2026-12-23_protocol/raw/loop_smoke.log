@@ -1,0 +1,32 @@
+864 x 864 x 2176, 64 pairs, cuBLAS 13.8.0
+residuum               loop 0.3483 ms (0.3476 - 0.3496)   single 0.3626 ms   p10 0.3478 p90 0.3487
+gemmul8 20 moduli      loop 0.2535 ms (0.2428 - 0.2559)   single 0.2605 ms   p10 0.2434 p90 0.2552
+gemmul8 15 moduli      loop 0.1898 ms (0.1888 - 0.1900)   single 0.1938 ms   p10 0.1888 p90 0.1900
+cublas emulated        loop 0.5764 ms (0.5755 - 0.5767)   single 0.9824 ms   p10 0.5758 p90 0.5766
+cublas native          loop 2.3297 ms (2.3295 - 2.3300)   single 2.3340 ms   p10 2.3296 p90 2.3299
+stages us: scan 33 sync 8 product 66 encode 50 modgemm 147 crt 36 total 351
+  1 x s=19 outliers=0 windows=0x1
+  4 x s=19 outliers=0 windows=0x2
+  2 x s=19 outliers=4 windows=0x2
+  2 x s=20 outliers=0 windows=0x1
+ 11 x s=20 outliers=0 windows=0x2
+ 14 x s=20 outliers=4 windows=0x2
+  8 x s=21 outliers=0 windows=0x2
+  6 x s=21 outliers=4 windows=0x2
+  4 x s=22 outliers=0 windows=0x2
+  2 x s=22 outliers=4 windows=0x2
+  2 x s=23 outliers=0 windows=0x1
+  8 x s=24 outliers=0 windows=0x1
+checksum 5c586676a4f51004
+accuracy residuum               contract ratio 0.4856   pairs beyond the contract 0/64   max ulp 7.34   max e_elem 1.066e-16
+accuracy gemmul8 14 moduli      contract ratio 9.515e+04   pairs beyond the contract 64/64   max ulp 8.7e+07   max e_elem 1.095e-11
+accuracy gemmul8 15 moduli      contract ratio 6244   pairs beyond the contract 60/64   max ulp 3.58e+07   max e_elem 7.195e-13
+accuracy gemmul8 16 moduli      contract ratio 507.2   pairs beyond the contract 42/64   max ulp 6.42e+06   max e_elem 5.831e-14
+accuracy gemmul8 17 moduli      contract ratio 29.75   pairs beyond the contract 17/64   max ulp 1.37e+05   max e_elem 3.602e-15
+accuracy gemmul8 18 moduli      contract ratio 2.68   pairs beyond the contract 5/64   max ulp 5.07e+03   max e_elem 3.697e-16
+accuracy gemmul8 19 moduli      contract ratio 0.4856   pairs beyond the contract 0/64   max ulp 1.07e+03   max e_elem 1.066e-16
+accuracy gemmul8 20 moduli      contract ratio 0.4856   pairs beyond the contract 0/64   max ulp 170   max e_elem 1.066e-16
+accuracy cublas emulated        contract ratio 1.195   pairs beyond the contract 2/64   max ulp 1.81   max e_elem 2.048e-16
+accuracy cublas native          contract ratio 19.18   pairs beyond the contract 64/64   max ulp 3.83e+04   max e_elem 3.372e-15
+cublas emulated, first pair: 86 mantissa bits
+cublas native, first pair: not written mantissa bits

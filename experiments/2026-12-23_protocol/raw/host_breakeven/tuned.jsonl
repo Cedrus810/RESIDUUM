@@ -1,0 +1,649 @@
+{"m":256,"n":256,"k":256,"beta":0,"path":"cpu","why":"CPU is faster","moduli":0,"ms":{"upload":0.0000,"compute":0.0000,"download":0.0000,"refused":0.0987,"total":1.2582}}
+{"m":256,"n":256,"k":256,"beta":0,"path":"cpu","why":"CPU is faster","moduli":0,"ms":{"upload":0.0000,"compute":0.0000,"download":0.0000,"refused":0.0004,"total":0.1005}}
+{"m":256,"n":256,"k":256,"beta":0,"path":"cpu","why":"CPU is faster","moduli":0,"ms":{"upload":0.0000,"compute":0.0000,"download":0.0000,"refused":0.0001,"total":0.0769}}
+{"m":256,"n":256,"k":256,"beta":0,"path":"cpu","why":"CPU is faster","moduli":0,"ms":{"upload":0.0000,"compute":0.0000,"download":0.0000,"refused":0.0001,"total":0.0837}}
+{"m":256,"n":256,"k":256,"beta":0,"path":"cpu","why":"CPU is faster","moduli":0,"ms":{"upload":0.0000,"compute":0.0000,"download":0.0000,"refused":0.0001,"total":0.0758}}
+{"m":256,"n":256,"k":256,"beta":0,"path":"cpu","why":"CPU is faster","moduli":0,"ms":{"upload":0.0000,"compute":0.0000,"download":0.0000,"refused":0.0001,"total":0.0782}}
+{"m":256,"n":256,"k":256,"beta":0,"path":"cpu","why":"CPU is faster","moduli":0,"ms":{"upload":0.0000,"compute":0.0000,"download":0.0000,"refused":0.0001,"total":0.0772}}
+{"m":256,"n":256,"k":256,"beta":0,"path":"cpu","why":"CPU is faster","moduli":0,"ms":{"upload":0.0000,"compute":0.0000,"download":0.0000,"refused":0.0001,"total":0.0795}}
+{"m":256,"n":256,"k":256,"beta":0,"path":"cpu","why":"CPU is faster","moduli":0,"ms":{"upload":0.0000,"compute":0.0000,"download":0.0000,"refused":0.0001,"total":0.0785}}
+{"m":256,"n":256,"k":256,"beta":0,"path":"cpu","why":"CPU is faster","moduli":0,"ms":{"upload":0.0000,"compute":0.0000,"download":0.0000,"refused":0.0001,"total":0.0790}}
+{"m":256,"n":256,"k":256,"beta":0,"path":"cpu","why":"CPU is faster","moduli":0,"ms":{"upload":0.0000,"compute":0.0000,"download":0.0000,"refused":0.0001,"total":0.0778}}
+{"m":256,"n":256,"k":256,"beta":0,"path":"cpu","why":"CPU is faster","moduli":0,"ms":{"upload":0.0000,"compute":0.0000,"download":0.0000,"refused":0.0001,"total":0.0787}}
+{"m":256,"n":256,"k":256,"beta":1,"path":"cpu","why":"CPU is faster","moduli":0,"ms":{"upload":0.0000,"compute":0.0000,"download":0.0000,"refused":0.0001,"total":0.0748}}
+{"m":256,"n":256,"k":256,"beta":1,"path":"cpu","why":"CPU is faster","moduli":0,"ms":{"upload":0.0000,"compute":0.0000,"download":0.0000,"refused":0.0001,"total":0.0764}}
+{"m":256,"n":256,"k":256,"beta":1,"path":"cpu","why":"CPU is faster","moduli":0,"ms":{"upload":0.0000,"compute":0.0000,"download":0.0000,"refused":0.0001,"total":0.0767}}
+{"m":256,"n":256,"k":256,"beta":1,"path":"cpu","why":"CPU is faster","moduli":0,"ms":{"upload":0.0000,"compute":0.0000,"download":0.0000,"refused":0.0001,"total":0.0827}}
+{"m":256,"n":256,"k":256,"beta":1,"path":"cpu","why":"CPU is faster","moduli":0,"ms":{"upload":0.0000,"compute":0.0000,"download":0.0000,"refused":0.0001,"total":0.0787}}
+{"m":256,"n":256,"k":256,"beta":1,"path":"cpu","why":"CPU is faster","moduli":0,"ms":{"upload":0.0000,"compute":0.0000,"download":0.0000,"refused":0.0001,"total":0.0793}}
+{"m":256,"n":256,"k":256,"beta":1,"path":"cpu","why":"CPU is faster","moduli":0,"ms":{"upload":0.0000,"compute":0.0000,"download":0.0000,"refused":0.0001,"total":0.0794}}
+{"m":256,"n":256,"k":256,"beta":1,"path":"cpu","why":"CPU is faster","moduli":0,"ms":{"upload":0.0000,"compute":0.0000,"download":0.0000,"refused":0.0001,"total":0.0771}}
+{"m":256,"n":256,"k":256,"beta":1,"path":"cpu","why":"CPU is faster","moduli":0,"ms":{"upload":0.0000,"compute":0.0000,"download":0.0000,"refused":0.0001,"total":0.0786}}
+{"m":256,"n":256,"k":256,"beta":1,"path":"cpu","why":"CPU is faster","moduli":0,"ms":{"upload":0.0000,"compute":0.0000,"download":0.0000,"refused":0.0001,"total":0.0829}}
+{"m":256,"n":256,"k":256,"beta":1,"path":"cpu","why":"CPU is faster","moduli":0,"ms":{"upload":0.0000,"compute":0.0000,"download":0.0000,"refused":0.0001,"total":0.0791}}
+{"m":256,"n":256,"k":256,"beta":1,"path":"cpu","why":"CPU is faster","moduli":0,"ms":{"upload":0.0000,"compute":0.0000,"download":0.0000,"refused":0.0001,"total":0.0807}}
+{"m":384,"n":384,"k":384,"beta":0,"path":"cpu","why":"CPU is faster","moduli":0,"ms":{"upload":0.0000,"compute":0.0000,"download":0.0000,"refused":0.0001,"total":0.1856}}
+{"m":384,"n":384,"k":384,"beta":0,"path":"cpu","why":"CPU is faster","moduli":0,"ms":{"upload":0.0000,"compute":0.0000,"download":0.0000,"refused":0.0001,"total":0.1581}}
+{"m":384,"n":384,"k":384,"beta":0,"path":"cpu","why":"CPU is faster","moduli":0,"ms":{"upload":0.0000,"compute":0.0000,"download":0.0000,"refused":0.0001,"total":0.1541}}
+{"m":384,"n":384,"k":384,"beta":0,"path":"cpu","why":"CPU is faster","moduli":0,"ms":{"upload":0.0000,"compute":0.0000,"download":0.0000,"refused":0.0001,"total":0.1555}}
+{"m":384,"n":384,"k":384,"beta":0,"path":"cpu","why":"CPU is faster","moduli":0,"ms":{"upload":0.0000,"compute":0.0000,"download":0.0000,"refused":0.0001,"total":0.1550}}
+{"m":384,"n":384,"k":384,"beta":0,"path":"cpu","why":"CPU is faster","moduli":0,"ms":{"upload":0.0000,"compute":0.0000,"download":0.0000,"refused":0.0001,"total":0.1544}}
+{"m":384,"n":384,"k":384,"beta":0,"path":"cpu","why":"CPU is faster","moduli":0,"ms":{"upload":0.0000,"compute":0.0000,"download":0.0000,"refused":0.0001,"total":0.1572}}
+{"m":384,"n":384,"k":384,"beta":0,"path":"cpu","why":"CPU is faster","moduli":0,"ms":{"upload":0.0000,"compute":0.0000,"download":0.0000,"refused":0.0001,"total":0.1576}}
+{"m":384,"n":384,"k":384,"beta":0,"path":"cpu","why":"CPU is faster","moduli":0,"ms":{"upload":0.0000,"compute":0.0000,"download":0.0000,"refused":0.0001,"total":0.1571}}
+{"m":384,"n":384,"k":384,"beta":0,"path":"cpu","why":"CPU is faster","moduli":0,"ms":{"upload":0.0000,"compute":0.0000,"download":0.0000,"refused":0.0001,"total":0.1555}}
+{"m":384,"n":384,"k":384,"beta":0,"path":"cpu","why":"CPU is faster","moduli":0,"ms":{"upload":0.0000,"compute":0.0000,"download":0.0000,"refused":0.0001,"total":0.1543}}
+{"m":384,"n":384,"k":384,"beta":0,"path":"cpu","why":"CPU is faster","moduli":0,"ms":{"upload":0.0000,"compute":0.0000,"download":0.0000,"refused":0.0001,"total":0.1575}}
+{"m":384,"n":384,"k":384,"beta":1,"path":"cpu","why":"CPU is faster","moduli":0,"ms":{"upload":0.0000,"compute":0.0000,"download":0.0000,"refused":0.0001,"total":0.1538}}
+{"m":384,"n":384,"k":384,"beta":1,"path":"cpu","why":"CPU is faster","moduli":0,"ms":{"upload":0.0000,"compute":0.0000,"download":0.0000,"refused":0.0001,"total":0.1525}}
+{"m":384,"n":384,"k":384,"beta":1,"path":"cpu","why":"CPU is faster","moduli":0,"ms":{"upload":0.0000,"compute":0.0000,"download":0.0000,"refused":0.0001,"total":0.1558}}
+{"m":384,"n":384,"k":384,"beta":1,"path":"cpu","why":"CPU is faster","moduli":0,"ms":{"upload":0.0000,"compute":0.0000,"download":0.0000,"refused":0.0001,"total":0.1515}}
+{"m":384,"n":384,"k":384,"beta":1,"path":"cpu","why":"CPU is faster","moduli":0,"ms":{"upload":0.0000,"compute":0.0000,"download":0.0000,"refused":0.0001,"total":0.1496}}
+{"m":384,"n":384,"k":384,"beta":1,"path":"cpu","why":"CPU is faster","moduli":0,"ms":{"upload":0.0000,"compute":0.0000,"download":0.0000,"refused":0.0001,"total":0.1519}}
+{"m":384,"n":384,"k":384,"beta":1,"path":"cpu","why":"CPU is faster","moduli":0,"ms":{"upload":0.0000,"compute":0.0000,"download":0.0000,"refused":0.0001,"total":0.1503}}
+{"m":384,"n":384,"k":384,"beta":1,"path":"cpu","why":"CPU is faster","moduli":0,"ms":{"upload":0.0000,"compute":0.0000,"download":0.0000,"refused":0.0001,"total":0.1520}}
+{"m":384,"n":384,"k":384,"beta":1,"path":"cpu","why":"CPU is faster","moduli":0,"ms":{"upload":0.0000,"compute":0.0000,"download":0.0000,"refused":0.0001,"total":0.1515}}
+{"m":384,"n":384,"k":384,"beta":1,"path":"cpu","why":"CPU is faster","moduli":0,"ms":{"upload":0.0000,"compute":0.0000,"download":0.0000,"refused":0.0001,"total":0.1524}}
+{"m":384,"n":384,"k":384,"beta":1,"path":"cpu","why":"CPU is faster","moduli":0,"ms":{"upload":0.0000,"compute":0.0000,"download":0.0000,"refused":0.0001,"total":0.1511}}
+{"m":384,"n":384,"k":384,"beta":1,"path":"cpu","why":"CPU is faster","moduli":0,"ms":{"upload":0.0000,"compute":0.0000,"download":0.0000,"refused":0.0001,"total":0.1509}}
+{"m":512,"n":512,"k":512,"beta":0,"path":"cpu","why":"CPU is faster","moduli":0,"ms":{"upload":0.0000,"compute":0.0000,"download":0.0000,"refused":0.0001,"total":0.3750}}
+{"m":512,"n":512,"k":512,"beta":0,"path":"cpu","why":"CPU is faster","moduli":0,"ms":{"upload":0.0000,"compute":0.0000,"download":0.0000,"refused":0.0001,"total":0.3545}}
+{"m":512,"n":512,"k":512,"beta":0,"path":"cpu","why":"CPU is faster","moduli":0,"ms":{"upload":0.0000,"compute":0.0000,"download":0.0000,"refused":0.0001,"total":0.3534}}
+{"m":512,"n":512,"k":512,"beta":0,"path":"cpu","why":"CPU is faster","moduli":0,"ms":{"upload":0.0000,"compute":0.0000,"download":0.0000,"refused":0.0001,"total":0.3539}}
+{"m":512,"n":512,"k":512,"beta":0,"path":"cpu","why":"CPU is faster","moduli":0,"ms":{"upload":0.0000,"compute":0.0000,"download":0.0000,"refused":0.0001,"total":0.3543}}
+{"m":512,"n":512,"k":512,"beta":0,"path":"cpu","why":"CPU is faster","moduli":0,"ms":{"upload":0.0000,"compute":0.0000,"download":0.0000,"refused":0.0001,"total":0.3514}}
+{"m":512,"n":512,"k":512,"beta":0,"path":"cpu","why":"CPU is faster","moduli":0,"ms":{"upload":0.0000,"compute":0.0000,"download":0.0000,"refused":0.0001,"total":0.3493}}
+{"m":512,"n":512,"k":512,"beta":0,"path":"cpu","why":"CPU is faster","moduli":0,"ms":{"upload":0.0000,"compute":0.0000,"download":0.0000,"refused":0.0001,"total":0.3521}}
+{"m":512,"n":512,"k":512,"beta":0,"path":"cpu","why":"CPU is faster","moduli":0,"ms":{"upload":0.0000,"compute":0.0000,"download":0.0000,"refused":0.0001,"total":0.3515}}
+{"m":512,"n":512,"k":512,"beta":0,"path":"cpu","why":"CPU is faster","moduli":0,"ms":{"upload":0.0000,"compute":0.0000,"download":0.0000,"refused":0.0001,"total":0.3529}}
+{"m":512,"n":512,"k":512,"beta":0,"path":"cpu","why":"CPU is faster","moduli":0,"ms":{"upload":0.0000,"compute":0.0000,"download":0.0000,"refused":0.0001,"total":0.3537}}
+{"m":512,"n":512,"k":512,"beta":0,"path":"cpu","why":"CPU is faster","moduli":0,"ms":{"upload":0.0000,"compute":0.0000,"download":0.0000,"refused":0.0001,"total":0.3530}}
+{"m":512,"n":512,"k":512,"beta":1,"path":"cpu","why":"CPU is faster","moduli":0,"ms":{"upload":0.0000,"compute":0.0000,"download":0.0000,"refused":0.0001,"total":0.3467}}
+{"m":512,"n":512,"k":512,"beta":1,"path":"cpu","why":"CPU is faster","moduli":0,"ms":{"upload":0.0000,"compute":0.0000,"download":0.0000,"refused":0.0001,"total":0.3450}}
+{"m":512,"n":512,"k":512,"beta":1,"path":"cpu","why":"CPU is faster","moduli":0,"ms":{"upload":0.0000,"compute":0.0000,"download":0.0000,"refused":0.0001,"total":0.3447}}
+{"m":512,"n":512,"k":512,"beta":1,"path":"cpu","why":"CPU is faster","moduli":0,"ms":{"upload":0.0000,"compute":0.0000,"download":0.0000,"refused":0.0001,"total":0.3460}}
+{"m":512,"n":512,"k":512,"beta":1,"path":"cpu","why":"CPU is faster","moduli":0,"ms":{"upload":0.0000,"compute":0.0000,"download":0.0000,"refused":0.0001,"total":0.3451}}
+{"m":512,"n":512,"k":512,"beta":1,"path":"cpu","why":"CPU is faster","moduli":0,"ms":{"upload":0.0000,"compute":0.0000,"download":0.0000,"refused":0.0001,"total":0.3455}}
+{"m":512,"n":512,"k":512,"beta":1,"path":"cpu","why":"CPU is faster","moduli":0,"ms":{"upload":0.0000,"compute":0.0000,"download":0.0000,"refused":0.0001,"total":0.3454}}
+{"m":512,"n":512,"k":512,"beta":1,"path":"cpu","why":"CPU is faster","moduli":0,"ms":{"upload":0.0000,"compute":0.0000,"download":0.0000,"refused":0.0001,"total":0.3452}}
+{"m":512,"n":512,"k":512,"beta":1,"path":"cpu","why":"CPU is faster","moduli":0,"ms":{"upload":0.0000,"compute":0.0000,"download":0.0000,"refused":0.0001,"total":0.3443}}
+{"m":512,"n":512,"k":512,"beta":1,"path":"cpu","why":"CPU is faster","moduli":0,"ms":{"upload":0.0000,"compute":0.0000,"download":0.0000,"refused":0.0001,"total":0.3443}}
+{"m":512,"n":512,"k":512,"beta":1,"path":"cpu","why":"CPU is faster","moduli":0,"ms":{"upload":0.0000,"compute":0.0000,"download":0.0000,"refused":0.0001,"total":0.3418}}
+{"m":512,"n":512,"k":512,"beta":1,"path":"cpu","why":"CPU is faster","moduli":0,"ms":{"upload":0.0000,"compute":0.0000,"download":0.0000,"refused":0.0001,"total":0.3454}}
+{"device":"NVIDIA GeForce RTX 5090","version":"0.0.0","cpu":"Intel(R) Core(TM) Ultra 9 285K","threads":24,"blas":"libscipy_openblas.so"}
+{"m":768,"n":768,"k":768,"beta":0,"path":"gpu","why":"","moduli":15,"ms":{"upload":0.6011,"compute":2.4706,"download":0.3947,"refused":0.0000,"total":224.4905}}
+{"m":768,"n":768,"k":768,"beta":0,"path":"gpu","why":"","moduli":15,"ms":{"upload":0.5517,"compute":0.1259,"download":0.3771,"refused":0.0000,"total":1.0555}}
+{"m":768,"n":768,"k":768,"beta":0,"path":"gpu","why":"","moduli":15,"ms":{"upload":0.3243,"compute":0.1144,"download":0.3788,"refused":0.0000,"total":0.8179}}
+{"m":768,"n":768,"k":768,"beta":0,"path":"gpu","why":"","moduli":15,"ms":{"upload":0.3166,"compute":0.1141,"download":0.3759,"refused":0.0000,"total":0.8068}}
+{"m":768,"n":768,"k":768,"beta":0,"path":"gpu","why":"","moduli":15,"ms":{"upload":0.3156,"compute":0.1159,"download":0.3791,"refused":0.0000,"total":0.8110}}
+{"m":768,"n":768,"k":768,"beta":0,"path":"gpu","why":"","moduli":15,"ms":{"upload":0.3154,"compute":0.1145,"download":0.3732,"refused":0.0000,"total":0.8035}}
+{"m":768,"n":768,"k":768,"beta":0,"path":"gpu","why":"","moduli":15,"ms":{"upload":0.3137,"compute":0.1132,"download":0.3750,"refused":0.0000,"total":0.8022}}
+{"m":768,"n":768,"k":768,"beta":0,"path":"gpu","why":"","moduli":15,"ms":{"upload":0.3138,"compute":0.1131,"download":0.3814,"refused":0.0000,"total":0.8087}}
+{"m":768,"n":768,"k":768,"beta":0,"path":"gpu","why":"","moduli":15,"ms":{"upload":0.3145,"compute":0.1114,"download":0.3773,"refused":0.0000,"total":0.8035}}
+{"m":768,"n":768,"k":768,"beta":0,"path":"gpu","why":"","moduli":15,"ms":{"upload":0.3150,"compute":0.1110,"download":0.3669,"refused":0.0000,"total":0.7932}}
+{"m":768,"n":768,"k":768,"beta":0,"path":"gpu","why":"","moduli":15,"ms":{"upload":0.3156,"compute":0.1140,"download":0.3754,"refused":0.0000,"total":0.8055}}
+{"m":768,"n":768,"k":768,"beta":0,"path":"gpu","why":"","moduli":15,"ms":{"upload":0.3152,"compute":0.1134,"download":0.3683,"refused":0.0000,"total":0.7972}}
+{"m":768,"n":768,"k":768,"beta":1,"path":"cpu","why":"CPU is faster","moduli":0,"ms":{"upload":0.0000,"compute":0.0000,"download":0.0000,"refused":0.0002,"total":1.4819}}
+{"m":768,"n":768,"k":768,"beta":1,"path":"cpu","why":"CPU is faster","moduli":0,"ms":{"upload":0.0000,"compute":0.0000,"download":0.0000,"refused":0.0002,"total":0.9879}}
+{"m":768,"n":768,"k":768,"beta":1,"path":"cpu","why":"CPU is faster","moduli":0,"ms":{"upload":0.0000,"compute":0.0000,"download":0.0000,"refused":0.0001,"total":0.9787}}
+{"m":768,"n":768,"k":768,"beta":1,"path":"cpu","why":"CPU is faster","moduli":0,"ms":{"upload":0.0000,"compute":0.0000,"download":0.0000,"refused":0.0001,"total":0.9865}}
+{"m":768,"n":768,"k":768,"beta":1,"path":"cpu","why":"CPU is faster","moduli":0,"ms":{"upload":0.0000,"compute":0.0000,"download":0.0000,"refused":0.0001,"total":0.9917}}
+{"m":768,"n":768,"k":768,"beta":1,"path":"cpu","why":"CPU is faster","moduli":0,"ms":{"upload":0.0000,"compute":0.0000,"download":0.0000,"refused":0.0001,"total":0.9905}}
+{"m":768,"n":768,"k":768,"beta":1,"path":"cpu","why":"CPU is faster","moduli":0,"ms":{"upload":0.0000,"compute":0.0000,"download":0.0000,"refused":0.0001,"total":0.9793}}
+{"m":768,"n":768,"k":768,"beta":1,"path":"cpu","why":"CPU is faster","moduli":0,"ms":{"upload":0.0000,"compute":0.0000,"download":0.0000,"refused":0.0001,"total":0.9887}}
+{"m":768,"n":768,"k":768,"beta":1,"path":"cpu","why":"CPU is faster","moduli":0,"ms":{"upload":0.0000,"compute":0.0000,"download":0.0000,"refused":0.0001,"total":0.9862}}
+{"m":768,"n":768,"k":768,"beta":1,"path":"cpu","why":"CPU is faster","moduli":0,"ms":{"upload":0.0000,"compute":0.0000,"download":0.0000,"refused":0.0001,"total":0.9830}}
+{"m":768,"n":768,"k":768,"beta":1,"path":"cpu","why":"CPU is faster","moduli":0,"ms":{"upload":0.0000,"compute":0.0000,"download":0.0000,"refused":0.0001,"total":0.9931}}
+{"m":768,"n":768,"k":768,"beta":1,"path":"cpu","why":"CPU is faster","moduli":0,"ms":{"upload":0.0000,"compute":0.0000,"download":0.0000,"refused":0.0001,"total":0.9770}}
+{"m":1024,"n":1024,"k":1024,"beta":0,"path":"gpu","why":"","moduli":15,"ms":{"upload":0.8243,"compute":0.3037,"download":0.6784,"refused":0.0000,"total":1.8070}}
+{"m":1024,"n":1024,"k":1024,"beta":0,"path":"gpu","why":"","moduli":15,"ms":{"upload":0.7507,"compute":0.1674,"download":0.6469,"refused":0.0000,"total":1.5656}}
+{"m":1024,"n":1024,"k":1024,"beta":0,"path":"gpu","why":"","moduli":15,"ms":{"upload":0.5938,"compute":0.1670,"download":0.6696,"refused":0.0000,"total":1.4308}}
+{"m":1024,"n":1024,"k":1024,"beta":0,"path":"gpu","why":"","moduli":15,"ms":{"upload":0.5492,"compute":0.1678,"download":0.6660,"refused":0.0000,"total":1.3833}}
+{"m":1024,"n":1024,"k":1024,"beta":0,"path":"gpu","why":"","moduli":15,"ms":{"upload":0.5478,"compute":0.1667,"download":0.6621,"refused":0.0000,"total":1.3769}}
+{"m":1024,"n":1024,"k":1024,"beta":0,"path":"gpu","why":"","moduli":15,"ms":{"upload":0.5476,"compute":0.1720,"download":0.6568,"refused":0.0000,"total":1.3768}}
+{"m":1024,"n":1024,"k":1024,"beta":0,"path":"gpu","why":"","moduli":15,"ms":{"upload":0.5509,"compute":0.1740,"download":0.6674,"refused":0.0000,"total":1.3927}}
+{"m":1024,"n":1024,"k":1024,"beta":0,"path":"gpu","why":"","moduli":15,"ms":{"upload":0.5469,"compute":0.1726,"download":0.6484,"refused":0.0000,"total":1.3683}}
+{"m":1024,"n":1024,"k":1024,"beta":0,"path":"gpu","why":"","moduli":15,"ms":{"upload":0.5488,"compute":0.1652,"download":0.6547,"refused":0.0000,"total":1.3691}}
+{"m":1024,"n":1024,"k":1024,"beta":0,"path":"gpu","why":"","moduli":15,"ms":{"upload":0.5466,"compute":0.1631,"download":0.6582,"refused":0.0000,"total":1.3682}}
+{"m":1024,"n":1024,"k":1024,"beta":0,"path":"gpu","why":"","moduli":15,"ms":{"upload":0.5498,"compute":0.1624,"download":0.6640,"refused":0.0000,"total":1.3766}}
+{"m":1024,"n":1024,"k":1024,"beta":0,"path":"gpu","why":"","moduli":15,"ms":{"upload":0.5492,"compute":0.1716,"download":0.6603,"refused":0.0000,"total":1.3814}}
+{"m":1024,"n":1024,"k":1024,"beta":1,"path":"gpu","why":"","moduli":15,"ms":{"upload":1.0320,"compute":0.1765,"download":0.6642,"refused":0.0000,"total":1.8730}}
+{"m":1024,"n":1024,"k":1024,"beta":1,"path":"gpu","why":"","moduli":15,"ms":{"upload":1.0111,"compute":0.1670,"download":0.6531,"refused":0.0000,"total":1.8316}}
+{"m":1024,"n":1024,"k":1024,"beta":1,"path":"gpu","why":"","moduli":15,"ms":{"upload":1.0074,"compute":0.1708,"download":0.6384,"refused":0.0000,"total":1.8170}}
+{"m":1024,"n":1024,"k":1024,"beta":1,"path":"gpu","why":"","moduli":15,"ms":{"upload":1.0162,"compute":0.1715,"download":0.6506,"refused":0.0000,"total":1.8386}}
+{"m":1024,"n":1024,"k":1024,"beta":1,"path":"gpu","why":"","moduli":15,"ms":{"upload":1.0168,"compute":0.1732,"download":0.6595,"refused":0.0000,"total":1.8499}}
+{"m":1024,"n":1024,"k":1024,"beta":1,"path":"gpu","why":"","moduli":15,"ms":{"upload":1.0129,"compute":0.1651,"download":0.6624,"refused":0.0000,"total":1.8408}}
+{"m":1024,"n":1024,"k":1024,"beta":1,"path":"gpu","why":"","moduli":15,"ms":{"upload":1.0133,"compute":0.1711,"download":0.6475,"refused":0.0000,"total":1.8323}}
+{"m":1024,"n":1024,"k":1024,"beta":1,"path":"gpu","why":"","moduli":15,"ms":{"upload":1.0115,"compute":0.1712,"download":0.6330,"refused":0.0000,"total":1.8160}}
+{"m":1024,"n":1024,"k":1024,"beta":1,"path":"gpu","why":"","moduli":15,"ms":{"upload":1.0131,"compute":0.1719,"download":0.6598,"refused":0.0000,"total":1.8452}}
+{"m":1024,"n":1024,"k":1024,"beta":1,"path":"gpu","why":"","moduli":15,"ms":{"upload":1.0073,"compute":0.1705,"download":0.6618,"refused":0.0000,"total":1.8399}}
+{"m":1024,"n":1024,"k":1024,"beta":1,"path":"gpu","why":"","moduli":15,"ms":{"upload":1.0106,"compute":0.1724,"download":0.6647,"refused":0.0000,"total":1.8480}}
+{"m":1024,"n":1024,"k":1024,"beta":1,"path":"gpu","why":"","moduli":15,"ms":{"upload":1.0172,"compute":0.1647,"download":0.6612,"refused":0.0000,"total":1.8434}}
+{"m":1536,"n":1536,"k":1536,"beta":0,"path":"gpu","why":"","moduli":15,"ms":{"upload":1.8045,"compute":0.5427,"download":1.4313,"refused":0.0000,"total":3.7790}}
+{"m":1536,"n":1536,"k":1536,"beta":0,"path":"gpu","why":"","moduli":15,"ms":{"upload":1.7328,"compute":0.3739,"download":1.4551,"refused":0.0000,"total":3.5624}}
+{"m":1536,"n":1536,"k":1536,"beta":0,"path":"gpu","why":"","moduli":15,"ms":{"upload":1.8933,"compute":0.3655,"download":1.4707,"refused":0.0000,"total":3.7305}}
+{"m":1536,"n":1536,"k":1536,"beta":0,"path":"gpu","why":"","moduli":15,"ms":{"upload":1.9356,"compute":0.3696,"download":1.4790,"refused":0.0000,"total":3.7851}}
+{"m":1536,"n":1536,"k":1536,"beta":0,"path":"gpu","why":"","moduli":15,"ms":{"upload":1.8660,"compute":0.3728,"download":1.4132,"refused":0.0000,"total":3.6526}}
+{"m":1536,"n":1536,"k":1536,"beta":0,"path":"gpu","why":"","moduli":15,"ms":{"upload":1.7557,"compute":0.3669,"download":1.4411,"refused":0.0000,"total":3.5646}}
+{"m":1536,"n":1536,"k":1536,"beta":0,"path":"gpu","why":"","moduli":15,"ms":{"upload":1.7685,"compute":0.3643,"download":1.3985,"refused":0.0000,"total":3.5320}}
+{"m":1536,"n":1536,"k":1536,"beta":0,"path":"gpu","why":"","moduli":15,"ms":{"upload":1.7748,"compute":0.3649,"download":1.4310,"refused":0.0000,"total":3.5717}}
+{"m":1536,"n":1536,"k":1536,"beta":0,"path":"gpu","why":"","moduli":15,"ms":{"upload":1.7786,"compute":0.3783,"download":1.4166,"refused":0.0000,"total":3.5742}}
+{"m":1536,"n":1536,"k":1536,"beta":0,"path":"gpu","why":"","moduli":15,"ms":{"upload":1.9506,"compute":0.3772,"download":1.3681,"refused":0.0000,"total":3.6968}}
+{"m":1536,"n":1536,"k":1536,"beta":0,"path":"gpu","why":"","moduli":15,"ms":{"upload":2.2962,"compute":0.3760,"download":1.3685,"refused":0.0000,"total":4.0416}}
+{"m":1536,"n":1536,"k":1536,"beta":0,"path":"gpu","why":"","moduli":15,"ms":{"upload":1.9620,"compute":0.3702,"download":1.4172,"refused":0.0000,"total":3.7505}}
+{"m":1536,"n":1536,"k":1536,"beta":1,"path":"gpu","why":"","moduli":15,"ms":{"upload":2.9035,"compute":0.3699,"download":1.3795,"refused":0.0000,"total":4.6538}}
+{"m":1536,"n":1536,"k":1536,"beta":1,"path":"gpu","why":"","moduli":15,"ms":{"upload":2.8519,"compute":0.3726,"download":1.3377,"refused":0.0000,"total":4.5635}}
+{"m":1536,"n":1536,"k":1536,"beta":1,"path":"gpu","why":"","moduli":15,"ms":{"upload":2.8757,"compute":0.3723,"download":1.3649,"refused":0.0000,"total":4.6140}}
+{"m":1536,"n":1536,"k":1536,"beta":1,"path":"gpu","why":"","moduli":15,"ms":{"upload":2.8708,"compute":0.3727,"download":1.3480,"refused":0.0000,"total":4.5924}}
+{"m":1536,"n":1536,"k":1536,"beta":1,"path":"gpu","why":"","moduli":15,"ms":{"upload":2.8712,"compute":0.3701,"download":1.3722,"refused":0.0000,"total":4.6144}}
+{"m":1536,"n":1536,"k":1536,"beta":1,"path":"gpu","why":"","moduli":15,"ms":{"upload":2.8799,"compute":0.3696,"download":1.3875,"refused":0.0000,"total":4.6381}}
+{"m":1536,"n":1536,"k":1536,"beta":1,"path":"gpu","why":"","moduli":15,"ms":{"upload":2.8701,"compute":0.3775,"download":1.3674,"refused":0.0000,"total":4.6158}}
+{"m":1536,"n":1536,"k":1536,"beta":1,"path":"gpu","why":"","moduli":15,"ms":{"upload":2.8547,"compute":0.3745,"download":1.3882,"refused":0.0000,"total":4.6184}}
+{"m":1536,"n":1536,"k":1536,"beta":1,"path":"gpu","why":"","moduli":15,"ms":{"upload":2.8596,"compute":0.3802,"download":1.3869,"refused":0.0000,"total":4.6277}}
+{"m":1536,"n":1536,"k":1536,"beta":1,"path":"gpu","why":"","moduli":15,"ms":{"upload":2.8744,"compute":0.3772,"download":1.3786,"refused":0.0000,"total":4.6313}}
+{"m":1536,"n":1536,"k":1536,"beta":1,"path":"gpu","why":"","moduli":15,"ms":{"upload":2.8569,"compute":0.3705,"download":1.3896,"refused":0.0000,"total":4.6181}}
+{"m":1536,"n":1536,"k":1536,"beta":1,"path":"gpu","why":"","moduli":15,"ms":{"upload":2.8629,"compute":0.3698,"download":1.3792,"refused":0.0000,"total":4.6129}}
+{"m":2048,"n":2048,"k":2048,"beta":0,"path":"gpu","why":"","moduli":15,"ms":{"upload":3.6721,"compute":1.0524,"download":2.4191,"refused":0.0000,"total":7.1447}}
+{"m":2048,"n":2048,"k":2048,"beta":0,"path":"gpu","why":"","moduli":15,"ms":{"upload":3.4847,"compute":0.7152,"download":2.4380,"refused":0.0000,"total":6.6384}}
+{"m":2048,"n":2048,"k":2048,"beta":0,"path":"gpu","why":"","moduli":15,"ms":{"upload":3.4683,"compute":0.7096,"download":2.3735,"refused":0.0000,"total":6.5524}}
+{"m":2048,"n":2048,"k":2048,"beta":0,"path":"gpu","why":"","moduli":15,"ms":{"upload":3.4868,"compute":0.7143,"download":2.4221,"refused":0.0000,"total":6.6239}}
+{"m":2048,"n":2048,"k":2048,"beta":0,"path":"gpu","why":"","moduli":15,"ms":{"upload":3.4778,"compute":0.7117,"download":2.4228,"refused":0.0000,"total":6.6133}}
+{"m":2048,"n":2048,"k":2048,"beta":0,"path":"gpu","why":"","moduli":15,"ms":{"upload":3.4665,"compute":0.7127,"download":2.4200,"refused":0.0000,"total":6.5999}}
+{"m":2048,"n":2048,"k":2048,"beta":0,"path":"gpu","why":"","moduli":15,"ms":{"upload":3.4529,"compute":0.7119,"download":2.4332,"refused":0.0000,"total":6.5990}}
+{"m":2048,"n":2048,"k":2048,"beta":0,"path":"gpu","why":"","moduli":15,"ms":{"upload":3.4386,"compute":0.7123,"download":2.4522,"refused":0.0000,"total":6.6040}}
+{"m":2048,"n":2048,"k":2048,"beta":0,"path":"gpu","why":"","moduli":15,"ms":{"upload":3.3960,"compute":0.7110,"download":2.3928,"refused":0.0000,"total":6.5009}}
+{"m":2048,"n":2048,"k":2048,"beta":0,"path":"gpu","why":"","moduli":15,"ms":{"upload":3.4232,"compute":0.7128,"download":2.4889,"refused":0.0000,"total":6.6258}}
+{"m":2048,"n":2048,"k":2048,"beta":0,"path":"gpu","why":"","moduli":15,"ms":{"upload":3.4050,"compute":0.7116,"download":2.4222,"refused":0.0000,"total":6.5398}}
+{"m":2048,"n":2048,"k":2048,"beta":0,"path":"gpu","why":"","moduli":15,"ms":{"upload":3.4081,"compute":0.7136,"download":2.3472,"refused":0.0000,"total":6.4696}}
+{"m":2048,"n":2048,"k":2048,"beta":1,"path":"gpu","why":"","moduli":15,"ms":{"upload":5.2278,"compute":0.7128,"download":2.4723,"refused":0.0000,"total":8.4138}}
+{"m":2048,"n":2048,"k":2048,"beta":1,"path":"gpu","why":"","moduli":15,"ms":{"upload":5.2292,"compute":0.7169,"download":2.4173,"refused":0.0000,"total":8.3644}}
+{"m":2048,"n":2048,"k":2048,"beta":1,"path":"gpu","why":"","moduli":15,"ms":{"upload":5.1703,"compute":0.7167,"download":2.4690,"refused":0.0000,"total":8.3568}}
+{"m":2048,"n":2048,"k":2048,"beta":1,"path":"gpu","why":"","moduli":15,"ms":{"upload":5.2142,"compute":0.7178,"download":2.3869,"refused":0.0000,"total":8.3198}}
+{"m":2048,"n":2048,"k":2048,"beta":1,"path":"gpu","why":"","moduli":15,"ms":{"upload":5.1716,"compute":0.7160,"download":2.4010,"refused":0.0000,"total":8.2894}}
+{"m":2048,"n":2048,"k":2048,"beta":1,"path":"gpu","why":"","moduli":15,"ms":{"upload":5.1813,"compute":0.7164,"download":2.3744,"refused":0.0000,"total":8.2731}}
+{"m":2048,"n":2048,"k":2048,"beta":1,"path":"gpu","why":"","moduli":15,"ms":{"upload":5.1711,"compute":0.7174,"download":2.3963,"refused":0.0000,"total":8.2855}}
+{"m":2048,"n":2048,"k":2048,"beta":1,"path":"gpu","why":"","moduli":15,"ms":{"upload":5.1787,"compute":0.7148,"download":2.3676,"refused":0.0000,"total":8.2620}}
+{"m":2048,"n":2048,"k":2048,"beta":1,"path":"gpu","why":"","moduli":15,"ms":{"upload":5.1598,"compute":0.7054,"download":2.3896,"refused":0.0000,"total":8.2554}}
+{"m":2048,"n":2048,"k":2048,"beta":1,"path":"gpu","why":"","moduli":15,"ms":{"upload":5.1695,"compute":0.7084,"download":2.4452,"refused":0.0000,"total":8.3237}}
+{"m":2048,"n":2048,"k":2048,"beta":1,"path":"gpu","why":"","moduli":15,"ms":{"upload":5.1694,"compute":0.7075,"download":2.4726,"refused":0.0000,"total":8.3503}}
+{"m":2048,"n":2048,"k":2048,"beta":1,"path":"gpu","why":"","moduli":15,"ms":{"upload":5.1704,"compute":0.7076,"download":2.4415,"refused":0.0000,"total":8.3204}}
+{"m":3072,"n":3072,"k":3072,"beta":0,"path":"gpu","why":"","moduli":15,"ms":{"upload":8.2042,"compute":2.4432,"download":5.3872,"refused":0.0000,"total":16.0358}}
+{"m":3072,"n":3072,"k":3072,"beta":0,"path":"gpu","why":"","moduli":15,"ms":{"upload":7.9001,"compute":1.8780,"download":5.4265,"refused":0.0000,"total":15.2057}}
+{"m":3072,"n":3072,"k":3072,"beta":0,"path":"gpu","why":"","moduli":15,"ms":{"upload":7.9679,"compute":1.8743,"download":5.4351,"refused":0.0000,"total":15.2782}}
+{"m":3072,"n":3072,"k":3072,"beta":0,"path":"gpu","why":"","moduli":15,"ms":{"upload":7.7752,"compute":1.8800,"download":5.3270,"refused":0.0000,"total":14.9830}}
+{"m":3072,"n":3072,"k":3072,"beta":0,"path":"gpu","why":"","moduli":15,"ms":{"upload":7.7333,"compute":1.8782,"download":5.3303,"refused":0.0000,"total":14.9428}}
+{"m":3072,"n":3072,"k":3072,"beta":0,"path":"gpu","why":"","moduli":15,"ms":{"upload":7.7576,"compute":1.8792,"download":5.4503,"refused":0.0000,"total":15.0883}}
+{"m":3072,"n":3072,"k":3072,"beta":0,"path":"gpu","why":"","moduli":15,"ms":{"upload":7.7458,"compute":1.8854,"download":5.4463,"refused":0.0000,"total":15.0786}}
+{"m":3072,"n":3072,"k":3072,"beta":0,"path":"gpu","why":"","moduli":15,"ms":{"upload":7.7547,"compute":1.8808,"download":5.3663,"refused":0.0000,"total":15.0027}}
+{"m":3072,"n":3072,"k":3072,"beta":0,"path":"gpu","why":"","moduli":15,"ms":{"upload":7.7643,"compute":1.8773,"download":5.2801,"refused":0.0000,"total":14.9225}}
+{"m":3072,"n":3072,"k":3072,"beta":0,"path":"gpu","why":"","moduli":15,"ms":{"upload":7.7533,"compute":1.8820,"download":5.3161,"refused":0.0000,"total":14.9523}}
+{"m":3072,"n":3072,"k":3072,"beta":0,"path":"gpu","why":"","moduli":15,"ms":{"upload":7.7495,"compute":1.8780,"download":5.4752,"refused":0.0000,"total":15.1037}}
+{"m":3072,"n":3072,"k":3072,"beta":0,"path":"gpu","why":"","moduli":15,"ms":{"upload":7.7490,"compute":1.8766,"download":5.3375,"refused":0.0000,"total":14.9643}}
+{"m":3072,"n":3072,"k":3072,"beta":1,"path":"gpu","why":"","moduli":15,"ms":{"upload":11.8284,"compute":1.8912,"download":5.3774,"refused":0.0000,"total":19.0980}}
+{"m":3072,"n":3072,"k":3072,"beta":1,"path":"gpu","why":"","moduli":15,"ms":{"upload":11.8374,"compute":1.8964,"download":5.3757,"refused":0.0000,"total":19.1104}}
+{"m":3072,"n":3072,"k":3072,"beta":1,"path":"gpu","why":"","moduli":15,"ms":{"upload":11.8875,"compute":1.8908,"download":5.3639,"refused":0.0000,"total":19.1433}}
+{"m":3072,"n":3072,"k":3072,"beta":1,"path":"gpu","why":"","moduli":15,"ms":{"upload":11.8191,"compute":1.8915,"download":5.3043,"refused":0.0000,"total":19.0161}}
+{"m":3072,"n":3072,"k":3072,"beta":1,"path":"gpu","why":"","moduli":15,"ms":{"upload":11.8295,"compute":1.8939,"download":5.4632,"refused":0.0000,"total":19.1876}}
+{"m":3072,"n":3072,"k":3072,"beta":1,"path":"gpu","why":"","moduli":15,"ms":{"upload":11.8127,"compute":1.8917,"download":5.3350,"refused":0.0000,"total":19.0403}}
+{"m":3072,"n":3072,"k":3072,"beta":1,"path":"gpu","why":"","moduli":15,"ms":{"upload":11.7644,"compute":1.8960,"download":5.3714,"refused":0.0000,"total":19.0325}}
+{"m":3072,"n":3072,"k":3072,"beta":1,"path":"gpu","why":"","moduli":15,"ms":{"upload":11.8722,"compute":1.8916,"download":5.3538,"refused":0.0000,"total":19.1185}}
+{"m":3072,"n":3072,"k":3072,"beta":1,"path":"gpu","why":"","moduli":15,"ms":{"upload":11.8309,"compute":1.8918,"download":5.3930,"refused":0.0000,"total":19.1166}}
+{"m":3072,"n":3072,"k":3072,"beta":1,"path":"gpu","why":"","moduli":15,"ms":{"upload":11.8106,"compute":1.8950,"download":5.3644,"refused":0.0000,"total":19.0711}}
+{"m":3072,"n":3072,"k":3072,"beta":1,"path":"gpu","why":"","moduli":15,"ms":{"upload":11.7110,"compute":1.8929,"download":5.3933,"refused":0.0000,"total":18.9983}}
+{"m":3072,"n":3072,"k":3072,"beta":1,"path":"gpu","why":"","moduli":15,"ms":{"upload":11.7846,"compute":1.8919,"download":5.3143,"refused":0.0000,"total":18.9918}}
+{"m":4096,"n":4096,"k":4096,"beta":0,"path":"gpu","why":"","moduli":15,"ms":{"upload":14.5405,"compute":4.9278,"download":9.5755,"refused":0.0000,"total":29.0453}}
+{"m":4096,"n":4096,"k":4096,"beta":0,"path":"gpu","why":"","moduli":15,"ms":{"upload":14.0079,"compute":3.9280,"download":9.5975,"refused":0.0000,"total":27.5350}}
+{"m":4096,"n":4096,"k":4096,"beta":0,"path":"gpu","why":"","moduli":15,"ms":{"upload":14.0227,"compute":3.9235,"download":9.4857,"refused":0.0000,"total":27.4327}}
+{"m":4096,"n":4096,"k":4096,"beta":0,"path":"gpu","why":"","moduli":15,"ms":{"upload":14.0131,"compute":3.9290,"download":9.6202,"refused":0.0000,"total":27.5633}}
+{"m":4096,"n":4096,"k":4096,"beta":0,"path":"gpu","why":"","moduli":15,"ms":{"upload":13.9637,"compute":3.9258,"download":9.5440,"refused":0.0000,"total":27.4347}}
+{"m":4096,"n":4096,"k":4096,"beta":0,"path":"gpu","why":"","moduli":15,"ms":{"upload":14.0430,"compute":3.9291,"download":9.4720,"refused":0.0000,"total":27.4450}}
+{"m":4096,"n":4096,"k":4096,"beta":0,"path":"gpu","why":"","moduli":15,"ms":{"upload":14.0065,"compute":3.9261,"download":9.4979,"refused":0.0000,"total":27.4315}}
+{"m":4096,"n":4096,"k":4096,"beta":0,"path":"gpu","why":"","moduli":15,"ms":{"upload":13.9951,"compute":3.9269,"download":9.5352,"refused":0.0000,"total":27.4577}}
+{"m":4096,"n":4096,"k":4096,"beta":0,"path":"gpu","why":"","moduli":15,"ms":{"upload":14.0123,"compute":3.9232,"download":9.5887,"refused":0.0000,"total":27.5251}}
+{"m":4096,"n":4096,"k":4096,"beta":0,"path":"gpu","why":"","moduli":15,"ms":{"upload":13.9845,"compute":3.9279,"download":9.5884,"refused":0.0000,"total":27.5019}}
+{"m":4096,"n":4096,"k":4096,"beta":0,"path":"gpu","why":"","moduli":15,"ms":{"upload":14.0599,"compute":3.9240,"download":9.4684,"refused":0.0000,"total":27.4531}}
+{"m":4096,"n":4096,"k":4096,"beta":0,"path":"gpu","why":"","moduli":15,"ms":{"upload":14.0390,"compute":3.9290,"download":9.5306,"refused":0.0000,"total":27.4995}}
+{"m":4096,"n":4096,"k":4096,"beta":1,"path":"gpu","why":"","moduli":15,"ms":{"upload":21.2171,"compute":3.9503,"download":9.5412,"refused":0.0000,"total":34.7095}}
+{"m":4096,"n":4096,"k":4096,"beta":1,"path":"gpu","why":"","moduli":15,"ms":{"upload":21.2751,"compute":3.9510,"download":9.6333,"refused":0.0000,"total":34.8604}}
+{"m":4096,"n":4096,"k":4096,"beta":1,"path":"gpu","why":"","moduli":15,"ms":{"upload":21.1870,"compute":3.9528,"download":9.6032,"refused":0.0000,"total":34.7441}}
+{"m":4096,"n":4096,"k":4096,"beta":1,"path":"gpu","why":"","moduli":15,"ms":{"upload":21.1822,"compute":3.9570,"download":9.4876,"refused":0.0000,"total":34.6276}}
+{"m":4096,"n":4096,"k":4096,"beta":1,"path":"gpu","why":"","moduli":15,"ms":{"upload":21.1732,"compute":3.9477,"download":9.5182,"refused":0.0000,"total":34.6400}}
+{"m":4096,"n":4096,"k":4096,"beta":1,"path":"gpu","why":"","moduli":15,"ms":{"upload":21.2483,"compute":3.9508,"download":9.4740,"refused":0.0000,"total":34.6740}}
+{"m":4096,"n":4096,"k":4096,"beta":1,"path":"gpu","why":"","moduli":15,"ms":{"upload":21.1906,"compute":3.9493,"download":9.5092,"refused":0.0000,"total":34.6498}}
+{"m":4096,"n":4096,"k":4096,"beta":1,"path":"gpu","why":"","moduli":15,"ms":{"upload":21.2630,"compute":3.9482,"download":9.5948,"refused":0.0000,"total":34.8068}}
+{"m":4096,"n":4096,"k":4096,"beta":1,"path":"gpu","why":"","moduli":15,"ms":{"upload":21.1573,"compute":3.9490,"download":9.4904,"refused":0.0000,"total":34.5977}}
+{"m":4096,"n":4096,"k":4096,"beta":1,"path":"gpu","why":"","moduli":15,"ms":{"upload":21.2252,"compute":3.9538,"download":9.5699,"refused":0.0000,"total":34.7497}}
+{"m":4096,"n":4096,"k":4096,"beta":1,"path":"gpu","why":"","moduli":15,"ms":{"upload":21.2223,"compute":3.9541,"download":9.5214,"refused":0.0000,"total":34.6985}}
+{"m":4096,"n":4096,"k":4096,"beta":1,"path":"gpu","why":"","moduli":15,"ms":{"upload":21.2117,"compute":3.9493,"download":9.4928,"refused":0.0000,"total":34.6547}}
+{"m":6144,"n":6144,"k":6144,"beta":0,"path":"gpu","why":"","moduli":16,"ms":{"upload":32.8875,"compute":13.7781,"download":21.3508,"refused":0.0000,"total":68.0183}}
+{"m":6144,"n":6144,"k":6144,"beta":0,"path":"gpu","why":"","moduli":16,"ms":{"upload":32.0461,"compute":12.1640,"download":21.1544,"refused":0.0000,"total":65.3663}}
+{"m":6144,"n":6144,"k":6144,"beta":0,"path":"gpu","why":"","moduli":16,"ms":{"upload":32.0303,"compute":12.1617,"download":21.3590,"refused":0.0000,"total":65.5525}}
+{"m":6144,"n":6144,"k":6144,"beta":0,"path":"gpu","why":"","moduli":16,"ms":{"upload":32.0305,"compute":12.1497,"download":21.2087,"refused":0.0000,"total":65.3899}}
+{"m":6144,"n":6144,"k":6144,"beta":0,"path":"gpu","why":"","moduli":16,"ms":{"upload":31.9706,"compute":12.1551,"download":21.3671,"refused":0.0000,"total":65.4943}}
+{"m":6144,"n":6144,"k":6144,"beta":0,"path":"gpu","why":"","moduli":16,"ms":{"upload":32.0399,"compute":12.1601,"download":21.2802,"refused":0.0000,"total":65.4815}}
+{"m":6144,"n":6144,"k":6144,"beta":0,"path":"gpu","why":"","moduli":16,"ms":{"upload":32.0100,"compute":12.1614,"download":21.3558,"refused":0.0000,"total":65.5283}}
+{"m":6144,"n":6144,"k":6144,"beta":0,"path":"gpu","why":"","moduli":16,"ms":{"upload":32.0545,"compute":12.1459,"download":21.3928,"refused":0.0000,"total":65.5945}}
+{"m":6144,"n":6144,"k":6144,"beta":0,"path":"gpu","why":"","moduli":16,"ms":{"upload":32.0546,"compute":12.1606,"download":21.4778,"refused":0.0000,"total":65.6940}}
+{"m":6144,"n":6144,"k":6144,"beta":0,"path":"gpu","why":"","moduli":16,"ms":{"upload":32.0596,"compute":12.1564,"download":21.1606,"refused":0.0000,"total":65.3777}}
+{"m":6144,"n":6144,"k":6144,"beta":0,"path":"gpu","why":"","moduli":16,"ms":{"upload":32.0770,"compute":12.1542,"download":21.4968,"refused":0.0000,"total":65.7291}}
+{"m":6144,"n":6144,"k":6144,"beta":0,"path":"gpu","why":"","moduli":16,"ms":{"upload":31.9512,"compute":12.1585,"download":21.3517,"refused":0.0000,"total":65.4629}}
+{"m":6144,"n":6144,"k":6144,"beta":1,"path":"gpu","why":"","moduli":16,"ms":{"upload":48.2136,"compute":12.2193,"download":21.1865,"refused":0.0000,"total":81.6206}}
+{"m":6144,"n":6144,"k":6144,"beta":1,"path":"gpu","why":"","moduli":16,"ms":{"upload":48.2319,"compute":12.2206,"download":21.3550,"refused":0.0000,"total":81.8087}}
+{"m":6144,"n":6144,"k":6144,"beta":1,"path":"gpu","why":"","moduli":16,"ms":{"upload":48.3298,"compute":12.2113,"download":21.4372,"refused":0.0000,"total":81.9793}}
+{"m":6144,"n":6144,"k":6144,"beta":1,"path":"gpu","why":"","moduli":16,"ms":{"upload":48.2186,"compute":12.2189,"download":21.1046,"refused":0.0000,"total":81.5433}}
+{"m":6144,"n":6144,"k":6144,"beta":1,"path":"gpu","why":"","moduli":16,"ms":{"upload":48.1879,"compute":12.2232,"download":21.2944,"refused":0.0000,"total":81.7065}}
+{"m":6144,"n":6144,"k":6144,"beta":1,"path":"gpu","why":"","moduli":16,"ms":{"upload":48.1960,"compute":12.2200,"download":21.1944,"refused":0.0000,"total":81.6117}}
+{"m":6144,"n":6144,"k":6144,"beta":1,"path":"gpu","why":"","moduli":16,"ms":{"upload":48.2296,"compute":12.2252,"download":21.1255,"refused":0.0000,"total":81.5814}}
+{"m":6144,"n":6144,"k":6144,"beta":1,"path":"gpu","why":"","moduli":16,"ms":{"upload":48.1355,"compute":12.2126,"download":21.4042,"refused":0.0000,"total":81.7540}}
+{"m":6144,"n":6144,"k":6144,"beta":1,"path":"gpu","why":"","moduli":16,"ms":{"upload":48.1565,"compute":12.2202,"download":21.0660,"refused":0.0000,"total":81.4439}}
+{"m":6144,"n":6144,"k":6144,"beta":1,"path":"gpu","why":"","moduli":16,"ms":{"upload":48.2048,"compute":12.2204,"download":21.3390,"refused":0.0000,"total":81.7653}}
+{"m":6144,"n":6144,"k":6144,"beta":1,"path":"gpu","why":"","moduli":16,"ms":{"upload":48.2362,"compute":12.2198,"download":21.2813,"refused":0.0000,"total":81.7384}}
+{"m":6144,"n":6144,"k":6144,"beta":1,"path":"gpu","why":"","moduli":16,"ms":{"upload":48.2411,"compute":12.2216,"download":21.3306,"refused":0.0000,"total":81.7944}}
+{"m":8192,"n":8192,"k":8192,"beta":0,"path":"gpu","why":"","moduli":16,"ms":{"upload":58.9351,"compute":31.0011,"download":37.4706,"refused":0.0000,"total":127.4089}}
+{"m":8192,"n":8192,"k":8192,"beta":0,"path":"gpu","why":"","moduli":16,"ms":{"upload":58.4348,"compute":27.4868,"download":37.8984,"refused":0.0000,"total":123.8222}}
+{"m":8192,"n":8192,"k":8192,"beta":0,"path":"gpu","why":"","moduli":16,"ms":{"upload":57.2000,"compute":27.4768,"download":37.6507,"refused":0.0000,"total":122.3291}}
+{"m":8192,"n":8192,"k":8192,"beta":0,"path":"gpu","why":"","moduli":16,"ms":{"upload":57.1945,"compute":27.4787,"download":38.0258,"refused":0.0000,"total":122.7008}}
+{"m":8192,"n":8192,"k":8192,"beta":0,"path":"gpu","why":"","moduli":16,"ms":{"upload":57.1667,"compute":27.4656,"download":37.5517,"refused":0.0000,"total":122.1860}}
+{"m":8192,"n":8192,"k":8192,"beta":0,"path":"gpu","why":"","moduli":16,"ms":{"upload":57.2819,"compute":27.4837,"download":38.0301,"refused":0.0000,"total":122.7974}}
+{"m":8192,"n":8192,"k":8192,"beta":0,"path":"gpu","why":"","moduli":16,"ms":{"upload":57.2428,"compute":27.4919,"download":37.9908,"refused":0.0000,"total":122.7271}}
+{"m":8192,"n":8192,"k":8192,"beta":0,"path":"gpu","why":"","moduli":16,"ms":{"upload":57.3367,"compute":27.4673,"download":37.8270,"refused":0.0000,"total":122.6324}}
+{"m":8192,"n":8192,"k":8192,"beta":0,"path":"gpu","why":"","moduli":16,"ms":{"upload":57.2084,"compute":27.4614,"download":38.0362,"refused":0.0000,"total":122.7076}}
+{"m":8192,"n":8192,"k":8192,"beta":0,"path":"gpu","why":"","moduli":16,"ms":{"upload":57.2950,"compute":27.4917,"download":38.0159,"refused":0.0000,"total":122.8043}}
+{"m":8192,"n":8192,"k":8192,"beta":0,"path":"gpu","why":"","moduli":16,"ms":{"upload":57.4087,"compute":27.4839,"download":38.2733,"refused":0.0000,"total":123.1672}}
+{"m":8192,"n":8192,"k":8192,"beta":0,"path":"gpu","why":"","moduli":16,"ms":{"upload":57.3950,"compute":27.4687,"download":37.5206,"refused":0.0000,"total":122.3859}}
+{"m":8192,"n":8192,"k":8192,"beta":1,"path":"gpu","why":"","moduli":16,"ms":{"upload":86.0278,"compute":27.5549,"download":37.5298,"refused":0.0000,"total":151.1139}}
+{"m":8192,"n":8192,"k":8192,"beta":1,"path":"gpu","why":"","moduli":16,"ms":{"upload":87.6431,"compute":27.5217,"download":37.8124,"refused":0.0000,"total":152.9789}}
+{"m":8192,"n":8192,"k":8192,"beta":1,"path":"gpu","why":"","moduli":16,"ms":{"upload":85.9687,"compute":27.5294,"download":37.9585,"refused":0.0000,"total":151.4578}}
+{"m":8192,"n":8192,"k":8192,"beta":1,"path":"gpu","why":"","moduli":16,"ms":{"upload":85.9550,"compute":27.5656,"download":37.7585,"refused":0.0000,"total":151.2805}}
+{"m":8192,"n":8192,"k":8192,"beta":1,"path":"gpu","why":"","moduli":16,"ms":{"upload":86.0353,"compute":27.5122,"download":37.9322,"refused":0.0000,"total":151.4811}}
+{"m":8192,"n":8192,"k":8192,"beta":1,"path":"gpu","why":"","moduli":16,"ms":{"upload":86.0970,"compute":27.5513,"download":37.7100,"refused":0.0000,"total":151.3595}}
+{"m":8192,"n":8192,"k":8192,"beta":1,"path":"gpu","why":"","moduli":16,"ms":{"upload":86.0093,"compute":27.5462,"download":37.7667,"refused":0.0000,"total":151.3233}}
+{"m":8192,"n":8192,"k":8192,"beta":1,"path":"gpu","why":"","moduli":16,"ms":{"upload":86.0722,"compute":27.5471,"download":37.4663,"refused":0.0000,"total":151.0870}}
+{"m":8192,"n":8192,"k":8192,"beta":1,"path":"gpu","why":"","moduli":16,"ms":{"upload":86.0778,"compute":27.5634,"download":37.5997,"refused":0.0000,"total":151.2423}}
+{"m":8192,"n":8192,"k":8192,"beta":1,"path":"gpu","why":"","moduli":16,"ms":{"upload":86.0084,"compute":27.5497,"download":38.1166,"refused":0.0000,"total":151.6764}}
+{"m":8192,"n":8192,"k":8192,"beta":1,"path":"gpu","why":"","moduli":16,"ms":{"upload":86.0423,"compute":27.5716,"download":37.4462,"refused":0.0000,"total":151.0613}}
+{"m":8192,"n":8192,"k":8192,"beta":1,"path":"gpu","why":"","moduli":16,"ms":{"upload":85.9746,"compute":27.5236,"download":37.7792,"refused":0.0000,"total":151.2787}}
+{"m":1024,"n":1024,"k":32,"beta":0,"path":"cpu","why":"CPU is faster","moduli":0,"ms":{"upload":0.0000,"compute":0.0000,"download":0.0000,"refused":0.0007,"total":0.4782}}
+{"m":1024,"n":1024,"k":32,"beta":0,"path":"cpu","why":"CPU is faster","moduli":0,"ms":{"upload":0.0000,"compute":0.0000,"download":0.0000,"refused":0.0006,"total":0.2110}}
+{"m":1024,"n":1024,"k":32,"beta":0,"path":"cpu","why":"CPU is faster","moduli":0,"ms":{"upload":0.0000,"compute":0.0000,"download":0.0000,"refused":0.0002,"total":0.2176}}
+{"m":1024,"n":1024,"k":32,"beta":0,"path":"cpu","why":"CPU is faster","moduli":0,"ms":{"upload":0.0000,"compute":0.0000,"download":0.0000,"refused":0.0002,"total":0.2392}}
+{"m":1024,"n":1024,"k":32,"beta":0,"path":"cpu","why":"CPU is faster","moduli":0,"ms":{"upload":0.0000,"compute":0.0000,"download":0.0000,"refused":0.0001,"total":0.2115}}
+{"m":1024,"n":1024,"k":32,"beta":0,"path":"cpu","why":"CPU is faster","moduli":0,"ms":{"upload":0.0000,"compute":0.0000,"download":0.0000,"refused":0.0001,"total":0.2174}}
+{"m":1024,"n":1024,"k":32,"beta":0,"path":"cpu","why":"CPU is faster","moduli":0,"ms":{"upload":0.0000,"compute":0.0000,"download":0.0000,"refused":0.0001,"total":0.2209}}
+{"m":1024,"n":1024,"k":32,"beta":0,"path":"cpu","why":"CPU is faster","moduli":0,"ms":{"upload":0.0000,"compute":0.0000,"download":0.0000,"refused":0.0001,"total":0.2261}}
+{"m":1024,"n":1024,"k":32,"beta":0,"path":"cpu","why":"CPU is faster","moduli":0,"ms":{"upload":0.0000,"compute":0.0000,"download":0.0000,"refused":0.0001,"total":0.2229}}
+{"m":1024,"n":1024,"k":32,"beta":0,"path":"cpu","why":"CPU is faster","moduli":0,"ms":{"upload":0.0000,"compute":0.0000,"download":0.0000,"refused":0.0001,"total":0.2221}}
+{"m":1024,"n":1024,"k":32,"beta":0,"path":"cpu","why":"CPU is faster","moduli":0,"ms":{"upload":0.0000,"compute":0.0000,"download":0.0000,"refused":0.0001,"total":0.2245}}
+{"m":1024,"n":1024,"k":32,"beta":0,"path":"cpu","why":"CPU is faster","moduli":0,"ms":{"upload":0.0000,"compute":0.0000,"download":0.0000,"refused":0.0001,"total":0.2196}}
+{"m":1024,"n":1024,"k":32,"beta":1,"path":"cpu","why":"CPU is faster","moduli":0,"ms":{"upload":0.0000,"compute":0.0000,"download":0.0000,"refused":0.0001,"total":0.1932}}
+{"m":1024,"n":1024,"k":32,"beta":1,"path":"cpu","why":"CPU is faster","moduli":0,"ms":{"upload":0.0000,"compute":0.0000,"download":0.0000,"refused":0.0001,"total":0.1966}}
+{"m":1024,"n":1024,"k":32,"beta":1,"path":"cpu","why":"CPU is faster","moduli":0,"ms":{"upload":0.0000,"compute":0.0000,"download":0.0000,"refused":0.0001,"total":0.1989}}
+{"m":1024,"n":1024,"k":32,"beta":1,"path":"cpu","why":"CPU is faster","moduli":0,"ms":{"upload":0.0000,"compute":0.0000,"download":0.0000,"refused":0.0001,"total":0.1984}}
+{"m":1024,"n":1024,"k":32,"beta":1,"path":"cpu","why":"CPU is faster","moduli":0,"ms":{"upload":0.0000,"compute":0.0000,"download":0.0000,"refused":0.0001,"total":0.2020}}
+{"m":1024,"n":1024,"k":32,"beta":1,"path":"cpu","why":"CPU is faster","moduli":0,"ms":{"upload":0.0000,"compute":0.0000,"download":0.0000,"refused":0.0001,"total":0.2001}}
+{"m":1024,"n":1024,"k":32,"beta":1,"path":"cpu","why":"CPU is faster","moduli":0,"ms":{"upload":0.0000,"compute":0.0000,"download":0.0000,"refused":0.0001,"total":0.1991}}
+{"m":1024,"n":1024,"k":32,"beta":1,"path":"cpu","why":"CPU is faster","moduli":0,"ms":{"upload":0.0000,"compute":0.0000,"download":0.0000,"refused":0.0001,"total":0.1989}}
+{"m":1024,"n":1024,"k":32,"beta":1,"path":"cpu","why":"CPU is faster","moduli":0,"ms":{"upload":0.0000,"compute":0.0000,"download":0.0000,"refused":0.0001,"total":0.1992}}
+{"m":1024,"n":1024,"k":32,"beta":1,"path":"cpu","why":"CPU is faster","moduli":0,"ms":{"upload":0.0000,"compute":0.0000,"download":0.0000,"refused":0.0001,"total":0.1978}}
+{"m":1024,"n":1024,"k":32,"beta":1,"path":"cpu","why":"CPU is faster","moduli":0,"ms":{"upload":0.0000,"compute":0.0000,"download":0.0000,"refused":0.0001,"total":0.2005}}
+{"m":1024,"n":1024,"k":32,"beta":1,"path":"cpu","why":"CPU is faster","moduli":0,"ms":{"upload":0.0000,"compute":0.0000,"download":0.0000,"refused":0.0001,"total":0.2010}}
+{"m":1024,"n":1024,"k":128,"beta":0,"path":"cpu","why":"CPU is faster","moduli":0,"ms":{"upload":0.0000,"compute":0.0000,"download":0.0000,"refused":0.0001,"total":0.6468}}
+{"m":1024,"n":1024,"k":128,"beta":0,"path":"cpu","why":"CPU is faster","moduli":0,"ms":{"upload":0.0000,"compute":0.0000,"download":0.0000,"refused":0.0001,"total":0.6050}}
+{"m":1024,"n":1024,"k":128,"beta":0,"path":"cpu","why":"CPU is faster","moduli":0,"ms":{"upload":0.0000,"compute":0.0000,"download":0.0000,"refused":0.0002,"total":0.6051}}
+{"m":1024,"n":1024,"k":128,"beta":0,"path":"cpu","why":"CPU is faster","moduli":0,"ms":{"upload":0.0000,"compute":0.0000,"download":0.0000,"refused":0.0001,"total":0.5986}}
+{"m":1024,"n":1024,"k":128,"beta":0,"path":"cpu","why":"CPU is faster","moduli":0,"ms":{"upload":0.0000,"compute":0.0000,"download":0.0000,"refused":0.0001,"total":0.6044}}
+{"m":1024,"n":1024,"k":128,"beta":0,"path":"cpu","why":"CPU is faster","moduli":0,"ms":{"upload":0.0000,"compute":0.0000,"download":0.0000,"refused":0.0001,"total":0.6095}}
+{"m":1024,"n":1024,"k":128,"beta":0,"path":"cpu","why":"CPU is faster","moduli":0,"ms":{"upload":0.0000,"compute":0.0000,"download":0.0000,"refused":0.0001,"total":0.6052}}
+{"m":1024,"n":1024,"k":128,"beta":0,"path":"cpu","why":"CPU is faster","moduli":0,"ms":{"upload":0.0000,"compute":0.0000,"download":0.0000,"refused":0.0001,"total":0.6063}}
+{"m":1024,"n":1024,"k":128,"beta":0,"path":"cpu","why":"CPU is faster","moduli":0,"ms":{"upload":0.0000,"compute":0.0000,"download":0.0000,"refused":0.0001,"total":0.6013}}
+{"m":1024,"n":1024,"k":128,"beta":0,"path":"cpu","why":"CPU is faster","moduli":0,"ms":{"upload":0.0000,"compute":0.0000,"download":0.0000,"refused":0.0001,"total":0.6006}}
+{"m":1024,"n":1024,"k":128,"beta":0,"path":"cpu","why":"CPU is faster","moduli":0,"ms":{"upload":0.0000,"compute":0.0000,"download":0.0000,"refused":0.0001,"total":0.6062}}
+{"m":1024,"n":1024,"k":128,"beta":0,"path":"cpu","why":"CPU is faster","moduli":0,"ms":{"upload":0.0000,"compute":0.0000,"download":0.0000,"refused":0.0001,"total":0.6058}}
+{"m":1024,"n":1024,"k":128,"beta":1,"path":"cpu","why":"CPU is faster","moduli":0,"ms":{"upload":0.0000,"compute":0.0000,"download":0.0000,"refused":0.0001,"total":0.5724}}
+{"m":1024,"n":1024,"k":128,"beta":1,"path":"cpu","why":"CPU is faster","moduli":0,"ms":{"upload":0.0000,"compute":0.0000,"download":0.0000,"refused":0.0001,"total":0.5706}}
+{"m":1024,"n":1024,"k":128,"beta":1,"path":"cpu","why":"CPU is faster","moduli":0,"ms":{"upload":0.0000,"compute":0.0000,"download":0.0000,"refused":0.0001,"total":0.5724}}
+{"m":1024,"n":1024,"k":128,"beta":1,"path":"cpu","why":"CPU is faster","moduli":0,"ms":{"upload":0.0000,"compute":0.0000,"download":0.0000,"refused":0.0001,"total":0.5710}}
+{"m":1024,"n":1024,"k":128,"beta":1,"path":"cpu","why":"CPU is faster","moduli":0,"ms":{"upload":0.0000,"compute":0.0000,"download":0.0000,"refused":0.0001,"total":0.5755}}
+{"m":1024,"n":1024,"k":128,"beta":1,"path":"cpu","why":"CPU is faster","moduli":0,"ms":{"upload":0.0000,"compute":0.0000,"download":0.0000,"refused":0.0001,"total":0.5731}}
+{"m":1024,"n":1024,"k":128,"beta":1,"path":"cpu","why":"CPU is faster","moduli":0,"ms":{"upload":0.0000,"compute":0.0000,"download":0.0000,"refused":0.0001,"total":0.5714}}
+{"m":1024,"n":1024,"k":128,"beta":1,"path":"cpu","why":"CPU is faster","moduli":0,"ms":{"upload":0.0000,"compute":0.0000,"download":0.0000,"refused":0.0001,"total":0.5667}}
+{"m":1024,"n":1024,"k":128,"beta":1,"path":"cpu","why":"CPU is faster","moduli":0,"ms":{"upload":0.0000,"compute":0.0000,"download":0.0000,"refused":0.0001,"total":0.3893}}
+{"m":1024,"n":1024,"k":128,"beta":1,"path":"cpu","why":"CPU is faster","moduli":0,"ms":{"upload":0.0000,"compute":0.0000,"download":0.0000,"refused":0.0001,"total":0.3218}}
+{"m":1024,"n":1024,"k":128,"beta":1,"path":"cpu","why":"CPU is faster","moduli":0,"ms":{"upload":0.0000,"compute":0.0000,"download":0.0000,"refused":0.0001,"total":0.3227}}
+{"m":1024,"n":1024,"k":128,"beta":1,"path":"cpu","why":"CPU is faster","moduli":0,"ms":{"upload":0.0000,"compute":0.0000,"download":0.0000,"refused":0.0001,"total":0.3244}}
+{"m":1024,"n":1024,"k":512,"beta":0,"path":"gpu","why":"","moduli":15,"ms":{"upload":0.4036,"compute":0.1487,"download":0.6672,"refused":0.0000,"total":1.2204}}
+{"m":1024,"n":1024,"k":512,"beta":0,"path":"gpu","why":"","moduli":15,"ms":{"upload":0.4175,"compute":0.1363,"download":0.6627,"refused":0.0000,"total":1.2172}}
+{"m":1024,"n":1024,"k":512,"beta":0,"path":"gpu","why":"","moduli":15,"ms":{"upload":0.2811,"compute":0.1259,"download":0.6701,"refused":0.0000,"total":1.0777}}
+{"m":1024,"n":1024,"k":512,"beta":0,"path":"gpu","why":"","moduli":15,"ms":{"upload":0.2800,"compute":0.1283,"download":0.6551,"refused":0.0000,"total":1.0640}}
+{"m":1024,"n":1024,"k":512,"beta":0,"path":"gpu","why":"","moduli":15,"ms":{"upload":0.2813,"compute":0.1267,"download":0.6598,"refused":0.0000,"total":1.0684}}
+{"m":1024,"n":1024,"k":512,"beta":0,"path":"gpu","why":"","moduli":15,"ms":{"upload":0.2800,"compute":0.1228,"download":0.6676,"refused":0.0000,"total":1.0709}}
+{"m":1024,"n":1024,"k":512,"beta":0,"path":"gpu","why":"","moduli":15,"ms":{"upload":0.2811,"compute":0.1232,"download":0.6652,"refused":0.0000,"total":1.0699}}
+{"m":1024,"n":1024,"k":512,"beta":0,"path":"gpu","why":"","moduli":15,"ms":{"upload":0.2805,"compute":0.1262,"download":0.6413,"refused":0.0000,"total":1.0485}}
+{"m":1024,"n":1024,"k":512,"beta":0,"path":"gpu","why":"","moduli":15,"ms":{"upload":0.2814,"compute":0.1225,"download":0.6634,"refused":0.0000,"total":1.0678}}
+{"m":1024,"n":1024,"k":512,"beta":0,"path":"gpu","why":"","moduli":15,"ms":{"upload":0.2805,"compute":0.1212,"download":0.6700,"refused":0.0000,"total":1.0723}}
+{"m":1024,"n":1024,"k":512,"beta":0,"path":"gpu","why":"","moduli":15,"ms":{"upload":0.2797,"compute":0.1236,"download":0.6565,"refused":0.0000,"total":1.0605}}
+{"m":1024,"n":1024,"k":512,"beta":0,"path":"gpu","why":"","moduli":15,"ms":{"upload":0.2812,"compute":0.1282,"download":0.6536,"refused":0.0000,"total":1.0635}}
+{"m":1024,"n":1024,"k":512,"beta":1,"path":"cpu","why":"CPU is faster","moduli":0,"ms":{"upload":0.0000,"compute":0.0000,"download":0.0000,"refused":0.0003,"total":1.2583}}
+{"m":1024,"n":1024,"k":512,"beta":1,"path":"cpu","why":"CPU is faster","moduli":0,"ms":{"upload":0.0000,"compute":0.0000,"download":0.0000,"refused":0.0001,"total":1.1495}}
+{"m":1024,"n":1024,"k":512,"beta":1,"path":"cpu","why":"CPU is faster","moduli":0,"ms":{"upload":0.0000,"compute":0.0000,"download":0.0000,"refused":0.0001,"total":1.1504}}
+{"m":1024,"n":1024,"k":512,"beta":1,"path":"cpu","why":"CPU is faster","moduli":0,"ms":{"upload":0.0000,"compute":0.0000,"download":0.0000,"refused":0.0001,"total":1.1508}}
+{"m":1024,"n":1024,"k":512,"beta":1,"path":"cpu","why":"CPU is faster","moduli":0,"ms":{"upload":0.0000,"compute":0.0000,"download":0.0000,"refused":0.0001,"total":1.1594}}
+{"m":1024,"n":1024,"k":512,"beta":1,"path":"cpu","why":"CPU is faster","moduli":0,"ms":{"upload":0.0000,"compute":0.0000,"download":0.0000,"refused":0.0002,"total":1.1523}}
+{"m":1024,"n":1024,"k":512,"beta":1,"path":"cpu","why":"CPU is faster","moduli":0,"ms":{"upload":0.0000,"compute":0.0000,"download":0.0000,"refused":0.0002,"total":1.1560}}
+{"m":1024,"n":1024,"k":512,"beta":1,"path":"cpu","why":"CPU is faster","moduli":0,"ms":{"upload":0.0000,"compute":0.0000,"download":0.0000,"refused":0.0001,"total":1.1623}}
+{"m":1024,"n":1024,"k":512,"beta":1,"path":"cpu","why":"CPU is faster","moduli":0,"ms":{"upload":0.0000,"compute":0.0000,"download":0.0000,"refused":0.0001,"total":1.1621}}
+{"m":1024,"n":1024,"k":512,"beta":1,"path":"cpu","why":"CPU is faster","moduli":0,"ms":{"upload":0.0000,"compute":0.0000,"download":0.0000,"refused":0.0001,"total":1.1583}}
+{"m":1024,"n":1024,"k":512,"beta":1,"path":"cpu","why":"CPU is faster","moduli":0,"ms":{"upload":0.0000,"compute":0.0000,"download":0.0000,"refused":0.0001,"total":1.1573}}
+{"m":1024,"n":1024,"k":512,"beta":1,"path":"cpu","why":"CPU is faster","moduli":0,"ms":{"upload":0.0000,"compute":0.0000,"download":0.0000,"refused":0.0001,"total":1.1551}}
+{"m":2048,"n":2048,"k":32,"beta":0,"path":"cpu","why":"CPU is faster","moduli":0,"ms":{"upload":0.0000,"compute":0.0000,"download":0.0000,"refused":0.0001,"total":0.9115}}
+{"m":2048,"n":2048,"k":32,"beta":0,"path":"cpu","why":"CPU is faster","moduli":0,"ms":{"upload":0.0000,"compute":0.0000,"download":0.0000,"refused":0.0002,"total":0.5415}}
+{"m":2048,"n":2048,"k":32,"beta":0,"path":"cpu","why":"CPU is faster","moduli":0,"ms":{"upload":0.0000,"compute":0.0000,"download":0.0000,"refused":0.0001,"total":0.4930}}
+{"m":2048,"n":2048,"k":32,"beta":0,"path":"cpu","why":"CPU is faster","moduli":0,"ms":{"upload":0.0000,"compute":0.0000,"download":0.0000,"refused":0.0001,"total":0.4909}}
+{"m":2048,"n":2048,"k":32,"beta":0,"path":"cpu","why":"CPU is faster","moduli":0,"ms":{"upload":0.0000,"compute":0.0000,"download":0.0000,"refused":0.0002,"total":0.4838}}
+{"m":2048,"n":2048,"k":32,"beta":0,"path":"cpu","why":"CPU is faster","moduli":0,"ms":{"upload":0.0000,"compute":0.0000,"download":0.0000,"refused":0.0002,"total":0.4843}}
+{"m":2048,"n":2048,"k":32,"beta":0,"path":"cpu","why":"CPU is faster","moduli":0,"ms":{"upload":0.0000,"compute":0.0000,"download":0.0000,"refused":0.0002,"total":0.4786}}
+{"m":2048,"n":2048,"k":32,"beta":0,"path":"cpu","why":"CPU is faster","moduli":0,"ms":{"upload":0.0000,"compute":0.0000,"download":0.0000,"refused":0.0002,"total":0.4882}}
+{"m":2048,"n":2048,"k":32,"beta":0,"path":"cpu","why":"CPU is faster","moduli":0,"ms":{"upload":0.0000,"compute":0.0000,"download":0.0000,"refused":0.0002,"total":0.4813}}
+{"m":2048,"n":2048,"k":32,"beta":0,"path":"cpu","why":"CPU is faster","moduli":0,"ms":{"upload":0.0000,"compute":0.0000,"download":0.0000,"refused":0.0001,"total":0.4890}}
+{"m":2048,"n":2048,"k":32,"beta":0,"path":"cpu","why":"CPU is faster","moduli":0,"ms":{"upload":0.0000,"compute":0.0000,"download":0.0000,"refused":0.0001,"total":0.4841}}
+{"m":2048,"n":2048,"k":32,"beta":0,"path":"cpu","why":"CPU is faster","moduli":0,"ms":{"upload":0.0000,"compute":0.0000,"download":0.0000,"refused":0.0001,"total":0.4853}}
+{"m":2048,"n":2048,"k":32,"beta":1,"path":"cpu","why":"CPU is faster","moduli":0,"ms":{"upload":0.0000,"compute":0.0000,"download":0.0000,"refused":0.0001,"total":0.3566}}
+{"m":2048,"n":2048,"k":32,"beta":1,"path":"cpu","why":"CPU is faster","moduli":0,"ms":{"upload":0.0000,"compute":0.0000,"download":0.0000,"refused":0.0001,"total":0.3592}}
+{"m":2048,"n":2048,"k":32,"beta":1,"path":"cpu","why":"CPU is faster","moduli":0,"ms":{"upload":0.0000,"compute":0.0000,"download":0.0000,"refused":0.0001,"total":0.3657}}
+{"m":2048,"n":2048,"k":32,"beta":1,"path":"cpu","why":"CPU is faster","moduli":0,"ms":{"upload":0.0000,"compute":0.0000,"download":0.0000,"refused":0.0001,"total":0.3609}}
+{"m":2048,"n":2048,"k":32,"beta":1,"path":"cpu","why":"CPU is faster","moduli":0,"ms":{"upload":0.0000,"compute":0.0000,"download":0.0000,"refused":0.0001,"total":0.3634}}
+{"m":2048,"n":2048,"k":32,"beta":1,"path":"cpu","why":"CPU is faster","moduli":0,"ms":{"upload":0.0000,"compute":0.0000,"download":0.0000,"refused":0.0001,"total":0.3658}}
+{"m":2048,"n":2048,"k":32,"beta":1,"path":"cpu","why":"CPU is faster","moduli":0,"ms":{"upload":0.0000,"compute":0.0000,"download":0.0000,"refused":0.0001,"total":0.3595}}
+{"m":2048,"n":2048,"k":32,"beta":1,"path":"cpu","why":"CPU is faster","moduli":0,"ms":{"upload":0.0000,"compute":0.0000,"download":0.0000,"refused":0.0001,"total":0.3638}}
+{"m":2048,"n":2048,"k":32,"beta":1,"path":"cpu","why":"CPU is faster","moduli":0,"ms":{"upload":0.0000,"compute":0.0000,"download":0.0000,"refused":0.0002,"total":0.3589}}
+{"m":2048,"n":2048,"k":32,"beta":1,"path":"cpu","why":"CPU is faster","moduli":0,"ms":{"upload":0.0000,"compute":0.0000,"download":0.0000,"refused":0.0001,"total":0.3620}}
+{"m":2048,"n":2048,"k":32,"beta":1,"path":"cpu","why":"CPU is faster","moduli":0,"ms":{"upload":0.0000,"compute":0.0000,"download":0.0000,"refused":0.0001,"total":0.3610}}
+{"m":2048,"n":2048,"k":32,"beta":1,"path":"cpu","why":"CPU is faster","moduli":0,"ms":{"upload":0.0000,"compute":0.0000,"download":0.0000,"refused":0.0002,"total":0.3623}}
+{"m":2048,"n":2048,"k":128,"beta":0,"path":"cpu","why":"CPU is faster","moduli":0,"ms":{"upload":0.0000,"compute":0.0000,"download":0.0000,"refused":0.0001,"total":1.2567}}
+{"m":2048,"n":2048,"k":128,"beta":0,"path":"cpu","why":"CPU is faster","moduli":0,"ms":{"upload":0.0000,"compute":0.0000,"download":0.0000,"refused":0.0001,"total":1.2325}}
+{"m":2048,"n":2048,"k":128,"beta":0,"path":"cpu","why":"CPU is faster","moduli":0,"ms":{"upload":0.0000,"compute":0.0000,"download":0.0000,"refused":0.0001,"total":1.2268}}
+{"m":2048,"n":2048,"k":128,"beta":0,"path":"cpu","why":"CPU is faster","moduli":0,"ms":{"upload":0.0000,"compute":0.0000,"download":0.0000,"refused":0.0001,"total":1.2252}}
+{"m":2048,"n":2048,"k":128,"beta":0,"path":"cpu","why":"CPU is faster","moduli":0,"ms":{"upload":0.0000,"compute":0.0000,"download":0.0000,"refused":0.0001,"total":1.2246}}
+{"m":2048,"n":2048,"k":128,"beta":0,"path":"cpu","why":"CPU is faster","moduli":0,"ms":{"upload":0.0000,"compute":0.0000,"download":0.0000,"refused":0.0002,"total":1.2300}}
+{"m":2048,"n":2048,"k":128,"beta":0,"path":"cpu","why":"CPU is faster","moduli":0,"ms":{"upload":0.0000,"compute":0.0000,"download":0.0000,"refused":0.0002,"total":1.2328}}
+{"m":2048,"n":2048,"k":128,"beta":0,"path":"cpu","why":"CPU is faster","moduli":0,"ms":{"upload":0.0000,"compute":0.0000,"download":0.0000,"refused":0.0002,"total":1.2275}}
+{"m":2048,"n":2048,"k":128,"beta":0,"path":"cpu","why":"CPU is faster","moduli":0,"ms":{"upload":0.0000,"compute":0.0000,"download":0.0000,"refused":0.0002,"total":1.2313}}
+{"m":2048,"n":2048,"k":128,"beta":0,"path":"cpu","why":"CPU is faster","moduli":0,"ms":{"upload":0.0000,"compute":0.0000,"download":0.0000,"refused":0.0001,"total":1.2371}}
+{"m":2048,"n":2048,"k":128,"beta":0,"path":"cpu","why":"CPU is faster","moduli":0,"ms":{"upload":0.0000,"compute":0.0000,"download":0.0000,"refused":0.0002,"total":1.2310}}
+{"m":2048,"n":2048,"k":128,"beta":0,"path":"cpu","why":"CPU is faster","moduli":0,"ms":{"upload":0.0000,"compute":0.0000,"download":0.0000,"refused":0.0001,"total":1.2265}}
+{"m":2048,"n":2048,"k":128,"beta":1,"path":"cpu","why":"CPU is faster","moduli":0,"ms":{"upload":0.0000,"compute":0.0000,"download":0.0000,"refused":0.0001,"total":1.0932}}
+{"m":2048,"n":2048,"k":128,"beta":1,"path":"cpu","why":"CPU is faster","moduli":0,"ms":{"upload":0.0000,"compute":0.0000,"download":0.0000,"refused":0.0001,"total":1.1009}}
+{"m":2048,"n":2048,"k":128,"beta":1,"path":"cpu","why":"CPU is faster","moduli":0,"ms":{"upload":0.0000,"compute":0.0000,"download":0.0000,"refused":0.0002,"total":1.0998}}
+{"m":2048,"n":2048,"k":128,"beta":1,"path":"cpu","why":"CPU is faster","moduli":0,"ms":{"upload":0.0000,"compute":0.0000,"download":0.0000,"refused":0.0002,"total":1.0922}}
+{"m":2048,"n":2048,"k":128,"beta":1,"path":"cpu","why":"CPU is faster","moduli":0,"ms":{"upload":0.0000,"compute":0.0000,"download":0.0000,"refused":0.0001,"total":1.0960}}
+{"m":2048,"n":2048,"k":128,"beta":1,"path":"cpu","why":"CPU is faster","moduli":0,"ms":{"upload":0.0000,"compute":0.0000,"download":0.0000,"refused":0.0001,"total":1.0982}}
+{"m":2048,"n":2048,"k":128,"beta":1,"path":"cpu","why":"CPU is faster","moduli":0,"ms":{"upload":0.0000,"compute":0.0000,"download":0.0000,"refused":0.0001,"total":1.0963}}
+{"m":2048,"n":2048,"k":128,"beta":1,"path":"cpu","why":"CPU is faster","moduli":0,"ms":{"upload":0.0000,"compute":0.0000,"download":0.0000,"refused":0.0001,"total":1.1135}}
+{"m":2048,"n":2048,"k":128,"beta":1,"path":"cpu","why":"CPU is faster","moduli":0,"ms":{"upload":0.0000,"compute":0.0000,"download":0.0000,"refused":0.0001,"total":1.0906}}
+{"m":2048,"n":2048,"k":128,"beta":1,"path":"cpu","why":"CPU is faster","moduli":0,"ms":{"upload":0.0000,"compute":0.0000,"download":0.0000,"refused":0.0002,"total":1.0929}}
+{"m":2048,"n":2048,"k":128,"beta":1,"path":"cpu","why":"CPU is faster","moduli":0,"ms":{"upload":0.0000,"compute":0.0000,"download":0.0000,"refused":0.0002,"total":1.0876}}
+{"m":2048,"n":2048,"k":128,"beta":1,"path":"cpu","why":"CPU is faster","moduli":0,"ms":{"upload":0.0000,"compute":0.0000,"download":0.0000,"refused":0.0001,"total":1.1059}}
+{"m":2048,"n":2048,"k":512,"beta":0,"path":"gpu","why":"","moduli":15,"ms":{"upload":0.8995,"compute":0.3278,"download":2.5011,"refused":0.0000,"total":3.7298}}
+{"m":2048,"n":2048,"k":512,"beta":0,"path":"gpu","why":"","moduli":15,"ms":{"upload":0.8688,"compute":0.3249,"download":2.5198,"refused":0.0000,"total":3.7139}}
+{"m":2048,"n":2048,"k":512,"beta":0,"path":"gpu","why":"","moduli":15,"ms":{"upload":0.5425,"compute":0.3175,"download":2.4889,"refused":0.0000,"total":3.3492}}
+{"m":2048,"n":2048,"k":512,"beta":0,"path":"gpu","why":"","moduli":15,"ms":{"upload":0.5453,"compute":0.3197,"download":2.4904,"refused":0.0000,"total":3.3557}}
+{"m":2048,"n":2048,"k":512,"beta":0,"path":"gpu","why":"","moduli":15,"ms":{"upload":0.5440,"compute":0.3186,"download":2.4726,"refused":0.0000,"total":3.3356}}
+{"m":2048,"n":2048,"k":512,"beta":0,"path":"gpu","why":"","moduli":15,"ms":{"upload":0.5446,"compute":0.3175,"download":2.5345,"refused":0.0000,"total":3.3970}}
+{"m":2048,"n":2048,"k":512,"beta":0,"path":"gpu","why":"","moduli":15,"ms":{"upload":0.5444,"compute":0.3162,"download":2.5530,"refused":0.0000,"total":3.4140}}
+{"m":2048,"n":2048,"k":512,"beta":0,"path":"gpu","why":"","moduli":15,"ms":{"upload":0.5462,"compute":0.3187,"download":2.4991,"refused":0.0000,"total":3.3643}}
+{"m":2048,"n":2048,"k":512,"beta":0,"path":"gpu","why":"","moduli":15,"ms":{"upload":0.5443,"compute":0.3167,"download":2.4724,"refused":0.0000,"total":3.3339}}
+{"m":2048,"n":2048,"k":512,"beta":0,"path":"gpu","why":"","moduli":15,"ms":{"upload":0.5445,"compute":0.3163,"download":2.4567,"refused":0.0000,"total":3.3179}}
+{"m":2048,"n":2048,"k":512,"beta":0,"path":"gpu","why":"","moduli":15,"ms":{"upload":0.5456,"compute":0.3179,"download":2.5843,"refused":0.0000,"total":3.4482}}
+{"m":2048,"n":2048,"k":512,"beta":0,"path":"gpu","why":"","moduli":15,"ms":{"upload":0.5457,"compute":0.3192,"download":2.4551,"refused":0.0000,"total":3.3203}}
+{"m":2048,"n":2048,"k":512,"beta":1,"path":"cpu","why":"CPU is faster","moduli":0,"ms":{"upload":0.0000,"compute":0.0000,"download":0.0000,"refused":0.0002,"total":4.2468}}
+{"m":2048,"n":2048,"k":512,"beta":1,"path":"cpu","why":"CPU is faster","moduli":0,"ms":{"upload":0.0000,"compute":0.0000,"download":0.0000,"refused":0.0004,"total":4.1397}}
+{"m":2048,"n":2048,"k":512,"beta":1,"path":"cpu","why":"CPU is faster","moduli":0,"ms":{"upload":0.0000,"compute":0.0000,"download":0.0000,"refused":0.0006,"total":4.2274}}
+{"m":2048,"n":2048,"k":512,"beta":1,"path":"cpu","why":"CPU is faster","moduli":0,"ms":{"upload":0.0000,"compute":0.0000,"download":0.0000,"refused":0.0006,"total":4.3056}}
+{"m":2048,"n":2048,"k":512,"beta":1,"path":"cpu","why":"CPU is faster","moduli":0,"ms":{"upload":0.0000,"compute":0.0000,"download":0.0000,"refused":0.0005,"total":4.3472}}
+{"m":2048,"n":2048,"k":512,"beta":1,"path":"cpu","why":"CPU is faster","moduli":0,"ms":{"upload":0.0000,"compute":0.0000,"download":0.0000,"refused":0.0004,"total":4.3203}}
+{"m":2048,"n":2048,"k":512,"beta":1,"path":"cpu","why":"CPU is faster","moduli":0,"ms":{"upload":0.0000,"compute":0.0000,"download":0.0000,"refused":0.0006,"total":4.3253}}
+{"m":2048,"n":2048,"k":512,"beta":1,"path":"cpu","why":"CPU is faster","moduli":0,"ms":{"upload":0.0000,"compute":0.0000,"download":0.0000,"refused":0.0005,"total":4.3413}}
+{"m":2048,"n":2048,"k":512,"beta":1,"path":"cpu","why":"CPU is faster","moduli":0,"ms":{"upload":0.0000,"compute":0.0000,"download":0.0000,"refused":0.0006,"total":4.3445}}
+{"m":2048,"n":2048,"k":512,"beta":1,"path":"cpu","why":"CPU is faster","moduli":0,"ms":{"upload":0.0000,"compute":0.0000,"download":0.0000,"refused":0.0004,"total":4.3099}}
+{"m":2048,"n":2048,"k":512,"beta":1,"path":"cpu","why":"CPU is faster","moduli":0,"ms":{"upload":0.0000,"compute":0.0000,"download":0.0000,"refused":0.0007,"total":4.3293}}
+{"m":2048,"n":2048,"k":512,"beta":1,"path":"cpu","why":"CPU is faster","moduli":0,"ms":{"upload":0.0000,"compute":0.0000,"download":0.0000,"refused":0.0005,"total":4.3387}}
+{"m":4096,"n":4096,"k":32,"beta":0,"path":"cpu","why":"CPU is faster","moduli":0,"ms":{"upload":0.0000,"compute":0.0000,"download":0.0000,"refused":0.0005,"total":6.3192}}
+{"m":4096,"n":4096,"k":32,"beta":0,"path":"cpu","why":"CPU is faster","moduli":0,"ms":{"upload":0.0000,"compute":0.0000,"download":0.0000,"refused":0.0005,"total":6.3462}}
+{"m":4096,"n":4096,"k":32,"beta":0,"path":"cpu","why":"CPU is faster","moduli":0,"ms":{"upload":0.0000,"compute":0.0000,"download":0.0000,"refused":0.0004,"total":6.2570}}
+{"m":4096,"n":4096,"k":32,"beta":0,"path":"cpu","why":"CPU is faster","moduli":0,"ms":{"upload":0.0000,"compute":0.0000,"download":0.0000,"refused":0.0004,"total":6.2079}}
+{"m":4096,"n":4096,"k":32,"beta":0,"path":"cpu","why":"CPU is faster","moduli":0,"ms":{"upload":0.0000,"compute":0.0000,"download":0.0000,"refused":0.0003,"total":6.2112}}
+{"m":4096,"n":4096,"k":32,"beta":0,"path":"cpu","why":"CPU is faster","moduli":0,"ms":{"upload":0.0000,"compute":0.0000,"download":0.0000,"refused":0.0006,"total":6.1879}}
+{"m":4096,"n":4096,"k":32,"beta":0,"path":"cpu","why":"CPU is faster","moduli":0,"ms":{"upload":0.0000,"compute":0.0000,"download":0.0000,"refused":0.0004,"total":6.1348}}
+{"m":4096,"n":4096,"k":32,"beta":0,"path":"cpu","why":"CPU is faster","moduli":0,"ms":{"upload":0.0000,"compute":0.0000,"download":0.0000,"refused":0.0004,"total":6.2498}}
+{"m":4096,"n":4096,"k":32,"beta":0,"path":"cpu","why":"CPU is faster","moduli":0,"ms":{"upload":0.0000,"compute":0.0000,"download":0.0000,"refused":0.0004,"total":6.2734}}
+{"m":4096,"n":4096,"k":32,"beta":0,"path":"cpu","why":"CPU is faster","moduli":0,"ms":{"upload":0.0000,"compute":0.0000,"download":0.0000,"refused":0.0004,"total":6.2302}}
+{"m":4096,"n":4096,"k":32,"beta":0,"path":"cpu","why":"CPU is faster","moduli":0,"ms":{"upload":0.0000,"compute":0.0000,"download":0.0000,"refused":0.0004,"total":6.2508}}
+{"m":4096,"n":4096,"k":32,"beta":0,"path":"cpu","why":"CPU is faster","moduli":0,"ms":{"upload":0.0000,"compute":0.0000,"download":0.0000,"refused":0.0004,"total":6.2433}}
+{"m":4096,"n":4096,"k":32,"beta":1,"path":"cpu","why":"CPU is faster","moduli":0,"ms":{"upload":0.0000,"compute":0.0000,"download":0.0000,"refused":0.0003,"total":3.4568}}
+{"m":4096,"n":4096,"k":32,"beta":1,"path":"cpu","why":"CPU is faster","moduli":0,"ms":{"upload":0.0000,"compute":0.0000,"download":0.0000,"refused":0.0003,"total":3.4768}}
+{"m":4096,"n":4096,"k":32,"beta":1,"path":"cpu","why":"CPU is faster","moduli":0,"ms":{"upload":0.0000,"compute":0.0000,"download":0.0000,"refused":0.0005,"total":3.4064}}
+{"m":4096,"n":4096,"k":32,"beta":1,"path":"cpu","why":"CPU is faster","moduli":0,"ms":{"upload":0.0000,"compute":0.0000,"download":0.0000,"refused":0.0002,"total":3.4352}}
+{"m":4096,"n":4096,"k":32,"beta":1,"path":"cpu","why":"CPU is faster","moduli":0,"ms":{"upload":0.0000,"compute":0.0000,"download":0.0000,"refused":0.0003,"total":3.4444}}
+{"m":4096,"n":4096,"k":32,"beta":1,"path":"cpu","why":"CPU is faster","moduli":0,"ms":{"upload":0.0000,"compute":0.0000,"download":0.0000,"refused":0.0004,"total":3.4378}}
+{"m":4096,"n":4096,"k":32,"beta":1,"path":"cpu","why":"CPU is faster","moduli":0,"ms":{"upload":0.0000,"compute":0.0000,"download":0.0000,"refused":0.0002,"total":3.4485}}
+{"m":4096,"n":4096,"k":32,"beta":1,"path":"cpu","why":"CPU is faster","moduli":0,"ms":{"upload":0.0000,"compute":0.0000,"download":0.0000,"refused":0.0004,"total":3.4059}}
+{"m":4096,"n":4096,"k":32,"beta":1,"path":"cpu","why":"CPU is faster","moduli":0,"ms":{"upload":0.0000,"compute":0.0000,"download":0.0000,"refused":0.0003,"total":3.4332}}
+{"m":4096,"n":4096,"k":32,"beta":1,"path":"cpu","why":"CPU is faster","moduli":0,"ms":{"upload":0.0000,"compute":0.0000,"download":0.0000,"refused":0.0003,"total":3.4508}}
+{"m":4096,"n":4096,"k":32,"beta":1,"path":"cpu","why":"CPU is faster","moduli":0,"ms":{"upload":0.0000,"compute":0.0000,"download":0.0000,"refused":0.0003,"total":3.4564}}
+{"m":4096,"n":4096,"k":32,"beta":1,"path":"cpu","why":"CPU is faster","moduli":0,"ms":{"upload":0.0000,"compute":0.0000,"download":0.0000,"refused":0.0003,"total":3.4641}}
+{"m":4096,"n":4096,"k":128,"beta":0,"path":"cpu","why":"CPU is faster","moduli":0,"ms":{"upload":0.0000,"compute":0.0000,"download":0.0000,"refused":0.0003,"total":7.7276}}
+{"m":4096,"n":4096,"k":128,"beta":0,"path":"cpu","why":"CPU is faster","moduli":0,"ms":{"upload":0.0000,"compute":0.0000,"download":0.0000,"refused":0.0008,"total":7.5851}}
+{"m":4096,"n":4096,"k":128,"beta":0,"path":"cpu","why":"CPU is faster","moduli":0,"ms":{"upload":0.0000,"compute":0.0000,"download":0.0000,"refused":0.0005,"total":7.5958}}
+{"m":4096,"n":4096,"k":128,"beta":0,"path":"cpu","why":"CPU is faster","moduli":0,"ms":{"upload":0.0000,"compute":0.0000,"download":0.0000,"refused":0.0005,"total":7.5717}}
+{"m":4096,"n":4096,"k":128,"beta":0,"path":"cpu","why":"CPU is faster","moduli":0,"ms":{"upload":0.0000,"compute":0.0000,"download":0.0000,"refused":0.0005,"total":7.5932}}
+{"m":4096,"n":4096,"k":128,"beta":0,"path":"cpu","why":"CPU is faster","moduli":0,"ms":{"upload":0.0000,"compute":0.0000,"download":0.0000,"refused":0.0005,"total":7.5160}}
+{"m":4096,"n":4096,"k":128,"beta":0,"path":"cpu","why":"CPU is faster","moduli":0,"ms":{"upload":0.0000,"compute":0.0000,"download":0.0000,"refused":0.0004,"total":7.5488}}
+{"m":4096,"n":4096,"k":128,"beta":0,"path":"cpu","why":"CPU is faster","moduli":0,"ms":{"upload":0.0000,"compute":0.0000,"download":0.0000,"refused":0.0005,"total":7.5348}}
+{"m":4096,"n":4096,"k":128,"beta":0,"path":"cpu","why":"CPU is faster","moduli":0,"ms":{"upload":0.0000,"compute":0.0000,"download":0.0000,"refused":0.0006,"total":7.5468}}
+{"m":4096,"n":4096,"k":128,"beta":0,"path":"cpu","why":"CPU is faster","moduli":0,"ms":{"upload":0.0000,"compute":0.0000,"download":0.0000,"refused":0.0006,"total":7.5719}}
+{"m":4096,"n":4096,"k":128,"beta":0,"path":"cpu","why":"CPU is faster","moduli":0,"ms":{"upload":0.0000,"compute":0.0000,"download":0.0000,"refused":0.0006,"total":7.5426}}
+{"m":4096,"n":4096,"k":128,"beta":0,"path":"cpu","why":"CPU is faster","moduli":0,"ms":{"upload":0.0000,"compute":0.0000,"download":0.0000,"refused":0.0007,"total":7.5396}}
+{"m":4096,"n":4096,"k":128,"beta":1,"path":"cpu","why":"CPU is faster","moduli":0,"ms":{"upload":0.0000,"compute":0.0000,"download":0.0000,"refused":0.0006,"total":4.3670}}
+{"m":4096,"n":4096,"k":128,"beta":1,"path":"cpu","why":"CPU is faster","moduli":0,"ms":{"upload":0.0000,"compute":0.0000,"download":0.0000,"refused":0.0004,"total":4.4211}}
+{"m":4096,"n":4096,"k":128,"beta":1,"path":"cpu","why":"CPU is faster","moduli":0,"ms":{"upload":0.0000,"compute":0.0000,"download":0.0000,"refused":0.0005,"total":4.5031}}
+{"m":4096,"n":4096,"k":128,"beta":1,"path":"cpu","why":"CPU is faster","moduli":0,"ms":{"upload":0.0000,"compute":0.0000,"download":0.0000,"refused":0.0005,"total":4.5206}}
+{"m":4096,"n":4096,"k":128,"beta":1,"path":"cpu","why":"CPU is faster","moduli":0,"ms":{"upload":0.0000,"compute":0.0000,"download":0.0000,"refused":0.0005,"total":4.4902}}
+{"m":4096,"n":4096,"k":128,"beta":1,"path":"cpu","why":"CPU is faster","moduli":0,"ms":{"upload":0.0000,"compute":0.0000,"download":0.0000,"refused":0.0004,"total":4.6025}}
+{"m":4096,"n":4096,"k":128,"beta":1,"path":"cpu","why":"CPU is faster","moduli":0,"ms":{"upload":0.0000,"compute":0.0000,"download":0.0000,"refused":0.0006,"total":4.4559}}
+{"m":4096,"n":4096,"k":128,"beta":1,"path":"cpu","why":"CPU is faster","moduli":0,"ms":{"upload":0.0000,"compute":0.0000,"download":0.0000,"refused":0.0004,"total":4.5752}}
+{"m":4096,"n":4096,"k":128,"beta":1,"path":"cpu","why":"CPU is faster","moduli":0,"ms":{"upload":0.0000,"compute":0.0000,"download":0.0000,"refused":0.0005,"total":4.5503}}
+{"m":4096,"n":4096,"k":128,"beta":1,"path":"cpu","why":"CPU is faster","moduli":0,"ms":{"upload":0.0000,"compute":0.0000,"download":0.0000,"refused":0.0005,"total":4.4997}}
+{"m":4096,"n":4096,"k":128,"beta":1,"path":"cpu","why":"CPU is faster","moduli":0,"ms":{"upload":0.0000,"compute":0.0000,"download":0.0000,"refused":0.0005,"total":4.5175}}
+{"m":4096,"n":4096,"k":128,"beta":1,"path":"cpu","why":"CPU is faster","moduli":0,"ms":{"upload":0.0000,"compute":0.0000,"download":0.0000,"refused":0.0005,"total":4.5135}}
+{"m":4096,"n":4096,"k":512,"beta":0,"path":"gpu","why":"","moduli":15,"ms":{"upload":1.8703,"compute":1.0309,"download":9.9895,"refused":0.0000,"total":12.8931}}
+{"m":4096,"n":4096,"k":512,"beta":0,"path":"gpu","why":"","moduli":15,"ms":{"upload":1.7210,"compute":1.0232,"download":9.9188,"refused":0.0000,"total":12.6644}}
+{"m":4096,"n":4096,"k":512,"beta":0,"path":"gpu","why":"","moduli":15,"ms":{"upload":1.6642,"compute":1.0158,"download":9.9513,"refused":0.0000,"total":12.6325}}
+{"m":4096,"n":4096,"k":512,"beta":0,"path":"gpu","why":"","moduli":15,"ms":{"upload":1.5102,"compute":1.0155,"download":10.0281,"refused":0.0000,"total":12.5549}}
+{"m":4096,"n":4096,"k":512,"beta":0,"path":"gpu","why":"","moduli":15,"ms":{"upload":1.4605,"compute":1.0149,"download":9.7791,"refused":0.0000,"total":12.2550}}
+{"m":4096,"n":4096,"k":512,"beta":0,"path":"gpu","why":"","moduli":15,"ms":{"upload":1.4171,"compute":1.0099,"download":9.7299,"refused":0.0000,"total":12.1577}}
+{"m":4096,"n":4096,"k":512,"beta":0,"path":"gpu","why":"","moduli":15,"ms":{"upload":1.9261,"compute":1.0111,"download":9.2950,"refused":0.0000,"total":12.2334}}
+{"m":4096,"n":4096,"k":512,"beta":0,"path":"gpu","why":"","moduli":15,"ms":{"upload":1.7235,"compute":1.0153,"download":9.3383,"refused":0.0000,"total":12.0780}}
+{"m":4096,"n":4096,"k":512,"beta":0,"path":"gpu","why":"","moduli":15,"ms":{"upload":1.5552,"compute":1.0134,"download":9.3917,"refused":0.0000,"total":11.9612}}
+{"m":4096,"n":4096,"k":512,"beta":0,"path":"gpu","why":"","moduli":15,"ms":{"upload":1.4427,"compute":1.0118,"download":9.4244,"refused":0.0000,"total":11.8795}}
+{"m":4096,"n":4096,"k":512,"beta":0,"path":"gpu","why":"","moduli":15,"ms":{"upload":1.4546,"compute":1.0132,"download":9.3959,"refused":0.0000,"total":11.8644}}
+{"m":4096,"n":4096,"k":512,"beta":0,"path":"gpu","why":"","moduli":15,"ms":{"upload":1.4125,"compute":1.0129,"download":9.3176,"refused":0.0000,"total":11.7437}}
+{"m":4096,"n":4096,"k":512,"beta":1,"path":"cpu","why":"CPU is faster","moduli":0,"ms":{"upload":0.0000,"compute":0.0000,"download":0.0000,"refused":0.0002,"total":16.8918}}
+{"m":4096,"n":4096,"k":512,"beta":1,"path":"cpu","why":"CPU is faster","moduli":0,"ms":{"upload":0.0000,"compute":0.0000,"download":0.0000,"refused":0.0007,"total":16.5808}}
+{"m":4096,"n":4096,"k":512,"beta":1,"path":"cpu","why":"CPU is faster","moduli":0,"ms":{"upload":0.0000,"compute":0.0000,"download":0.0000,"refused":0.0005,"total":16.5932}}
+{"m":4096,"n":4096,"k":512,"beta":1,"path":"cpu","why":"CPU is faster","moduli":0,"ms":{"upload":0.0000,"compute":0.0000,"download":0.0000,"refused":0.0007,"total":16.6166}}
+{"m":4096,"n":4096,"k":512,"beta":1,"path":"cpu","why":"CPU is faster","moduli":0,"ms":{"upload":0.0000,"compute":0.0000,"download":0.0000,"refused":0.0007,"total":16.6204}}
+{"m":4096,"n":4096,"k":512,"beta":1,"path":"cpu","why":"CPU is faster","moduli":0,"ms":{"upload":0.0000,"compute":0.0000,"download":0.0000,"refused":0.0006,"total":16.6605}}
+{"m":4096,"n":4096,"k":512,"beta":1,"path":"cpu","why":"CPU is faster","moduli":0,"ms":{"upload":0.0000,"compute":0.0000,"download":0.0000,"refused":0.0007,"total":16.6137}}
+{"m":4096,"n":4096,"k":512,"beta":1,"path":"cpu","why":"CPU is faster","moduli":0,"ms":{"upload":0.0000,"compute":0.0000,"download":0.0000,"refused":0.0006,"total":16.6470}}
+{"m":4096,"n":4096,"k":512,"beta":1,"path":"cpu","why":"CPU is faster","moduli":0,"ms":{"upload":0.0000,"compute":0.0000,"download":0.0000,"refused":0.0005,"total":16.6410}}
+{"m":4096,"n":4096,"k":512,"beta":1,"path":"cpu","why":"CPU is faster","moduli":0,"ms":{"upload":0.0000,"compute":0.0000,"download":0.0000,"refused":0.0006,"total":16.8694}}
+{"m":4096,"n":4096,"k":512,"beta":1,"path":"cpu","why":"CPU is faster","moduli":0,"ms":{"upload":0.0000,"compute":0.0000,"download":0.0000,"refused":0.0007,"total":16.6784}}
+{"m":4096,"n":4096,"k":512,"beta":1,"path":"cpu","why":"CPU is faster","moduli":0,"ms":{"upload":0.0000,"compute":0.0000,"download":0.0000,"refused":0.0006,"total":16.6841}}
+{"m":8192,"n":8192,"k":32,"beta":0,"path":"cpu","why":"CPU is faster","moduli":0,"ms":{"upload":0.0000,"compute":0.0000,"download":0.0000,"refused":0.0005,"total":29.5351}}
+{"m":8192,"n":8192,"k":32,"beta":0,"path":"cpu","why":"CPU is faster","moduli":0,"ms":{"upload":0.0000,"compute":0.0000,"download":0.0000,"refused":0.0004,"total":29.5317}}
+{"m":8192,"n":8192,"k":32,"beta":0,"path":"cpu","why":"CPU is faster","moduli":0,"ms":{"upload":0.0000,"compute":0.0000,"download":0.0000,"refused":0.0004,"total":29.5088}}
+{"m":8192,"n":8192,"k":32,"beta":0,"path":"cpu","why":"CPU is faster","moduli":0,"ms":{"upload":0.0000,"compute":0.0000,"download":0.0000,"refused":0.0003,"total":29.4783}}
+{"m":8192,"n":8192,"k":32,"beta":0,"path":"cpu","why":"CPU is faster","moduli":0,"ms":{"upload":0.0000,"compute":0.0000,"download":0.0000,"refused":0.0004,"total":29.4951}}
+{"m":8192,"n":8192,"k":32,"beta":0,"path":"cpu","why":"CPU is faster","moduli":0,"ms":{"upload":0.0000,"compute":0.0000,"download":0.0000,"refused":0.0003,"total":29.4894}}
+{"m":8192,"n":8192,"k":32,"beta":0,"path":"cpu","why":"CPU is faster","moduli":0,"ms":{"upload":0.0000,"compute":0.0000,"download":0.0000,"refused":0.0005,"total":29.4642}}
+{"m":8192,"n":8192,"k":32,"beta":0,"path":"cpu","why":"CPU is faster","moduli":0,"ms":{"upload":0.0000,"compute":0.0000,"download":0.0000,"refused":0.0004,"total":29.4969}}
+{"m":8192,"n":8192,"k":32,"beta":0,"path":"cpu","why":"CPU is faster","moduli":0,"ms":{"upload":0.0000,"compute":0.0000,"download":0.0000,"refused":0.0004,"total":29.5565}}
+{"m":8192,"n":8192,"k":32,"beta":0,"path":"cpu","why":"CPU is faster","moduli":0,"ms":{"upload":0.0000,"compute":0.0000,"download":0.0000,"refused":0.0005,"total":29.5223}}
+{"m":8192,"n":8192,"k":32,"beta":0,"path":"cpu","why":"CPU is faster","moduli":0,"ms":{"upload":0.0000,"compute":0.0000,"download":0.0000,"refused":0.0006,"total":29.4615}}
+{"m":8192,"n":8192,"k":32,"beta":0,"path":"cpu","why":"CPU is faster","moduli":0,"ms":{"upload":0.0000,"compute":0.0000,"download":0.0000,"refused":0.0003,"total":29.4391}}
+{"m":8192,"n":8192,"k":32,"beta":1,"path":"cpu","why":"CPU is faster","moduli":0,"ms":{"upload":0.0000,"compute":0.0000,"download":0.0000,"refused":0.0004,"total":16.1448}}
+{"m":8192,"n":8192,"k":32,"beta":1,"path":"cpu","why":"CPU is faster","moduli":0,"ms":{"upload":0.0000,"compute":0.0000,"download":0.0000,"refused":0.0002,"total":16.1492}}
+{"m":8192,"n":8192,"k":32,"beta":1,"path":"cpu","why":"CPU is faster","moduli":0,"ms":{"upload":0.0000,"compute":0.0000,"download":0.0000,"refused":0.0003,"total":16.1466}}
+{"m":8192,"n":8192,"k":32,"beta":1,"path":"cpu","why":"CPU is faster","moduli":0,"ms":{"upload":0.0000,"compute":0.0000,"download":0.0000,"refused":0.0002,"total":16.1885}}
+{"m":8192,"n":8192,"k":32,"beta":1,"path":"cpu","why":"CPU is faster","moduli":0,"ms":{"upload":0.0000,"compute":0.0000,"download":0.0000,"refused":0.0002,"total":16.1574}}
+{"m":8192,"n":8192,"k":32,"beta":1,"path":"cpu","why":"CPU is faster","moduli":0,"ms":{"upload":0.0000,"compute":0.0000,"download":0.0000,"refused":0.0003,"total":16.1755}}
+{"m":8192,"n":8192,"k":32,"beta":1,"path":"cpu","why":"CPU is faster","moduli":0,"ms":{"upload":0.0000,"compute":0.0000,"download":0.0000,"refused":0.0005,"total":16.1929}}
+{"m":8192,"n":8192,"k":32,"beta":1,"path":"cpu","why":"CPU is faster","moduli":0,"ms":{"upload":0.0000,"compute":0.0000,"download":0.0000,"refused":0.0002,"total":16.1752}}
+{"m":8192,"n":8192,"k":32,"beta":1,"path":"cpu","why":"CPU is faster","moduli":0,"ms":{"upload":0.0000,"compute":0.0000,"download":0.0000,"refused":0.0004,"total":16.1613}}
+{"m":8192,"n":8192,"k":32,"beta":1,"path":"cpu","why":"CPU is faster","moduli":0,"ms":{"upload":0.0000,"compute":0.0000,"download":0.0000,"refused":0.0003,"total":16.1502}}
+{"m":8192,"n":8192,"k":32,"beta":1,"path":"cpu","why":"CPU is faster","moduli":0,"ms":{"upload":0.0000,"compute":0.0000,"download":0.0000,"refused":0.0003,"total":16.1469}}
+{"m":8192,"n":8192,"k":32,"beta":1,"path":"cpu","why":"CPU is faster","moduli":0,"ms":{"upload":0.0000,"compute":0.0000,"download":0.0000,"refused":0.0002,"total":16.1544}}
+{"m":8192,"n":8192,"k":128,"beta":0,"path":"cpu","why":"CPU is faster","moduli":0,"ms":{"upload":0.0000,"compute":0.0000,"download":0.0000,"refused":0.0003,"total":33.3768}}
+{"m":8192,"n":8192,"k":128,"beta":0,"path":"cpu","why":"CPU is faster","moduli":0,"ms":{"upload":0.0000,"compute":0.0000,"download":0.0000,"refused":0.0006,"total":33.3200}}
+{"m":8192,"n":8192,"k":128,"beta":0,"path":"cpu","why":"CPU is faster","moduli":0,"ms":{"upload":0.0000,"compute":0.0000,"download":0.0000,"refused":0.0008,"total":33.3812}}
+{"m":8192,"n":8192,"k":128,"beta":0,"path":"cpu","why":"CPU is faster","moduli":0,"ms":{"upload":0.0000,"compute":0.0000,"download":0.0000,"refused":0.0006,"total":33.2341}}
+{"m":8192,"n":8192,"k":128,"beta":0,"path":"cpu","why":"CPU is faster","moduli":0,"ms":{"upload":0.0000,"compute":0.0000,"download":0.0000,"refused":0.0007,"total":33.2064}}
+{"m":8192,"n":8192,"k":128,"beta":0,"path":"cpu","why":"CPU is faster","moduli":0,"ms":{"upload":0.0000,"compute":0.0000,"download":0.0000,"refused":0.0008,"total":33.1918}}
+{"m":8192,"n":8192,"k":128,"beta":0,"path":"cpu","why":"CPU is faster","moduli":0,"ms":{"upload":0.0000,"compute":0.0000,"download":0.0000,"refused":0.0006,"total":33.2457}}
+{"m":8192,"n":8192,"k":128,"beta":0,"path":"cpu","why":"CPU is faster","moduli":0,"ms":{"upload":0.0000,"compute":0.0000,"download":0.0000,"refused":0.0007,"total":33.1830}}
+{"m":8192,"n":8192,"k":128,"beta":0,"path":"cpu","why":"CPU is faster","moduli":0,"ms":{"upload":0.0000,"compute":0.0000,"download":0.0000,"refused":0.0009,"total":33.0967}}
+{"m":8192,"n":8192,"k":128,"beta":0,"path":"cpu","why":"CPU is faster","moduli":0,"ms":{"upload":0.0000,"compute":0.0000,"download":0.0000,"refused":0.0015,"total":33.4066}}
+{"m":8192,"n":8192,"k":128,"beta":0,"path":"cpu","why":"CPU is faster","moduli":0,"ms":{"upload":0.0000,"compute":0.0000,"download":0.0000,"refused":0.0005,"total":33.2476}}
+{"m":8192,"n":8192,"k":128,"beta":0,"path":"cpu","why":"CPU is faster","moduli":0,"ms":{"upload":0.0000,"compute":0.0000,"download":0.0000,"refused":0.0005,"total":33.2766}}
+{"m":8192,"n":8192,"k":128,"beta":1,"path":"cpu","why":"CPU is faster","moduli":0,"ms":{"upload":0.0000,"compute":0.0000,"download":0.0000,"refused":0.0004,"total":19.0695}}
+{"m":8192,"n":8192,"k":128,"beta":1,"path":"cpu","why":"CPU is faster","moduli":0,"ms":{"upload":0.0000,"compute":0.0000,"download":0.0000,"refused":0.0008,"total":19.0253}}
+{"m":8192,"n":8192,"k":128,"beta":1,"path":"cpu","why":"CPU is faster","moduli":0,"ms":{"upload":0.0000,"compute":0.0000,"download":0.0000,"refused":0.0007,"total":19.0815}}
+{"m":8192,"n":8192,"k":128,"beta":1,"path":"cpu","why":"CPU is faster","moduli":0,"ms":{"upload":0.0000,"compute":0.0000,"download":0.0000,"refused":0.0006,"total":19.1200}}
+{"m":8192,"n":8192,"k":128,"beta":1,"path":"cpu","why":"CPU is faster","moduli":0,"ms":{"upload":0.0000,"compute":0.0000,"download":0.0000,"refused":0.0006,"total":19.1095}}
+{"m":8192,"n":8192,"k":128,"beta":1,"path":"cpu","why":"CPU is faster","moduli":0,"ms":{"upload":0.0000,"compute":0.0000,"download":0.0000,"refused":0.0006,"total":19.1116}}
+{"m":8192,"n":8192,"k":128,"beta":1,"path":"cpu","why":"CPU is faster","moduli":0,"ms":{"upload":0.0000,"compute":0.0000,"download":0.0000,"refused":0.0006,"total":19.1326}}
+{"m":8192,"n":8192,"k":128,"beta":1,"path":"cpu","why":"CPU is faster","moduli":0,"ms":{"upload":0.0000,"compute":0.0000,"download":0.0000,"refused":0.0004,"total":19.1070}}
+{"m":8192,"n":8192,"k":128,"beta":1,"path":"cpu","why":"CPU is faster","moduli":0,"ms":{"upload":0.0000,"compute":0.0000,"download":0.0000,"refused":0.0006,"total":19.1543}}
+{"m":8192,"n":8192,"k":128,"beta":1,"path":"cpu","why":"CPU is faster","moduli":0,"ms":{"upload":0.0000,"compute":0.0000,"download":0.0000,"refused":0.0009,"total":19.1529}}
+{"m":8192,"n":8192,"k":128,"beta":1,"path":"cpu","why":"CPU is faster","moduli":0,"ms":{"upload":0.0000,"compute":0.0000,"download":0.0000,"refused":0.0007,"total":19.1316}}
+{"m":8192,"n":8192,"k":128,"beta":1,"path":"cpu","why":"CPU is faster","moduli":0,"ms":{"upload":0.0000,"compute":0.0000,"download":0.0000,"refused":0.0007,"total":19.1301}}
+{"m":8192,"n":8192,"k":512,"beta":0,"path":"gpu","why":"","moduli":15,"ms":{"upload":3.7389,"compute":3.7318,"download":39.7502,"refused":0.0000,"total":47.2292}}
+{"m":8192,"n":8192,"k":512,"beta":0,"path":"gpu","why":"","moduli":15,"ms":{"upload":3.5396,"compute":3.6936,"download":38.3573,"refused":0.0000,"total":45.5917}}
+{"m":8192,"n":8192,"k":512,"beta":0,"path":"gpu","why":"","moduli":15,"ms":{"upload":3.4677,"compute":3.6932,"download":37.2127,"refused":0.0000,"total":44.3744}}
+{"m":8192,"n":8192,"k":512,"beta":0,"path":"gpu","why":"","moduli":15,"ms":{"upload":3.4354,"compute":3.6966,"download":37.3583,"refused":0.0000,"total":44.4913}}
+{"m":8192,"n":8192,"k":512,"beta":0,"path":"gpu","why":"","moduli":15,"ms":{"upload":3.4007,"compute":3.6932,"download":37.2043,"refused":0.0000,"total":44.2991}}
+{"m":8192,"n":8192,"k":512,"beta":0,"path":"gpu","why":"","moduli":15,"ms":{"upload":3.4050,"compute":3.6880,"download":37.0626,"refused":0.0000,"total":44.1563}}
+{"m":8192,"n":8192,"k":512,"beta":0,"path":"gpu","why":"","moduli":15,"ms":{"upload":3.3915,"compute":3.7016,"download":37.1989,"refused":0.0000,"total":44.2930}}
+{"m":8192,"n":8192,"k":512,"beta":0,"path":"gpu","why":"","moduli":15,"ms":{"upload":3.3566,"compute":3.7044,"download":37.0475,"refused":0.0000,"total":44.1094}}
+{"m":8192,"n":8192,"k":512,"beta":0,"path":"gpu","why":"","moduli":15,"ms":{"upload":3.3362,"compute":3.7087,"download":37.1525,"refused":0.0000,"total":44.1982}}
+{"m":8192,"n":8192,"k":512,"beta":0,"path":"gpu","why":"","moduli":15,"ms":{"upload":3.3360,"compute":3.6959,"download":37.2953,"refused":0.0000,"total":44.3280}}
+{"m":8192,"n":8192,"k":512,"beta":0,"path":"gpu","why":"","moduli":15,"ms":{"upload":3.3310,"compute":3.6960,"download":36.8468,"refused":0.0000,"total":43.8746}}
+{"m":8192,"n":8192,"k":512,"beta":0,"path":"gpu","why":"","moduli":15,"ms":{"upload":3.3565,"compute":3.6946,"download":37.4559,"refused":0.0000,"total":44.5079}}
+{"m":8192,"n":8192,"k":512,"beta":1,"path":"gpu","why":"","moduli":15,"ms":{"upload":32.0211,"compute":3.7998,"download":37.2413,"refused":0.0000,"total":73.0631}}
+{"m":8192,"n":8192,"k":512,"beta":1,"path":"gpu","why":"","moduli":15,"ms":{"upload":31.9414,"compute":3.7995,"download":37.4196,"refused":0.0000,"total":73.1617}}
+{"m":8192,"n":8192,"k":512,"beta":1,"path":"gpu","why":"","moduli":15,"ms":{"upload":32.0141,"compute":3.8021,"download":37.1257,"refused":0.0000,"total":72.9430}}
+{"m":8192,"n":8192,"k":512,"beta":1,"path":"gpu","why":"","moduli":15,"ms":{"upload":32.1926,"compute":3.7973,"download":37.0608,"refused":0.0000,"total":73.0515}}
+{"m":8192,"n":8192,"k":512,"beta":1,"path":"gpu","why":"","moduli":15,"ms":{"upload":31.9535,"compute":3.8016,"download":37.1381,"refused":0.0000,"total":72.8942}}
+{"m":8192,"n":8192,"k":512,"beta":1,"path":"gpu","why":"","moduli":15,"ms":{"upload":31.9618,"compute":3.8019,"download":37.3810,"refused":0.0000,"total":73.1456}}
+{"m":8192,"n":8192,"k":512,"beta":1,"path":"gpu","why":"","moduli":15,"ms":{"upload":31.9105,"compute":3.7996,"download":36.8706,"refused":0.0000,"total":72.5816}}
+{"m":8192,"n":8192,"k":512,"beta":1,"path":"gpu","why":"","moduli":15,"ms":{"upload":31.8970,"compute":3.8001,"download":37.0473,"refused":0.0000,"total":72.7454}}
+{"m":8192,"n":8192,"k":512,"beta":1,"path":"gpu","why":"","moduli":15,"ms":{"upload":31.9113,"compute":3.8001,"download":37.1855,"refused":0.0000,"total":72.8977}}
+{"m":8192,"n":8192,"k":512,"beta":1,"path":"gpu","why":"","moduli":15,"ms":{"upload":31.9194,"compute":3.7991,"download":37.2827,"refused":0.0000,"total":73.0023}}
+{"m":8192,"n":8192,"k":512,"beta":1,"path":"gpu","why":"","moduli":15,"ms":{"upload":31.9556,"compute":3.8022,"download":37.0793,"refused":0.0000,"total":72.8382}}
+{"m":8192,"n":8192,"k":512,"beta":1,"path":"gpu","why":"","moduli":15,"ms":{"upload":31.9585,"compute":3.8009,"download":36.9797,"refused":0.0000,"total":72.7400}}
+{"m":512,"n":512,"k":4096,"beta":0,"path":"gpu","why":"","moduli":15,"ms":{"upload":1.6479,"compute":0.2023,"download":0.1827,"refused":0.0000,"total":2.0337}}
+{"m":512,"n":512,"k":4096,"beta":0,"path":"gpu","why":"","moduli":15,"ms":{"upload":1.6922,"compute":0.1999,"download":0.1878,"refused":0.0000,"total":2.0808}}
+{"m":512,"n":512,"k":4096,"beta":0,"path":"gpu","why":"","moduli":15,"ms":{"upload":1.6663,"compute":0.1982,"download":0.1911,"refused":0.0000,"total":2.0564}}
+{"m":512,"n":512,"k":4096,"beta":0,"path":"gpu","why":"","moduli":15,"ms":{"upload":1.5544,"compute":0.1979,"download":0.1807,"refused":0.0000,"total":1.9340}}
+{"m":512,"n":512,"k":4096,"beta":0,"path":"gpu","why":"","moduli":15,"ms":{"upload":1.4560,"compute":0.1945,"download":0.1835,"refused":0.0000,"total":1.8345}}
+{"m":512,"n":512,"k":4096,"beta":0,"path":"gpu","why":"","moduli":15,"ms":{"upload":1.4028,"compute":0.1936,"download":0.1812,"refused":0.0000,"total":1.7781}}
+{"m":512,"n":512,"k":4096,"beta":0,"path":"gpu","why":"","moduli":15,"ms":{"upload":1.4154,"compute":0.1923,"download":0.1927,"refused":0.0000,"total":1.8008}}
+{"m":512,"n":512,"k":4096,"beta":0,"path":"gpu","why":"","moduli":15,"ms":{"upload":1.3896,"compute":0.1933,"download":0.1924,"refused":0.0000,"total":1.7757}}
+{"m":512,"n":512,"k":4096,"beta":0,"path":"gpu","why":"","moduli":15,"ms":{"upload":1.3852,"compute":0.1937,"download":0.1858,"refused":0.0000,"total":1.7651}}
+{"m":512,"n":512,"k":4096,"beta":0,"path":"gpu","why":"","moduli":15,"ms":{"upload":1.3832,"compute":0.1948,"download":0.1811,"refused":0.0000,"total":1.7596}}
+{"m":512,"n":512,"k":4096,"beta":0,"path":"gpu","why":"","moduli":15,"ms":{"upload":1.3761,"compute":0.1952,"download":0.1885,"refused":0.0000,"total":1.7602}}
+{"m":512,"n":512,"k":4096,"beta":0,"path":"gpu","why":"","moduli":15,"ms":{"upload":1.3819,"compute":0.1950,"download":0.1853,"refused":0.0000,"total":1.7626}}
+{"m":512,"n":512,"k":4096,"beta":1,"path":"gpu","why":"","moduli":15,"ms":{"upload":1.5115,"compute":0.1945,"download":0.1832,"refused":0.0000,"total":1.8897}}
+{"m":512,"n":512,"k":4096,"beta":1,"path":"gpu","why":"","moduli":15,"ms":{"upload":1.5312,"compute":0.1948,"download":0.1811,"refused":0.0000,"total":1.9075}}
+{"m":512,"n":512,"k":4096,"beta":1,"path":"gpu","why":"","moduli":15,"ms":{"upload":1.5355,"compute":0.1926,"download":0.1922,"refused":0.0000,"total":1.9207}}
+{"m":512,"n":512,"k":4096,"beta":1,"path":"gpu","why":"","moduli":15,"ms":{"upload":1.5325,"compute":0.1948,"download":0.1834,"refused":0.0000,"total":1.9111}}
+{"m":512,"n":512,"k":4096,"beta":1,"path":"gpu","why":"","moduli":15,"ms":{"upload":1.5113,"compute":0.1912,"download":0.1818,"refused":0.0000,"total":1.8847}}
+{"m":512,"n":512,"k":4096,"beta":1,"path":"gpu","why":"","moduli":15,"ms":{"upload":1.5107,"compute":0.1930,"download":0.1831,"refused":0.0000,"total":1.8872}}
+{"m":512,"n":512,"k":4096,"beta":1,"path":"gpu","why":"","moduli":15,"ms":{"upload":1.5184,"compute":0.1929,"download":0.1914,"refused":0.0000,"total":1.9031}}
+{"m":512,"n":512,"k":4096,"beta":1,"path":"gpu","why":"","moduli":15,"ms":{"upload":1.5044,"compute":0.1921,"download":0.1852,"refused":0.0000,"total":1.8821}}
+{"m":512,"n":512,"k":4096,"beta":1,"path":"gpu","why":"","moduli":15,"ms":{"upload":1.5074,"compute":0.1921,"download":0.1907,"refused":0.0000,"total":1.8906}}
+{"m":512,"n":512,"k":4096,"beta":1,"path":"gpu","why":"","moduli":15,"ms":{"upload":1.5031,"compute":0.1929,"download":0.1846,"refused":0.0000,"total":1.8812}}
+{"m":512,"n":512,"k":4096,"beta":1,"path":"gpu","why":"","moduli":15,"ms":{"upload":1.4980,"compute":0.1908,"download":0.1795,"refused":0.0000,"total":1.8686}}
+{"m":512,"n":512,"k":4096,"beta":1,"path":"gpu","why":"","moduli":15,"ms":{"upload":1.5102,"compute":0.1919,"download":0.1832,"refused":0.0000,"total":1.8859}}
+{"m":1024,"n":1024,"k":4096,"beta":0,"path":"gpu","why":"","moduli":15,"ms":{"upload":3.3181,"compute":0.4382,"download":0.6488,"refused":0.0000,"total":4.4058}}
+{"m":1024,"n":1024,"k":4096,"beta":0,"path":"gpu","why":"","moduli":15,"ms":{"upload":3.4284,"compute":0.4398,"download":0.6436,"refused":0.0000,"total":4.5127}}
+{"m":1024,"n":1024,"k":4096,"beta":0,"path":"gpu","why":"","moduli":15,"ms":{"upload":3.4092,"compute":0.4416,"download":0.6443,"refused":0.0000,"total":4.4958}}
+{"m":1024,"n":1024,"k":4096,"beta":0,"path":"gpu","why":"","moduli":15,"ms":{"upload":3.3907,"compute":0.4401,"download":0.6424,"refused":0.0000,"total":4.4741}}
+{"m":1024,"n":1024,"k":4096,"beta":0,"path":"gpu","why":"","moduli":15,"ms":{"upload":3.3819,"compute":0.4419,"download":0.6455,"refused":0.0000,"total":4.4701}}
+{"m":1024,"n":1024,"k":4096,"beta":0,"path":"gpu","why":"","moduli":15,"ms":{"upload":3.4032,"compute":0.4423,"download":0.6399,"refused":0.0000,"total":4.4862}}
+{"m":1024,"n":1024,"k":4096,"beta":0,"path":"gpu","why":"","moduli":15,"ms":{"upload":3.3764,"compute":0.4410,"download":0.6462,"refused":0.0000,"total":4.4644}}
+{"m":1024,"n":1024,"k":4096,"beta":0,"path":"gpu","why":"","moduli":15,"ms":{"upload":3.2887,"compute":0.4422,"download":0.6167,"refused":0.0000,"total":4.3484}}
+{"m":1024,"n":1024,"k":4096,"beta":0,"path":"gpu","why":"","moduli":15,"ms":{"upload":3.3096,"compute":0.4417,"download":0.6222,"refused":0.0000,"total":4.3743}}
+{"m":1024,"n":1024,"k":4096,"beta":0,"path":"gpu","why":"","moduli":15,"ms":{"upload":3.3012,"compute":0.4423,"download":0.6443,"refused":0.0000,"total":4.3885}}
+{"m":1024,"n":1024,"k":4096,"beta":0,"path":"gpu","why":"","moduli":15,"ms":{"upload":3.2911,"compute":0.4436,"download":0.6443,"refused":0.0000,"total":4.3801}}
+{"m":1024,"n":1024,"k":4096,"beta":0,"path":"gpu","why":"","moduli":15,"ms":{"upload":3.2969,"compute":0.4414,"download":0.6170,"refused":0.0000,"total":4.3562}}
+{"m":1024,"n":1024,"k":4096,"beta":1,"path":"gpu","why":"","moduli":15,"ms":{"upload":3.7556,"compute":0.4407,"download":0.6371,"refused":0.0000,"total":4.8343}}
+{"m":1024,"n":1024,"k":4096,"beta":1,"path":"gpu","why":"","moduli":15,"ms":{"upload":3.8485,"compute":0.4421,"download":0.6408,"refused":0.0000,"total":4.9321}}
+{"m":1024,"n":1024,"k":4096,"beta":1,"path":"gpu","why":"","moduli":15,"ms":{"upload":3.7766,"compute":0.4391,"download":0.6523,"refused":0.0000,"total":4.8690}}
+{"m":1024,"n":1024,"k":4096,"beta":1,"path":"gpu","why":"","moduli":15,"ms":{"upload":3.7445,"compute":0.4397,"download":0.6311,"refused":0.0000,"total":4.8164}}
+{"m":1024,"n":1024,"k":4096,"beta":1,"path":"gpu","why":"","moduli":15,"ms":{"upload":3.7289,"compute":0.4416,"download":0.6387,"refused":0.0000,"total":4.8101}}
+{"m":1024,"n":1024,"k":4096,"beta":1,"path":"gpu","why":"","moduli":15,"ms":{"upload":3.7492,"compute":0.4419,"download":0.6429,"refused":0.0000,"total":4.8349}}
+{"m":1024,"n":1024,"k":4096,"beta":1,"path":"gpu","why":"","moduli":15,"ms":{"upload":3.7414,"compute":0.4436,"download":0.6518,"refused":0.0000,"total":4.8377}}
+{"m":1024,"n":1024,"k":4096,"beta":1,"path":"gpu","why":"","moduli":15,"ms":{"upload":3.7309,"compute":0.4406,"download":0.6505,"refused":0.0000,"total":4.8229}}
+{"m":1024,"n":1024,"k":4096,"beta":1,"path":"gpu","why":"","moduli":15,"ms":{"upload":3.7338,"compute":0.4416,"download":0.6394,"refused":0.0000,"total":4.8155}}
+{"m":1024,"n":1024,"k":4096,"beta":1,"path":"gpu","why":"","moduli":15,"ms":{"upload":3.7637,"compute":0.4405,"download":0.6335,"refused":0.0000,"total":4.8386}}
+{"m":1024,"n":1024,"k":4096,"beta":1,"path":"gpu","why":"","moduli":15,"ms":{"upload":3.7247,"compute":0.4387,"download":0.6378,"refused":0.0000,"total":4.8021}}
+{"m":1024,"n":1024,"k":4096,"beta":1,"path":"gpu","why":"","moduli":15,"ms":{"upload":3.7469,"compute":0.4430,"download":0.6314,"refused":0.0000,"total":4.8221}}
+{"m":512,"n":512,"k":16384,"beta":0,"path":"gpu","why":"","moduli":16,"ms":{"upload":6.8980,"compute":0.7001,"download":0.1824,"refused":0.0000,"total":7.7817}}
+{"m":512,"n":512,"k":16384,"beta":0,"path":"gpu","why":"","moduli":16,"ms":{"upload":6.9288,"compute":0.7003,"download":0.1851,"refused":0.0000,"total":7.8149}}
+{"m":512,"n":512,"k":16384,"beta":0,"path":"gpu","why":"","moduli":16,"ms":{"upload":6.9428,"compute":0.6975,"download":0.1838,"refused":0.0000,"total":7.8249}}
+{"m":512,"n":512,"k":16384,"beta":0,"path":"gpu","why":"","moduli":16,"ms":{"upload":6.7764,"compute":0.6976,"download":0.1851,"refused":0.0000,"total":7.6598}}
+{"m":512,"n":512,"k":16384,"beta":0,"path":"gpu","why":"","moduli":16,"ms":{"upload":6.9239,"compute":0.7005,"download":0.1824,"refused":0.0000,"total":7.8077}}
+{"m":512,"n":512,"k":16384,"beta":0,"path":"gpu","why":"","moduli":16,"ms":{"upload":6.9243,"compute":0.7044,"download":0.1795,"refused":0.0000,"total":7.8089}}
+{"m":512,"n":512,"k":16384,"beta":0,"path":"gpu","why":"","moduli":16,"ms":{"upload":6.9623,"compute":0.6988,"download":0.1831,"refused":0.0000,"total":7.8452}}
+{"m":512,"n":512,"k":16384,"beta":0,"path":"gpu","why":"","moduli":16,"ms":{"upload":6.7604,"compute":0.6981,"download":0.1859,"refused":0.0000,"total":7.6451}}
+{"m":512,"n":512,"k":16384,"beta":0,"path":"gpu","why":"","moduli":16,"ms":{"upload":6.8315,"compute":0.7024,"download":0.1843,"refused":0.0000,"total":7.7189}}
+{"m":512,"n":512,"k":16384,"beta":0,"path":"gpu","why":"","moduli":16,"ms":{"upload":6.9199,"compute":0.7013,"download":0.1846,"refused":0.0000,"total":7.8066}}
+{"m":512,"n":512,"k":16384,"beta":0,"path":"gpu","why":"","moduli":16,"ms":{"upload":6.8056,"compute":0.6989,"download":0.1826,"refused":0.0000,"total":7.6877}}
+{"m":512,"n":512,"k":16384,"beta":0,"path":"gpu","why":"","moduli":16,"ms":{"upload":6.7792,"compute":0.7020,"download":0.1822,"refused":0.0000,"total":7.6642}}
+{"m":512,"n":512,"k":16384,"beta":1,"path":"gpu","why":"","moduli":16,"ms":{"upload":6.8997,"compute":0.6949,"download":0.1838,"refused":0.0000,"total":7.7791}}
+{"m":512,"n":512,"k":16384,"beta":1,"path":"gpu","why":"","moduli":16,"ms":{"upload":6.9237,"compute":0.6999,"download":0.1862,"refused":0.0000,"total":7.8108}}
+{"m":512,"n":512,"k":16384,"beta":1,"path":"gpu","why":"","moduli":16,"ms":{"upload":6.8787,"compute":0.6992,"download":0.1831,"refused":0.0000,"total":7.7617}}
+{"m":512,"n":512,"k":16384,"beta":1,"path":"gpu","why":"","moduli":16,"ms":{"upload":7.0071,"compute":0.7007,"download":0.1836,"refused":0.0000,"total":7.8925}}
+{"m":512,"n":512,"k":16384,"beta":1,"path":"gpu","why":"","moduli":16,"ms":{"upload":6.8745,"compute":0.7016,"download":0.1827,"refused":0.0000,"total":7.7598}}
+{"m":512,"n":512,"k":16384,"beta":1,"path":"gpu","why":"","moduli":16,"ms":{"upload":6.9495,"compute":0.7018,"download":0.1933,"refused":0.0000,"total":7.8455}}
+{"m":512,"n":512,"k":16384,"beta":1,"path":"gpu","why":"","moduli":16,"ms":{"upload":6.9228,"compute":0.7004,"download":0.1831,"refused":0.0000,"total":7.8074}}
+{"m":512,"n":512,"k":16384,"beta":1,"path":"gpu","why":"","moduli":16,"ms":{"upload":6.9181,"compute":0.7017,"download":0.1791,"refused":0.0000,"total":7.8000}}
+{"m":512,"n":512,"k":16384,"beta":1,"path":"gpu","why":"","moduli":16,"ms":{"upload":6.9038,"compute":0.7040,"download":0.1838,"refused":0.0000,"total":7.7924}}
+{"m":512,"n":512,"k":16384,"beta":1,"path":"gpu","why":"","moduli":16,"ms":{"upload":6.9184,"compute":0.6973,"download":0.1863,"refused":0.0000,"total":7.8029}}
+{"m":512,"n":512,"k":16384,"beta":1,"path":"gpu","why":"","moduli":16,"ms":{"upload":6.9032,"compute":0.7008,"download":0.1853,"refused":0.0000,"total":7.7902}}
+{"m":512,"n":512,"k":16384,"beta":1,"path":"gpu","why":"","moduli":16,"ms":{"upload":6.9297,"compute":0.6973,"download":0.1826,"refused":0.0000,"total":7.8107}}
+{"m":1024,"n":1024,"k":16384,"beta":0,"path":"gpu","why":"","moduli":16,"ms":{"upload":13.9431,"compute":1.8471,"download":0.6361,"refused":0.0000,"total":16.4270}}
+{"m":1024,"n":1024,"k":16384,"beta":0,"path":"gpu","why":"","moduli":16,"ms":{"upload":14.1988,"compute":1.8289,"download":0.6386,"refused":0.0000,"total":16.6671}}
+{"m":1024,"n":1024,"k":16384,"beta":0,"path":"gpu","why":"","moduli":16,"ms":{"upload":13.9742,"compute":1.8273,"download":0.6530,"refused":0.0000,"total":16.4555}}
+{"m":1024,"n":1024,"k":16384,"beta":0,"path":"gpu","why":"","moduli":16,"ms":{"upload":14.0368,"compute":1.8322,"download":0.6454,"refused":0.0000,"total":16.5153}}
+{"m":1024,"n":1024,"k":16384,"beta":0,"path":"gpu","why":"","moduli":16,"ms":{"upload":13.9735,"compute":1.8349,"download":0.6309,"refused":0.0000,"total":16.4399}}
+{"m":1024,"n":1024,"k":16384,"beta":0,"path":"gpu","why":"","moduli":16,"ms":{"upload":13.9970,"compute":1.8204,"download":0.6471,"refused":0.0000,"total":16.4653}}
+{"m":1024,"n":1024,"k":16384,"beta":0,"path":"gpu","why":"","moduli":16,"ms":{"upload":14.0035,"compute":1.8214,"download":0.6526,"refused":0.0000,"total":16.4787}}
+{"m":1024,"n":1024,"k":16384,"beta":0,"path":"gpu","why":"","moduli":16,"ms":{"upload":14.0312,"compute":1.8232,"download":0.6431,"refused":0.0000,"total":16.4986}}
+{"m":1024,"n":1024,"k":16384,"beta":0,"path":"gpu","why":"","moduli":16,"ms":{"upload":13.9837,"compute":1.8285,"download":0.6334,"refused":0.0000,"total":16.4464}}
+{"m":1024,"n":1024,"k":16384,"beta":0,"path":"gpu","why":"","moduli":16,"ms":{"upload":14.0090,"compute":1.8227,"download":0.6337,"refused":0.0000,"total":16.4664}}
+{"m":1024,"n":1024,"k":16384,"beta":0,"path":"gpu","why":"","moduli":16,"ms":{"upload":14.0129,"compute":1.8303,"download":0.6354,"refused":0.0000,"total":16.4795}}
+{"m":1024,"n":1024,"k":16384,"beta":0,"path":"gpu","why":"","moduli":16,"ms":{"upload":14.0235,"compute":1.8284,"download":0.6341,"refused":0.0000,"total":16.4869}}
+{"m":1024,"n":1024,"k":16384,"beta":1,"path":"gpu","why":"","moduli":16,"ms":{"upload":14.4354,"compute":1.8306,"download":0.6489,"refused":0.0000,"total":16.9158}}
+{"m":1024,"n":1024,"k":16384,"beta":1,"path":"gpu","why":"","moduli":16,"ms":{"upload":14.4548,"compute":1.8264,"download":0.6409,"refused":0.0000,"total":16.9228}}
+{"m":1024,"n":1024,"k":16384,"beta":1,"path":"gpu","why":"","moduli":16,"ms":{"upload":14.4664,"compute":1.8309,"download":0.6301,"refused":0.0000,"total":16.9283}}
+{"m":1024,"n":1024,"k":16384,"beta":1,"path":"gpu","why":"","moduli":16,"ms":{"upload":14.4655,"compute":1.8299,"download":0.6361,"refused":0.0000,"total":16.9325}}
+{"m":1024,"n":1024,"k":16384,"beta":1,"path":"gpu","why":"","moduli":16,"ms":{"upload":14.4249,"compute":1.8294,"download":0.6295,"refused":0.0000,"total":16.8847}}
+{"m":1024,"n":1024,"k":16384,"beta":1,"path":"gpu","why":"","moduli":16,"ms":{"upload":14.4570,"compute":1.8297,"download":0.6485,"refused":0.0000,"total":16.9359}}
+{"m":1024,"n":1024,"k":16384,"beta":1,"path":"gpu","why":"","moduli":16,"ms":{"upload":14.4851,"compute":1.8316,"download":0.6421,"refused":0.0000,"total":16.9598}}
+{"m":1024,"n":1024,"k":16384,"beta":1,"path":"gpu","why":"","moduli":16,"ms":{"upload":14.4094,"compute":1.8339,"download":0.6342,"refused":0.0000,"total":16.8783}}
+{"m":1024,"n":1024,"k":16384,"beta":1,"path":"gpu","why":"","moduli":16,"ms":{"upload":14.4280,"compute":1.8363,"download":0.6484,"refused":0.0000,"total":16.9140}}
+{"m":1024,"n":1024,"k":16384,"beta":1,"path":"gpu","why":"","moduli":16,"ms":{"upload":14.4224,"compute":1.8245,"download":0.6394,"refused":0.0000,"total":16.8873}}
+{"m":1024,"n":1024,"k":16384,"beta":1,"path":"gpu","why":"","moduli":16,"ms":{"upload":14.4327,"compute":1.8268,"download":0.6344,"refused":0.0000,"total":16.8948}}
+{"m":1024,"n":1024,"k":16384,"beta":1,"path":"gpu","why":"","moduli":16,"ms":{"upload":14.4379,"compute":1.8235,"download":0.6273,"refused":0.0000,"total":16.8899}}

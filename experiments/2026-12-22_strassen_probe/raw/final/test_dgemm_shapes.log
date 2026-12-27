@@ -1,0 +1,9 @@
+PASS V0 trans grid: 4 ops x {1,33,64,129}^3 x {uniform,phi=4} = 512
+PASS V0 ld {min,+1,+17}^3 with NaN/canary padding + 8-byte offsets (336 cases)
+PASS V1 trans grid: 4 ops x {1,33,64,129}^3 x {uniform,phi=4} = 512
+PASS V1 ld {min,+1,+17}^3 with NaN/canary padding + 8-byte offsets (336 cases)
+PASS Strassen trans grid: 4 ops x {1,33,64,129}^3 x {uniform,phi=4} = 512
+PASS Strassen ld {min,+1,+17}^3 with NaN/canary padding + 8-byte offsets (336 cases)
+PASS degenerate (m=0, n=0 with null pointers; k=0 x beta {0,1,-2.5} x 4 ops with null A/B)
+PASS invalid args (xerbla positions 1,2,3,4,5,7,8,9,10,12,13; C unchanged)
+ALL TASK 16 TESTS PASSED

@@ -1,0 +1,7 @@
+PASS certify soundness: 697 certified plans, 23 native, 802652 elements vs GMP, 0 counterexamples, 0 infinite outputs skipped
+PASS directed rounding: 200000 cases vs GMP
+PASS basis choice monotone in K and tolerance: 8280 selections
+  integers |x| <= 1000, K=64: s = 4
+PASS directed cases
+PASS serialization: 1000 round trips, truncation, version
+PASS cache: 31 hits, 65 misses, always equal to a fresh search

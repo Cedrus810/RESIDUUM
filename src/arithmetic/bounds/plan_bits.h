@@ -18,4 +18,17 @@ inline BitBudget plan_bits(const basis::Table &t, int64_t k) {
     --b;
   return {b / 2, b - b / 2, b >= 2};
 }
+// Largest L <= k such that 2 L 2^bits < P: sums of that size are recovered. 0 if there is none.
+inline int64_t longest_sum(const basis::Table &t, int bits, int64_t k) {
+  if (bits < 0 || bits / 32 >= basis::kMaxLimbs)
+    return 0;
+  uint32_t u[basis::kMaxLimbs]{}, v[basis::kMaxLimbs]{1};
+  u[bits / 32] = 1u << (bits % 32);
+  int64_t good = 0;
+  for (int64_t bad = k + 1; bad - good > 1;) {
+    const int64_t mid = good + (bad - good) / 2;
+    (certify(t, mid, u, v, basis::kMaxLimbs, 1).unique_crt ? good : bad) = mid;
+  }
+  return good;
+}
 } // namespace residuum::arith
