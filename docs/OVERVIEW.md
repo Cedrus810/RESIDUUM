@@ -53,6 +53,12 @@ $$
 - **矩阵乘**：有效吞吐 13–36 TFLOP/s（2048³–8192³，四种数据分布），原生是 1.5–1.7；比 cuBLAS 13.8.0 的 FP64 模拟快 14%–121%。数据见 [README](../README.md) 和[记录](../experiments/2026-12-23_opt_protocol/summary.md)。
 - **`df64`**：微基准上，乘加 2.9–3.5 倍，除法 9.2 倍，平方根 8.0 倍，指数 5.7 倍，都是对原生 FP64。见[记录](../experiments/2026-12-24_track_n/summary.md)第 6、7 节。
 
+![RTX 5090 上实数与复数矩阵乘吞吐量](figures/gemm.png)
+
+[矩阵乘 PDF](figures/gemm.pdf) · [SVG](figures/gemm.svg) · [实数数据](../experiments/2026-12-23_opt_protocol/raw/dgemm/table.md) · [复数数据](../experiments/2026-12-23_opt_protocol/raw/zgemm/table_z.md)
+
+点为合并计时中位数换算的有效吞吐量，细竖线对应 p10–p90，部分被标记遮住。每个 N 的点略作横向错开。空心点表示抽样误差超过本项目的契约阈值，实心点仅说明抽样通过。GEMMul8 按事后满足阈值的最快配置绘制，复数 φ = 4 前两个规模没有合格配置。原生 cuBLAS 作为性能参照。实数和复数分别按 2N³ 和 8N³ 计数。
+
 ## 4. 应用案例
 
 ### 案例一：密度拟合 HF / MP2，用余数表示
@@ -89,6 +95,12 @@ B3LYP 的 SCF 加梯度，秒：
 - **`df64` 的贡献是 1.8–2.3 倍。**
 - **任务切分是另一件事。** 它让 SM 不空等，不改算术，原生 FP64 同样受益，贡献 1.5–6.2 倍。两者合计 2.8–13.5 倍，引用时要分开说。
 - **精度**：和原生逐类对照，J 28 类、K 55 类、梯度 55 类都没有超过 1e-9。各版 SCF 轮数相同，能量差至多 1.8e-11 Ha。二茂铁的最终梯度差最大，为 7.8e-9 Ha/Bohr，来自 SCF 收敛点不同；固定密度后各步至多差 5.2e-12。见[体系测试](../experiments/2026-12-25_df64_systems/summary.md)。
+
+![固定算术与固定切分的分项加速](figures/df64.png)
+
+[分项加速 PDF](figures/df64.pdf) · [SVG](figures/df64.svg) · [对照数据](../experiments/2026-12-25_balance/summary.md) · [两图生成脚本](figures/performance.py)
+
+左图比较原生 FP64 切分前后，未切分基线取自早期测量。右图比较同一轮、相同切分下的原生 FP64 与 df64。两图均计 SCF 加梯度的总时间，倍数沿用原始记录。混合团簇含 H₂S、HCl、HBr、H₂O 各两个。
 
 ## 5. 还没解决的问题
 

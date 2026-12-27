@@ -2,6 +2,28 @@
 
 在消费级 NVIDIA GPU 上加速 FP64 计算，施工中。版本 0.0.0，接口未稳定。许可证 [MIT](LICENSE)。
 
+## RTX 5090 性能实测
+
+### 矩阵乘 · 24 组测试中有 23 组快于 cuBLAS FP64 模拟
+
+默认精度契约下，**DGEMM 吞吐量比 cuBLAS 模拟高 14%–121%**。ZGEMM 有 11 组更快，唯一较慢的是 N = 8192、φ = 4，吞吐量低 5.8%。
+
+![RTX 5090 上 DGEMM 和 ZGEMM 在四种输入分布下的有效 FP64 吞吐量](docs/figures/gemm.png)
+
+空心点表示抽样误差超过本项目的阈值。GEMMul8 取事后满足阈值的最快配置，缺失的两个点没有合格配置。RESIDUUM 根据输入自动选模数，在计算前认证量化误差。
+
+[矩阵乘数据](experiments/2026-12-23_opt_protocol/summary.md) · [PDF](docs/figures/gemm.pdf) · [SVG](docs/figures/gemm.svg)
+
+### 直接积分 · 相同任务切分下，df64 加速 1.8–2.3 倍
+
+![五个体系的 B3LYP 能量和梯度计算中，任务切分与 df64 算术各自带来的加速](docs/figures/df64.png)
+
+左图只改变原生 FP64 的任务切分，右图固定切分后改用 `df64`。计时覆盖 gpu4pyscf 的 B3LYP 自洽场和梯度计算。五个体系的能量差均不超过 **1.8 × 10⁻¹¹ Ha**。16 水测两遍，其余各测一遍。
+
+[分项对照数据](experiments/2026-12-25_balance/summary.md) · [PDF](docs/figures/df64.pdf) · [SVG](docs/figures/df64.svg) · [绘图脚本](docs/figures/performance.py)
+
+## 两种加速方法
+
 消费卡的原生 FP64 只有 FP32 的约 1/64。RESIDUUM 的方法是把 FP64 数换一种表示，让更快的单元来算：
 
 - **余数表示，用 INT8 张量核**：缩放成整数，拆成一组互素模数的余数，逐个精确相乘，再用中国剩余定理还原，只舍入一次。用于矩阵乘，误差在计算前就能证明。
@@ -17,7 +39,7 @@
 - **`df64` 头文件**：[df64.cuh](include/residuum/df64.cuh)，加、乘、FMA、除、平方根、倒数平方根、指数，全部用 FP32 指令。
 - **内部 CPU 参考库**：定点量化、余数编码、精确 CRT，供 GPU 结果逐位核对。
 
-## 矩阵乘的速度
+## 矩阵乘性能明细
 
 RTX 5090，默认契约，有效 FP64 TFLOP/s，括号内是对 cuBLAS 13.8.0 的 FP64 模拟：
 
