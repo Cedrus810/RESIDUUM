@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# On fulda, synced repo root: bash experiments/2026-12-22_strassen_probe/run.sh OBJ_DIR [N...]
+# On gpu-host, synced repo root: bash experiments/2026-12-22_strassen_probe/run.sh OBJ_DIR [N...]
 set -eo pipefail
 OBJ=${1:?object dir}; shift
 export LD_LIBRARY_PATH=/usr/local/cuda-13.4/lib64

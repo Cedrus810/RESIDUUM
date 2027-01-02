@@ -1,0 +1,6 @@
+== 2026-12-28 20:06:39 synthetic 2048 4096 8192
+NVIDIA GeForce RTX 5090, 620.70.10, 575.00 W
+Build cuda_13.4.r13.4/compiler.38855100_0
+GEMMul8 a94ac1c3d3b0d0e03d9613be2689a93a4c8c9239
+build /path/to/residuum/build_nl
+LD_LIBRARY_PATH=/usr/local/cuda-13.4/lib64

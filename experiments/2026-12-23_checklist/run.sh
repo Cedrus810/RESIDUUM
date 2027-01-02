@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# fulda, repo root: the optimization list of 2026-12-23, new sources (build_opt) against the
+# gpu-host, repo root: the optimization list of 2026-12-23, new sources (build_opt) against the
 # build that was measured before (build_zl, its sources in base/). Needs the GPU to itself for
 # everything but build.
 #   run.sh build     CPU only, a few minutes

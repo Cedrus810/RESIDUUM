@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# On fulda, repo root. `test`: correctness (short, may share the GPU).
+# On gpu-host, repo root. `test`: correctness (short, may share the GPU).
 # `bench`: every timing waits for a quiet GPU by itself.
 set -o pipefail
 B=build_t19rt L=logs_t19rt; export LD_LIBRARY_PATH=/usr/local/cuda-13.4/lib64; mkdir -p $L

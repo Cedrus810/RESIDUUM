@@ -1,4 +1,4 @@
-# ZGEMM（4M 和 2M）· fulda RTX 5090 · 2026-12-23
+# ZGEMM（4M 和 2M）· gpu-host RTX 5090 · 2026-12-23
 
 做法见 [ADR-0014](../../docs/adr/0014-zgemm-one-real-product.md)（4M）和 [ADR-0015](../../docs/adr/0015-zgemm-2m.md)（2M）。构建和测试脚本 [build.sh](build.sh)、[build_abi.sh](build_abi.sh)，§2 的初测用的是 `bench_zgemm.cu`，之后并入 [bench_protocol.cu](../../benchmarks/gemm/bench_protocol.cu)（最后一个参数 `z`）。
 

@@ -1,6 +1,6 @@
 # M1 Task 12 & RTX 5090 端到端 DGEMM 实测、A 册补测与精确核对 · 2026-12-18
 
-**平台：** `fulda` RTX 5090（SM120，驱动 620.70.10），CUDA 13.4.92，cuBLAS 13.8.0（CUDA 13.4 工具链）。
+**平台：** `gpu-host` RTX 5090（SM120，驱动 620.70.10），CUDA 13.4.92，cuBLAS 13.8.0（CUDA 13.4 工具链）。
 
 **原始日志：** [env.log](raw/env.log) · [build_abook.log](raw/build_abook.log) · [build_bench_v0.log](raw/build_bench_v0.log) · [test_abook_m1.log](raw/test_abook_m1.log) · [verify_exact_4096.log](raw/verify_exact_4096.log) · [bench_v0.log](raw/bench_v0.log)。
 

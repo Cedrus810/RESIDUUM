@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# fulda: prof.sh LABEL. Waits until the GPU has been free for 30 s, with nobody's Python starting, then profiles
+# gpu-host: prof.sh LABEL. Waits until the GPU has been free for 30 s, with nobody's Python starting, then profiles
 # bench.py's library LABEL: two runs, the second is reported.
 cd "$(dirname "$0")"; mkdir -p raw; free=0; L=$1
 while [ $free -lt 10 ]; do

@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# fulda, repo root, GPU alone: network.sh BUILD NETS. The networks of network.py with every
+# gpu-host, repo root, GPU alone: network.sh BUILD NETS. The networks of network.py with every
 # method; NETS has NAME_N_KT_ORDER.txt. Resumes.
 B=${1:-build_sk} NETS=${2:-nets} D=experiments/2026-12-24_solver/raw/network; mkdir -p $D; export LD_LIBRARY_PATH=/usr/local/cuda-13.4/lib64
 export METHODS=native,residuum,residuum_one_scale,cublas_emulated,gemmul8_int8_15_fast,gemmul8_int8_17_fast,gemmul8_int8_20_fast,gemmul8_fp8_15_fast

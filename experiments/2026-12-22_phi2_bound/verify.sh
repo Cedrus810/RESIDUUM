@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# On fulda, repo root. `test`: correctness, may share the GPU. `bench N...`: every
+# On gpu-host, repo root. `test`: correctness, may share the GPU. `bench N...`: every
 # timing waits for a quiet GPU and is repeated if another process appeared.
 set -o pipefail
 B=${B:-build_zoom} L=${L:-logs_zoom}; export LD_LIBRARY_PATH=/usr/local/cuda-13.4/lib64; mkdir -p $L/bench

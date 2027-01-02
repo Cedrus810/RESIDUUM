@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# fulda, repo root. build.sh | build.sh test | build.sh alone (test_fallback fills the memory:
+# gpu-host, repo root. build.sh | build.sh test | build.sh alone (test_fallback fills the memory:
 # only on a free GPU). Every object comes from the present sources: an object that is older than
 # a change of KernelPlan reads the wrong fields. Only V1, which takes minutes, is kept while
 # the files it includes (logs_z/v1.deps) are older than it.

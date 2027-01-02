@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# fulda: queue.sh PID...: waits for these to end and for the GPU to stay free for 30 s, with nobody's
+# gpu-host: queue.sh PID...: waits for these to end and for the GPU to stay free for 30 s, with nobody's
 # Python starting, then checks the gradient kernels class by class and runs the benchmark.
 cd "$(dirname "$0")"; W=/path/to/gpu4pyscf_df64; free=0
 busy() {

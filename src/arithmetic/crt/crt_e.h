@@ -46,8 +46,13 @@ inline CrtQuotient crt_quotient(const basis::Table &t) {
 template <int N>
 RESIDUUM_HD bool center(WideUint<N> &s, const uint32_t *P, CrtQuotient c) {
   const uint32_t x = bits_at<N>(s.limb, c.shift);
+#ifdef __CUDA_ARCH__
+  const uint32_t q = __umulhi(x, c.recip) >> 18;
+#else
+  const uint32_t q = uint32_t(uint64_t(x) * c.recip >> 50);
+#endif
   WideUint<N> d{};
-  mul_add_small(d, P, uint32_t(uint64_t(x) * c.recip >> 50));
+  mul_add_small(d, P, q);
   s = difference<N>(s.limb, d.limb);
   if (compare(s.limb, P, N) >= 0)
     s = difference<N>(s.limb, P);

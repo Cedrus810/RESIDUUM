@@ -1,4 +1,4 @@
-# 应用结果会不会因为换了 GEMM 而变差（2026-12-24，fulda RTX 5090，前两条 build_opt，后两条 build_sk）
+# 应用结果会不会因为换了 GEMM 而变差（2026-12-24，gpu-host RTX 5090，前两条 build_opt，后两条 build_sk）
 
 全部在 GPU 上。面板分解和三角求解统一用 native，只换 GEMM；参考解用 double-double。
 程序 `solver.cu`，编译 `build.sh`，原始输出 `raw/`。时间不是协议计时。
@@ -44,4 +44,4 @@
 ## 顺带发现并修掉的问题
 
 没有定义 NDEBUG 的构建（目前全部构建都是）会拒绝地址区间交错的 A、B、C。LU 的尾部更新是同一个大矩阵的三块，元素不重叠，
-也被拒绝。检查已删除，新测试 `test_blocks_of_one_matrix`。fulda 全套回归通过，memcheck 0 错误。
+也被拒绝。检查已删除，新测试 `test_blocks_of_one_matrix`。gpu-host 全套回归通过，memcheck 0 错误。

@@ -36,6 +36,48 @@ int main() {
     CHECK(sample_contract(t, &zero) == 0);
     CHECK(sample_contract(t, &tiny) == inf);
   }
+  { // the largest finite number has no finite neighbour above; its ulp is 2^971
+    const double a = std::numeric_limits<double>::max(), b = 1, zero = 0, below = std::nextafter(a, 0);
+    const SampleTruth t = sample_truth(&a, &b, 1, 4);
+    double ulp, elem;
+    sample_error(t, &a, &ulp, &elem);
+    CHECK(ulp == 0 && elem == 0 && sample_contract(t, &a) == 0 && sample_rms(t, &a) == 0);
+    sample_error(t, &below, &ulp, &elem);
+    CHECK(ulp == 1 && elem > 0 && std::fabs(sample_contract(t, &below) - 2. / 3) < 1e-9); // bound: 2^971 + 2^970
+    sample_error(t, &zero, &ulp, &elem);
+    CHECK(ulp > 1e15 && elem == 1 && sample_contract(t, &zero) > 1e15 && sample_rms(t, &zero) == 1);
+  }
+  { // AB beyond the range: Inf is the rounded value, everything else is wrong
+    const double a = std::numeric_limits<double>::max(), b = 2, nan = NAN, minus = -inf;
+    const SampleTruth t = sample_truth(&a, &b, 1, 4);
+    double ulp, elem;
+    sample_error(t, &inf, &ulp, &elem);
+    CHECK(ulp == 0 && elem == 0 && sample_contract(t, &inf) == 0 && sample_rms(t, &inf) == 0);
+    for (const double *c : {&nan, &minus}) {
+      sample_error(t, c, &ulp, &elem);
+      CHECK(ulp == inf && elem == inf && sample_contract(t, c) == inf && sample_rms(t, c) == inf);
+    }
+    sample_error(t, &a, &ulp, &elem);
+    CHECK(ulp > 1e15 && elem == 0.5 && sample_contract(t, &a) > 1e15);
+  }
+  { // an operand that is not finite: only the same kind of result is right
+    const double a = NAN, b = 1, one = 1;
+    const SampleTruth t = sample_truth(&a, &b, 1, 4);
+    double ulp, elem;
+    sample_error(t, &a, &ulp, &elem);
+    CHECK(ulp == 0 && elem == 0 && sample_contract(t, &a) == 0 && sample_rms(t, &a) == 0);
+    sample_error(t, &one, &ulp, &elem);
+    CHECK(ulp == inf && elem == inf && sample_contract(t, &one) == inf && sample_rms(t, &one) == inf);
+  }
+  { // every term 0: all four measures see a wrong result
+    const double a = 0, b = 5, one = 1;
+    const SampleTruth t = sample_truth(&a, &b, 1, 4);
+    double ulp, elem;
+    sample_error(t, &a, &ulp, &elem);
+    CHECK(ulp == 0 && elem == 0 && sample_rms(t, &a) == 0);
+    sample_error(t, &one, &ulp, &elem);
+    CHECK(ulp == inf && elem == inf && sample_rms(t, &one) == inf);
+  }
   { // strides: C = A^T B with m, n, k all different, integers, so C is exact
     const int64_t m = 5, n = 7, k = 11;
     std::vector<double> A(size_t(m * k)), B(size_t(k * n)), C(size_t(m * n));

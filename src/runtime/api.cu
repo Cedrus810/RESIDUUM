@@ -82,6 +82,13 @@ template <class F> residuum_status guarded(residuum_handle h, F &&f) {
     return fail(h, RESIDUUM_STATUS_EXECUTION_FAILED, "internal error");
   }
 }
+// First thing in every product: whatever happens to it, the state of the call before is gone.
+void begin(residuum_handle h) {
+  runtime::forget_call(h->rt);
+  h->called = true;
+  h->batched = false;
+  h->path = DgemmPath::None;
+}
 residuum_status on_device(residuum_handle h) {
   int device = -1;
   if (cudaGetDevice(&device))
@@ -178,6 +185,7 @@ residuum_status dgemm(residuum_handle h, residuum_op ta, residuum_op tb, int64_t
                       int64_t k, const double *alpha, runtime::Prepared *pa, const double *A,
                       int64_t lda, runtime::Prepared *pb, const double *B, int64_t ldb,
                       const double *beta, double *C, int64_t ldc) {
+  begin(h);
   if (auto s = on_device(h); s != RESIDUUM_STATUS_SUCCESS)
     return s;
   if (!valid(ta))
@@ -209,14 +217,11 @@ residuum_status dgemm(residuum_handle h, residuum_op ta, residuum_op tb, int64_t
   const int rc =
       runtime::dgemm(h->rt, h->stream, internal(h->contract), ta == RESIDUUM_OP_N ? 'N' : 'T',
                      tb == RESIDUUM_OP_N ? 'N' : 'T', m, n, k, av, A, lda, B, ldb, bv, C, ldc, o);
-  h->called = true;
-  h->batched = false;
   h->last = {m, n, k, transposed(ta), transposed(tb)};
   if (!rc) {
     h->path = runtime::last_call(h->rt).path;
     return RESIDUUM_STATUS_SUCCESS;
   }
-  h->path = DgemmPath::None;
   const blas::DgemmDiag &d = runtime::last_call(h->rt);
   if (M1Status(rc) == M1Status::InvalidValue && d.bad_arg) {
     static const char *const names[] = {
@@ -237,6 +242,7 @@ residuum_status dgemm(residuum_handle h, residuum_op ta, residuum_op tb, int64_t
 }
 residuum_status zgemm(residuum_handle h, residuum_op ta, residuum_op tb, const double *alpha,
                       const double *beta, runtime::ComplexArgs x) {
+  begin(h);
   if (auto s = on_device(h); s != RESIDUUM_STATUS_SUCCESS)
     return s;
   if (!valid(ta))
@@ -255,7 +261,7 @@ residuum_status zgemm(residuum_handle h, residuum_op ta, residuum_op tb, const d
   x.transb = "NTC"[tb];
   const int rc = runtime::zgemm(h->rt, h->stream, internal(h->contract), x,
                                 h->contract.allow_native_fallback != 0);
-  h->called = h->batched = true;
+  h->batched = true;
   const blas::DgemmDiag &d = runtime::last_call(h->rt);
   h->path = rc ? DgemmPath::None : d.path;
   if (M1Status(rc) == M1Status::InvalidValue && d.bad_arg)
@@ -271,6 +277,7 @@ residuum_status zgemm(residuum_handle h, residuum_op ta, residuum_op tb, const d
 residuum_status dgemm_batched(residuum_handle h, residuum_op ta, residuum_op tb,
                               const double *alpha, const double *beta, blas::BatchedArgs x,
                               const int (&position)[16]) {
+  begin(h);
   if (auto s = on_device(h); s != RESIDUUM_STATUS_SUCCESS)
     return s;
   if (!valid(ta))
@@ -289,7 +296,7 @@ residuum_status dgemm_batched(residuum_handle h, residuum_op ta, residuum_op tb,
   x.transb = tb == RESIDUUM_OP_N ? 'N' : 'T';
   const int rc = runtime::dgemm_batched(h->rt, h->stream, internal(h->contract), x,
                                         h->contract.allow_native_fallback != 0);
-  h->called = h->batched = true;
+  h->batched = true;
   const blas::DgemmDiag &d = runtime::last_call(h->rt);
   h->path = rc ? DgemmPath::None : d.path;
   if (M1Status(rc) == M1Status::InvalidValue && d.bad_arg)
@@ -392,7 +399,7 @@ residuum_status residuum_set_contract(residuum_handle h, const residuum_contract
     if (!read_struct(c, &x))
       return bad(h, "struct_size is not set, or a field unknown to this version is used");
     auto tolerance = [](double t) { return std::isfinite(t) && t >= 0; };
-    if (x.accuracy < RESIDUUM_ACCURACY_NATIVE_COMPAT || x.accuracy > RESIDUUM_ACCURACY_FAST_FP64)
+    if (x.accuracy < RESIDUUM_ACCURACY_NATIVE_COMPAT || x.accuracy > RESIDUUM_ACCURACY_NATIVE_LEVEL)
       return bad(h, "unknown accuracy");
     if (x.accuracy == RESIDUUM_ACCURACY_BOUNDED && (!tolerance(x.atol) || !tolerance(x.rtol)))
       return bad(h, "atol and rtol must be finite and not negative");
@@ -488,7 +495,9 @@ residuum_status residuum_get_diagnostics(residuum_handle h, residuum_diagnostics
     x.path = path_of(h->path);
     x.fallback_reason = reason_of(d.plan, h->path);
     x.contract_proved = h->path != DgemmPath::None && d.proved;
+    x.contract_estimated = h->path != DgemmPath::None && d.estimated;
     x.workspace_bytes = d.workspace_bytes;
+    x.statistics_bytes = d.head_bytes;
     x.scan_ms = ms(Stage::Scan);
     x.sync_ms = ms(Stage::Sync);
     x.bound_ms = ms(Stage::Product);
@@ -526,6 +535,10 @@ residuum_status residuum_get_plan(residuum_handle h, residuum_plan *out) {
          h->path != DgemmPath::Fixed) ||
         runtime::plan_info(h->rt, &p))
       return bad(h, "the last call failed, was a batch or complex, or needed no plan");
+    if (p.pairwise || p.scaled_k)
+      return fail(h, RESIDUUM_STATUS_NOT_SUPPORTED,
+                  "the plan proves or repairs single elements, or cuts K into panels with scales of "
+                  "their own: that depends on the data and cannot be repeated without waiting");
     *out = new residuum_plan_object{p, h->last};
     return RESIDUUM_STATUS_SUCCESS;
   });

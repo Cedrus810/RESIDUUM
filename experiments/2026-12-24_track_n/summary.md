@@ -1,8 +1,8 @@
-# Track N 第一份剖面：拦截之外的时间是什么（2026-12-24，fulda RTX 5090）
+# Track N 第一份剖面：拦截之外的时间是什么（2026-12-24，gpu-host RTX 5090）
 
 起因：真正值得研究的是剩下的 7.38 秒。其中究竟有多少是尚未加速的 FP64 计算，目前还不知道。
 
-16 H2O，def2-TZVPP，拦截器打开，`nsys -t cuda`，取第二遍（SCF 5.46 s + MP2 3.63 s = 9.09 s；录制没有拖慢程序）。`prof.sh`、`ana.py`、`ana2.py`；原始文件在 fulda 的 `raw/`（71 MB）。
+16 H2O，def2-TZVPP，拦截器打开，`nsys -t cuda`，取第二遍（SCF 5.46 s + MP2 3.63 s = 9.09 s；录制没有拖慢程序）。`prof.sh`、`ana.py`、`ana2.py`；原始文件在 gpu-host 的 `raw/`（71 MB）。
 
 | 内容 | SCF | MP2 | 合计 s | 占比 |
 |---|---|---|---|---|
@@ -50,7 +50,7 @@
 
 ## 4. 积分内核的硬件计数器（ncu，每个内核只有最长的一次调用）
 
-`ncu.sh`（要 root，用户跑），`ncu_table.py`、`ncu_load.py`、`ncu_mix.py`；原始数据在 fulda 的 `raw/ncu/`。
+`ncu.sh`（要 root，用户跑），`ncu_table.py`、`ncu_load.py`、`ncu_mix.py`；原始数据在 gpu-host 的 `raw/ncu/`。
 
 | 内核 | ms | SM 活动时间，平均 | FP64 忙，占 SM 活动时间 | FP64 忙，占整块 GPU 时间 | FP64 占执行的指令 |
 |---|---|---|---|---|---|
@@ -108,13 +108,13 @@ SCF 比改前再快 **1.89 s**（对 native 快 32%；第 3 节那次 native 是
 
 **这个库是坏的，见第 9 节；现在用的库看 [任务切分](../2026-12-25_balance/summary.md)。**
 
-- 位置：fulda 本地盘 `/path/to/gpu4pyscf_df64`（`v1.8.1` `5b284c2`，其余 `.so` 与 `deps` 软链自 `pyscf-env`，不改动共享环境）。
+- 位置：gpu-host 本地盘 `/path/to/gpu4pyscf_df64`（`v1.8.1` `5b284c2`，其余 `.so` 与 `deps` 软链自 `pyscf-env`，不改动共享环境）。
 - 改动：`gpu4pyscf/lib/gvhf-rys/df64_rys.cuh`（Boys $F_0/F_1$）、`rys_roots.cu`（`#ifdef RESIDUUM_USE_DF64` 下切 `df64` Clenshaw 递推与 Boys）、`rys_contract_jk_ip1.cu`（`rys_ejk_ip1_kernel` 最内层收缩循环切 `df64`）。
 - 产物：`gpu4pyscf/lib/libgvhf_rys_base.so` 与 `gpu4pyscf/lib/libgvhf_rys_df64.so`（仅 `sm_120`，构建脚本 `build_rys.sh`）。
 - SM120 资源与 SASS 对比：
   - `rys_ejk_ip1_kernel`：FP64 SASS 指令 **1048 → 443（−58%）**，144 → 165 寄存器，**0 stack**。
   - `rys_k_0000`：80–81 → **76–78** 寄存器，0 stack；`rys_k_1000`：94–104 → **96** 寄存器，0 stack。
-- （已测，见第 9 节）单进程 A/B 脚本 `bench_ab.py` 已就绪（`PYTHONPATH=/path/to/gpu4pyscf_df64 python3 bench_ab.py 16 def2-tzvpp`），因 fulda 上 NFS 挂载的 `pyscf-env` 卡死在 `rpc_wait_bit_killable` 暂未跑完，等 NFS 恢复或本地盘环境就绪后直接运行。
+- （已测，见第 9 节）单进程 A/B 脚本 `bench_ab.py` 已就绪（`PYTHONPATH=/path/to/gpu4pyscf_df64 python3 bench_ab.py 16 def2-tzvpp`），因 gpu-host 上 NFS 挂载的 `pyscf-env` 卡死在 `rpc_wait_bit_killable` 暂未跑完，等 NFS 恢复或本地盘环境就绪后直接运行。
 
 ## 9. 端到端结果，以及一个设备链接 bug（2026-12-24 夜）
 
@@ -134,4 +134,4 @@ B3LYP 直接积分，16 H2O，def2-TZVPP，RTX 5090，不开拦截器，张量�
 - `residuum_boys01_df64…$9` 本该是 0.1，读到 1.0；`$10` 本该是 1/3，读到 1/14。于是 3e-7 < T < 1e-4 的 `(ss|ss)`、`(ps|ss)` 全错。单个 `.cu` 的微基准碰不到。
 - 修法：`df64.cuh`（`exp`）、`df64_rys.cuh`、`rys_roots.cu` 里改成 `const df64`，变成立即数。修后水二聚体 J/K 误差 7.9e-13，与基线相同。
 - `libgvhf_rys_df64.so`（18:59）是坏的，不要用。当时改用 `libgvhf_rys_df64_all.so`（之后又有更快的，见 [STATUS](../../docs/STATUS.md)），构建脚本 `build_rys_df64.sh all`，每次全部重编（原 `build_rys.sh` 不跟踪头文件，也没有 `RESIDUUM_USE_DF64`）。
-- fulda 上运行要加 `LD_LIBRARY_PATH=/path/to/gpu4pyscf_wheel/x/gpu4pyscf_cuda13x.libs`，否则软链的库找不到 `libgomp`。`pyscf-env` 所在的 NFS 不是卡死，是很慢，导入要 4–9 分钟。
+- gpu-host 上运行要加 `LD_LIBRARY_PATH=/path/to/gpu4pyscf_wheel/x/gpu4pyscf_cuda13x.libs`，否则软链的库找不到 `libgomp`。`pyscf-env` 所在的 NFS 不是卡死，是很慢，导入要 4–9 分钟。

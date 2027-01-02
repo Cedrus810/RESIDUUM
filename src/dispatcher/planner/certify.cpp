@@ -25,6 +25,19 @@ static bool plan_sound(const KernelPlan &p, const ProblemDesc &d, const Contract
   const basis::Table *t = find_basis(p.basis_s);
   if (!t)
     return false;
+  if (p.cs_scaling) {
+    if (c.accuracy != Accuracy::NativeLevel || p.outliers || p.prepared || p.pairwise ||
+        p.variant != 0 || !(cs_radius(p.basis_s, d.k) > 1.0))
+      return false;
+    for (int l = 0; l < t->s; ++l) {
+      const int safe = int(t->safe_k[l]) / p.tile_k * p.tile_k;
+      if (p.chunk[l] < 1 || p.chunk[l] > safe || p.chunk[l] % p.tile_k)
+        return false;
+    }
+    blas::GemmLayout w;
+    return plan_layout(p, d, &w) && p.workspace_bytes >= uint64_t(w.bytes) &&
+           (!c.workspace_limit || p.workspace_bytes <= c.workspace_limit);
+  }
   uint32_t u[4]{}, v[4]{};
   u[ub / 32] = 1u << (ub % 32);
   v[vb / 32] = 1u << (vb % 32);
@@ -48,7 +61,18 @@ bool plan_certify_static(const KernelPlan &p, const ProblemDesc &d, const Contra
 bool plan_certify(const KernelPlan &p, const ProblemDesc &d, const Contract &c,
                   const ProblemStats &st) {
   if (st.a.nonfinite || st.b.nonfinite || p.outliers != st.split.outliers ||
-      p.windows != st.product.windows || sum_length(st, d.k, p.qa, p.qb) > p.sum_length)
+      p.windows != st.product.windows)
+    return false;
+  if (p.cs_scaling) {
+    if (!plan_sound(p, d, c, p.qa, p.qb))
+      return false;
+    if (!st.a.nonzero || !st.b.nonzero)
+      return true;
+    const ErrorSample &e = st.sample;
+    return e.cs_valid && e.pairs && !e.unresolved &&
+           double(e.cs_a[p.basis_s]) + double(e.cs_b[p.basis_s]) <= 1.0;
+  }
+  if (sum_length(st, d.k, p.qa, p.qb) > p.sum_length)
     return false;
   // |X| <= 2^min(q, need_bits): 2^q by L2, and an exact vector is
   // |x| / 2^lsb < 2^need_bits. With a split the scale is not raised to the lowest

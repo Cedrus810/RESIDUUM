@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# fulda, repo root. Steps in order: build | test | bench | app.
+# gpu-host, repo root. Steps in order: build | test | bench | app.
 # build: CPU only. test: may share the GPU. bench: waits for a quiet GPU by itself.
 # app: needs the GPU alone.
 set -o pipefail

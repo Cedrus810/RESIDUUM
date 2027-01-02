@@ -1,0 +1,46 @@
+ptxas info    : 0 bytes gmem
+ptxas info    : Compiling entry function '_ZN7hartley8backwardINS_5ShapeILi96ELi40EEELb1EEEvPKfPfii' for 'sm_120'
+ptxas info    : Function properties for _ZN7hartley8backwardINS_5ShapeILi96ELi40EEELb1EEEvPKfPfii
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 40 registers, used 1 barriers, 12288 bytes smem
+ptxas info    : Compile time = 22.927 ms
+ptxas info    : Compiling entry function '_ZN7hartley6middleINS_5ShapeILi96ELi40EEELb1EEEvPKfPfS4_' for 'sm_120'
+ptxas info    : Function properties for _ZN7hartley6middleINS_5ShapeILi96ELi40EEELb1EEEvPKfPfS4_
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 40 registers, used 1 barriers, 12672 bytes smem
+ptxas info    : Compile time = 48.408 ms
+ptxas info    : Compiling entry function '_ZN7hartley7forwardINS_5ShapeILi96ELi40EEELb1EEEvPKfPfii' for 'sm_120'
+ptxas info    : Function properties for _ZN7hartley7forwardINS_5ShapeILi96ELi40EEELb1EEEvPKfPfii
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 40 registers, used 1 barriers, 12288 bytes smem
+ptxas info    : Compile time = 20.397 ms
+ptxas info    : Compiling entry function '_ZN7hartley8backwardINS_5ShapeILi96ELi40EEELb0EEEvPKfPfii' for 'sm_120'
+ptxas info    : Function properties for _ZN7hartley8backwardINS_5ShapeILi96ELi40EEELb0EEEvPKfPfii
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 40 registers, used 1 barriers, 12288 bytes smem
+ptxas info    : Compile time = 35.012 ms
+ptxas info    : Compiling entry function '_ZN7hartley6middleINS_5ShapeILi96ELi40EEELb0EEEvPKfPfS4_' for 'sm_120'
+ptxas info    : Function properties for _ZN7hartley6middleINS_5ShapeILi96ELi40EEELb0EEEvPKfPfS4_
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 56 registers, used 1 barriers, 12672 bytes smem
+ptxas info    : Compile time = 87.746 ms
+ptxas info    : Compiling entry function '_ZN7hartley7forwardINS_5ShapeILi96ELi40EEELb0EEEvPKfPfii' for 'sm_120'
+ptxas info    : Function properties for _ZN7hartley7forwardINS_5ShapeILi96ELi40EEELb0EEEvPKfPfii
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 40 registers, used 1 barriers, 12288 bytes smem
+ptxas info    : Compile time = 32.731 ms
+ptxas info    : Compiling entry function '_Z5scaleIdEvPT_PKS0_i' for 'sm_120'
+ptxas info    : Function properties for _Z5scaleIdEvPT_PKS0_i
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 16 registers, used 0 barriers
+ptxas info    : Compile time = 1.006 ms
+ptxas info    : Compiling entry function '_Z5scaleIfEvPT_PKS0_i' for 'sm_120'
+ptxas info    : Function properties for _Z5scaleIfEvPT_PKS0_i
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 16 registers, used 0 barriers
+ptxas info    : Compile time = 1.019 ms
+ptxas info    : Compiling entry function '_Z12scaleComplexP6float2PKfi' for 'sm_120'
+ptxas info    : Function properties for _Z12scaleComplexP6float2PKfi
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 16 registers, used 0 barriers
+ptxas info    : Compile time = 0.899 ms

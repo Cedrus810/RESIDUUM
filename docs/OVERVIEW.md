@@ -34,7 +34,7 @@ x = hi + lo，lo 接住 hi 放不下的部分。加法用 TwoSum，乘法用带 
 
 ## 2. 精度
 
-**矩阵乘有契约。** 令 $P=\mathrm{op}(A)\mathrm{op}(B)$，$S=|\mathrm{op}(A)|\,|\mathrm{op}(B)|$，默认契约下通过证明的计划，在未上溢时满足
+**矩阵乘有契约。** 令 $P=\mathrm{op}(A)\mathrm{op}(B)$，$S=|\mathrm{op}(A)|\,|\mathrm{op}(B)|$，`NativeCompat` 契约下通过证明的计划，在未上溢时满足
 
 $$
 |T_{ij}-P_{ij}|\le 2^{-53}S_{ij}+\tfrac12\mathrm{ulp}(T_{ij}).
@@ -50,12 +50,18 @@ $$
 
 ## 3. 方法本身的速度
 
-- **矩阵乘**：有效吞吐 13–36 TFLOP/s（2048³–8192³，四种数据分布），原生是 1.5–1.7；比 cuBLAS 13.8.0 的 FP64 模拟快 14%–121%。数据见 [README](../README.md) 和[记录](../experiments/2026-12-23_opt_protocol/summary.md)。
+- **矩阵乘**：误差不比原生大时，DGEMM 有效吞吐 18–41 TFLOP/s（2048³–8192³，四种数据分布），原生是 1.5–1.7；比 cuBLAS 13.8.0 的 FP64 模拟快 40%–130%（[记录](../experiments/2026-12-28_two_fights/summary.md)）。误差有证明的 `NativeCompat` 契约下是 13–36 TFLOP/s，快 14%–121%（[记录](../experiments/2026-12-23_opt_protocol/summary.md)）。
 - **`df64`**：微基准上，乘加 2.9–3.5 倍，除法 9.2 倍，平方根 8.0 倍，指数 5.7 倍，都是对原生 FP64。见[记录](../experiments/2026-12-24_track_n/summary.md)第 6、7 节。
 
-![RTX 5090 上实数与复数矩阵乘吞吐量](figures/gemm.png)
+![RTX 5090 上 DGEMM 吞吐量：上排误差不比原生大，下排两边都用 15 个模数](figures/gemm.png)
 
-[矩阵乘 PDF](figures/gemm.pdf) · [SVG](figures/gemm.svg) · [实数数据](../experiments/2026-12-23_opt_protocol/raw/dgemm/table.md) · [复数数据](../experiments/2026-12-23_opt_protocol/raw/zgemm/table_z.md)
+[PDF](figures/gemm.pdf) · [SVG](figures/gemm.svg) · [数据](../experiments/2026-12-28_two_fights/raw/table.md)。空心点表示 16384 个抽样元素的最大误差超过原生 FP64。
+
+`NativeCompat` 契约下的实数和复数：
+
+![NativeCompat 契约下实数与复数矩阵乘吞吐量](figures/gemm_proved.png)
+
+[矩阵乘 PDF](figures/gemm_proved.pdf) · [SVG](figures/gemm_proved.svg) · [实数数据](../experiments/2026-12-23_opt_protocol/raw/dgemm/table.md) · [复数数据](../experiments/2026-12-23_opt_protocol/raw/zgemm/table_z.md)
 
 点为合并计时中位数换算的有效吞吐量，细竖线对应 p10–p90，部分被标记遮住。每个 N 的点略作横向错开。空心点表示抽样误差超过本项目的契约阈值，实心点仅说明抽样通过。GEMMul8 按事后满足阈值的最快配置绘制，复数 φ = 4 前两个规模没有合格配置。原生 cuBLAS 作为性能参照。实数和复数分别按 2N³ 和 8N³ 计数。
 

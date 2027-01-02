@@ -1,6 +1,6 @@
 # 批处理 modgemm 诊断 · 2026-12-18
 
-**平台：** fulda RTX 5090，驱动 620.70.10，CUDA 13.4（nvcc 13.4.92），`-O3 -arch=sm_120`。
+**平台：** gpu-host RTX 5090，驱动 620.70.10，CUDA 13.4（nvcc 13.4.92），`-O3 -arch=sm_120`。
 **代码：** [bench_batched_diag.cu](../../benchmarks/gemm/bench_batched_diag.cu)；`dgemm_m1` 新增 `M1Plan::launch`（0 = 3D 网格批处理，默认；1 = 每模一次 `modgemm_tn`）。
 **原始日志：** [bench_batched_diag.log](raw/bench_batched_diag.log) · [env.log](raw/env.log) · [build.log](raw/build.log)（空 = 无警告）。
 

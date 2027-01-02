@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Builds libgvhf_rys_df64_k2.so on fulda: the "all" library with the K kernels made by gen_rys_k_df64.py.
+# Builds libgvhf_rys_df64_k2.so on gpu-host: the "all" library with the K kernels made by gen_rys_k_df64.py.
 # Needs build_rys_df64.sh all (experiments/2026-12-24_track_n) to have run.
 set -eo pipefail
 HERE=$(cd "$(dirname "$0")" && pwd); G=/path/to/gpu4pyscf_df64; NVCC=/usr/local/cuda-13.4/bin/nvcc

@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# fulda: check.sh link: the class-by-class checks of K, gradient and J with this directory's kernels (CPU only).
+# gpu-host: check.sh link: the class-by-class checks of K, gradient and J with this directory's kernels (CPU only).
 #        check.sh run: compares them with upstream's kernels in double (GPU).
 # With native as the second argument: upstream's kernels with smaller tasks.
 set -eo pipefail

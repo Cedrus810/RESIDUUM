@@ -1,6 +1,6 @@
 # M2 Task 21 · C 接口与动态库 · 2026-12-22
 
-构建 [build.sh](build.sh)，测试在 fulda RTX 5090（驱动 620.70.10，nvcc 13.4.92）。
+构建 [build.sh](build.sh)，测试在 gpu-host RTX 5090（驱动 620.70.10，nvcc 13.4.92）。
 
 ## 1. 交付
 

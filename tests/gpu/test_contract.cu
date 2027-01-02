@@ -164,18 +164,81 @@ static void check_exact(const std::vector<double> &a, const std::vector<double> 
         (std::signbit(x) != std::signbit(y) ? neg : pos).add(x, y);
       }
       const double t = std::bit_cast<double>(T[size_t(i + j * m)]);
-      if (!std::isfinite(t))
-        continue; // rounded beyond the range: test_matrix
+      if (!std::isfinite(t)) { // only where AB, give or take the bound, rounds beyond the range
+        const __float128 sum = pos.value() + neg.value(), T128 = pos.value() - neg.value(),
+                         edge = __float128(0x1p1023) * 2 - 0x1p970;
+        REQUIRE(!std::isnan(t) && (t > 0 ? T128 : -T128) + sum * 0x1p-53 * (1 + __float128(0x1p-50)) >= edge);
+        continue;
+      }
       const __float128 half = __float128(std::nextafter(std::fabs(t), INFINITY) - std::fabs(t)) / 2;
       REQUIRE(ExactAcc::error(pos, neg, t) <=
               ((pos.value() + neg.value()) * 0x1p-53 + half) * (1 + __float128(0x1p-100)));
     }
 }
 
+// The device sample against a binary64 evaluation of its definition.
+static void test_sample(bool small) {
+  const int shapes[][3] = {{1, 1, 2}, {5, 200, 64}, {128, 129, 130}, {700, 300, 333}};
+  int checked = 0;
+  for (auto &sh : shapes)
+    for (double phi : {0., 2., 4.})
+      for (int op = 0; op < (small ? 1 : 4); ++op) {
+        const int m = sh[0], n = sh[1], k = sh[2], ta = op & 1, tb = op >> 1;
+        std::mt19937_64 rng(uint64_t(97 + m + op));
+        std::normal_distribution<double> g;
+        HostMat A(ta ? k : m, ta ? m : k, (ta ? k : m) + 1, kCanary), B(tb ? n : k, tb ? k : n, (tb ? n : k) + 3, kCanary);
+        for (HostMat *x : {&A, &B})
+          for (int j = 0; j < x->cols; ++j)
+            for (int i = 0; i < x->rows; ++i)
+              x->set(i, j, g(rng) * std::exp(phi * g(rng)));
+        DevBuf dA(A.bits, 1), dB(B.bits, 1);
+        std::vector<VecNorm> na, nb;
+        side_stats_host(ta, A.rows, A.cols, A.bits.data(), A.ld, &na);
+        side_stats_host(!tb, B.rows, B.cols, B.bits.data(), B.ld, &nb);
+        VecNorm *norms;
+        ErrorSample *out, got;
+        void *scratch;
+        CUDA_OK(cudaMalloc(&norms, (na.size() + nb.size()) * sizeof(VecNorm)));
+        CUDA_OK(cudaMalloc(&out, sizeof got));
+        CUDA_OK(cudaMalloc(&scratch, size_t(error_sample_bytes(m, n, k))));
+        CUDA_OK(cudaMemcpy(norms, na.data(), na.size() * sizeof(VecNorm), cudaMemcpyHostToDevice));
+        CUDA_OK(cudaMemcpy(norms + na.size(), nb.data(), nb.size() * sizeof(VecNorm), cudaMemcpyHostToDevice));
+        CUDA_OK(cudaMemset(out, 0, sizeof got));
+        REQUIRE(!scan_error_sample(nullptr, ta, tb, m, n, k, dA.ptr, A.ld, dB.ptr, B.ld, norms, norms + na.size(), scratch, out));
+        CUDA_OK(cudaMemcpy(&got, out, sizeof got, cudaMemcpyDeviceToHost));
+        cudaFree(norms), cudaFree(out), cudaFree(scratch);
+        const int rows = std::min(m, kSamples), cols = std::min(n, kSamples);
+        double a = 0, b = 0;
+        int64_t last = -1;
+        for (int v = 0; v < rows; ++v) { // distinct, ascending, in range
+          REQUIRE(sample_vector(m, v) > last && sample_vector(m, v) < m);
+          last = sample_vector(m, v);
+        }
+        for (int v = 0; v < rows; ++v)
+          for (int w = 0; w < cols; ++w) {
+            const int64_t i = sample_vector(m, v), j = sample_vector(n, w);
+            double t2 = 0, a2 = 0, b2 = 0;
+            for (int h = 0; h < k; ++h) {
+              const double x = std::ldexp(std::fabs(ta ? A.get(h, i) : A.get(i, h)), -na[size_t(i)].emax),
+                           y = std::ldexp(std::fabs(tb ? B.get(j, h) : B.get(h, j)), -nb[size_t(j)].emax);
+              t2 += x * y * x * y, a2 += x * x, b2 += y * y;
+            }
+            a = std::max(a, b2 / (k * t2)), b = std::max(b, a2 / (k * t2));
+          }
+        auto close = [](double x, double y) { return std::fabs(x - y) <= 1e-3 * y; }; // K <= 333 FP32 sums
+        REQUIRE(got.pairs == uint32_t(rows * cols) && !got.unresolved);
+        REQUIRE(close(got.noise_a, a) && close(got.noise_b, b));
+        ++checked;
+      }
+  printf("PASS error sample == host definition: %d problems\n", checked);
+}
+
 static const Contract kContracts[] = {{Accuracy::NativeCompat},
                                       {Accuracy::FastFp64},
                                       {Accuracy::Bounded, 0, 1e-12},
-                                      {Accuracy::Bounded, 1e-9, 0}};
+                                      {Accuracy::Bounded, 1e-9, 0},
+                                      {Accuracy::NativeLevel},
+                                      {Accuracy::FixedModuli, 0, 0, 0, false, 15}};
 
 static void test_driver(bool small) {
   const int shapes[][3] = {{1, 1, 2}, {33, 65, 64}, {129, 64, 130}, {64, 129, 258}};
@@ -183,7 +246,7 @@ static void test_driver(bool small) {
   const double ab[][2] = {{1, 0}, {0.3, -1.7}};
   int ok[4]{}, rejected = 0, split = 0, pairwise = 0, by_blocks = 0;
   long long repaired = 0;
-  int by_s[basis::kMaxModuli + 1]{};
+  int by_s[basis::kMaxModuli + 1]{}, by_sample = 0;
   M1Workspace ws; // reused across bases, shapes and variants
   PlanCache cache;
   std::mt19937_64 rng(1812);
@@ -230,8 +293,12 @@ static void test_driver(bool small) {
           }
           REQUIRE(kp.scheme == Scheme::ModularCRT && kp.variant == variant);
           REQUIRE(diag.stages.workspace_bytes == kp.workspace_bytes);
-          REQUIRE(plan_certify(kp, {m, n, k, op_is_t(op[0]), op_is_t(op[1])}, c,
-                               diag.stats));
+          const ProblemDesc desc{m, n, k, op_is_t(op[0]), op_is_t(op[1])};
+          const bool fixed_cs = c.accuracy == Accuracy::FixedModuli && path != 1 && path != 3;
+          const bool level = c.accuracy == Accuracy::NativeLevel && plan_certify(kp, desc, c, diag.stats);
+          REQUIRE(fixed_cs || level || plan_certify(kp, desc, proved(c), diag.stats)); // the sample, or the proof
+          REQUIRE(c.accuracy != Accuracy::FixedModuli || kp.basis_s == 15);
+          by_sample += level;
           if (kp.pairwise) { // has its own proof: T exactly, then the epilogue of T
             DevBuf dT(std::vector<uint64_t>(size_t(m) * size_t(n)), 1);
             REQUIRE(!dgemm(nullptr, plan, op[0], op[1], m, n, k, 1, dA.ptr, A.ld, dB.ptr, B.ld, 0,
@@ -269,6 +336,15 @@ static void test_driver(bool small) {
           }
           REQUIRE(kp.strassen == (path == 2) &&
                   kp.block_k == (path == 3 ? std::min(k, 128) : k));
+          if (fixed_cs || kp.cs_scaling) {
+            const auto got = dC.read();
+            for (int j = 0; j < n; ++j)
+              for (int i = 0; i < m; ++i)
+                REQUIRE(arith::classify(got[size_t(i + j * C.ld)]) != arith::FpClass::NaN);
+            ++ok[path];
+            ++by_s[kp.basis_s];
+            continue;
+          }
           DgemmPlan fixed{M1Variant::V0, kp.basis_s, kp.qa, kp.qb};
           compare_c(dC.read(),
                     expected_c(fixed, op[0], op[1], m, n, k, sc[0], A, B, sc[1],
@@ -278,7 +354,8 @@ static void test_driver(bool small) {
           ++by_s[kp.basis_s];
         }
       }
-  REQUIRE(small || (pairwise > 0 && repaired > 0));
+  REQUIRE(small || (pairwise > 0 && repaired > 0 && by_sample > 0));
+  printf("PASS native level: %d plans from the sample\n", by_sample);
   printf("PASS proof by element: %d calls within the exact bound, %lld elements repaired, %d also in "
          "blocks\n", pairwise, repaired, by_blocks);
   printf("PASS contract mode bit-identical to the CPU reference: %d V0, %d V1, %d Strassen, %d K panels; "
@@ -660,6 +737,7 @@ int main(int argc, char **argv) {
     sm120::tma::forced_rows = rows;
     test_product(mem);
   }
+  test_sample(mem);
   test_driver(mem);
   test_split(mem);
   test_repair(mem);

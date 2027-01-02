@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Build the M2 Task 16/17 GPU tests on fulda (run from the synced repo root).
+# Build the M2 Task 16/17 GPU tests on gpu-host (run from the synced repo root).
 # Usage: bash experiments/2026-12-21_m2_task16_17/build.sh OUT_DIR
 set -eo pipefail
 OUT=${1:?out dir}

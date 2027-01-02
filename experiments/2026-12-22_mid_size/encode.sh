@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# fulda, repo root, GPU free: the new encoders and the column scan. Two calls, each about a
+# gpu-host, repo root, GPU free: the new encoders and the column scan. Two calls, each about a
 # minute: encode.sh time | test. Baseline: build_rows. Stops nothing, only records who else ran.
 set -o pipefail
 C=/usr/local/cuda-13.4 O=build_enc L=logs_enc; export LD_LIBRARY_PATH=$C/lib64; mkdir -p $L

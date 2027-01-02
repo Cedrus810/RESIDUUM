@@ -156,7 +156,8 @@ void merge(ProductStats &a, const ProductStats &b) {
   a.zero_pairs += b.zero_pairs;
 }
 
-M1Status run(Batch &q, const Contract &c, NativeBlas *native, const Tuning *tuning) {
+M1Status run(Batch &q, const Contract &asked, NativeBlas *native, const Tuning *tuning) {
+  const Contract c = proved(asked);
   const BatchedArgs &x = q.x;
   cudaStream_t s = q.s;
   KernelPlan kp{};
@@ -207,6 +208,7 @@ M1Status run(Batch &q, const Contract &c, NativeBlas *native, const Tuning *tuni
   // Phase 1: statistics of every member, one plan.
   const size_t stats_bytes = size_t(align(parts * int64_t(sizeof(ProblemStats))));
   const size_t norm_bytes = size_t(x.batch) * size_t(x.m + x.n) * sizeof(VecNorm);
+  q.d.head_bytes = stats_bytes + norm_bytes;
   if (q.ws.ensure_head(stats_bytes + norm_bytes))
     return M1Status::AllocFailed;
   auto *d_stats = static_cast<ProblemStats *>(q.ws.head);

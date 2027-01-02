@@ -1,6 +1,6 @@
 # C0 修订版 · 正确性与测量准备
 
-2026-12-16 fulda，RTX 5090，CUDA 13.4.92，sm_120a。[自检记录](../../experiments/2026-12-16_c0_check_fulda_193016/run.log) 35 组常数、随机与控制用例通过，memcheck 再跑 35 组，0 errors。22 个模式的[指令检查](../../experiments/2026-12-16_c0_check_fulda_193016/admission.json) 允许 21 个，INT4 数值通过但编译成 CALL，不能报原生吞吐。[原始 SASS](../../experiments/OMITTED.md) 可复审。本轮只运行 --check，尚无稳态、带宽、重叠效率或 C2 排序结果。
+2026-12-16 gpu-host，RTX 5090，CUDA 13.4.92，sm_120a。[自检记录](../../experiments/2026-12-16_c0_check_fulda_193016/run.log) 35 组常数、随机与控制用例通过，memcheck 再跑 35 组，0 errors。22 个模式的[指令检查](../../experiments/2026-12-16_c0_check_fulda_193016/admission.json) 允许 21 个，INT4 数值通过但编译成 CALL，不能报原生吞吐。[原始 SASS](../../experiments/OMITTED.md) 可复审。本轮只运行 --check，尚无稳态、带宽、重叠效率或 C2 排序结果。
 
 ## 对照审阅记录
 
@@ -18,4 +18,4 @@
 
 - 本机离线执行 `python3 -B benchmarks/micro/test_measure.py`。七项测试含合成 worker 的标定、双流比例、warp 记录、统计、稳态、拒绝条件、SASS 与续跑。
 - 正确性命令为 `bash benchmarks/micro/run_micro.sh --check`。本次含编译 65 秒。该模式小网格执行，不产出吞吐。
-- 正式试测另按 E3 确认。候选命令为 `bash benchmarks/micro/run_micro.sh --measure experiments/<日期>_c0_fulda`，替换日期后运行。fulda 独占 5090，设备数组峰值约 400 MiB 外加上下文，建议预留 1 GiB。当前 35 组中 INT4 两组跳过。按每组 5–30 秒稳态窗口、标定和 20 次采样、编译与 NFS 开销预估 6–22 分钟。可按已完成行续跑。正式协议须结合试测抖动复核。尚未获准运行。
+- 正式试测另按 E3 确认。候选命令为 `bash benchmarks/micro/run_micro.sh --measure experiments/<日期>_c0_fulda`，替换日期后运行。gpu-host 独占 5090，设备数组峰值约 400 MiB 外加上下文，建议预留 1 GiB。当前 35 组中 INT4 两组跳过。按每组 5–30 秒稳态窗口、标定和 20 次采样、编译与 NFS 开销预估 6–22 分钟。可按已完成行续跑。正式协议须结合试测抖动复核。尚未获准运行。

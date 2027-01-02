@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# fulda, repo root: build, the rest of the re-timing (old build), tests, comparison. Each step
+# gpu-host, repo root: build, the rest of the re-timing (old build), tests, comparison. Each step
 # resumes. Stops at the first failure. To stop by hand: kill this script first, then its children.
 R=experiments/2026-12-23_checklist/run.sh
 say() { echo "$(date '+%F %T') $*"; }

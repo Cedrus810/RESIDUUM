@@ -1,6 +1,6 @@
 # M1 Task 9 · SM120 GPU `scan_matrix` + `encode_matrix` 实机验证 · 2026-12-18
 
-**平台：** `fulda` RTX 5090（SM120），CUDA 13.4（`-std=c++20 -O3 -gencode=arch=compute_120a,code=sm_120a -ftz=false -prec-div=true -prec-sqrt=true -fmad=false -Xptxas=-v`）。
+**平台：** `gpu-host` RTX 5090（SM120），CUDA 13.4（`-std=c++20 -O3 -gencode=arch=compute_120a,code=sm_120a -ftz=false -prec-div=true -prec-sqrt=true -fmad=false -Xptxas=-v`）。
 
 **交付文件：**
 - `src/kernels/sm120/encode/encode.h`

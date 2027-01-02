@@ -1,4 +1,4 @@
-# M2 Task 19 剩余部分 · 运行时 · fulda RTX 5090 · 2026-12-22
+# M2 Task 19 剩余部分 · 运行时 · gpu-host RTX 5090 · 2026-12-22
 
 接着 [SyncPlan 部分](../2026-12-22_m2_task19_sync/summary.md)。驱动 620.70.10，nvcc 13.4.92，cuBLAS 13.8.0。[build.sh](build.sh)、[verify.sh](verify.sh)。
 

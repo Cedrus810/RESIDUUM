@@ -28,6 +28,7 @@ RESIDUUM_HOST_TUNING=/路径/host_285k_rtx5090.txt ./程序
 | `RESIDUUM_HOST_LOG=文件` | 每次调用一行 JSON：形状、谁算的、原因、模数、上传 / 计算 / 下载时间 |
 | `RESIDUUM_HOST_BLAS=文件` | 指定原来的 BLAS 库。一般不用设，会自动找 |
 | `RESIDUUM_WORKSPACE_MB=数字` | 每次调用最多用多少显存做工作区 |
+| `RESIDUUM_ACCURACY=compat`、`level` | 精度契约，默认 `compat`（严格证明 `RESIDUUM_ACCURACY_NATIVE_COMPAT`）；设为 `level` 切到抽样估算 `RESIDUUM_ACCURACY_NATIVE_LEVEL` |
 | `RESIDUUM_HOST_PIPELINE=线程数:列数` | **试验，默认关。** C 按这么多列分块，经 pinned 缓冲区传输，上传、计算、下载同时进行；每个方向用这么多线程拷贝。两个数都要自己给。5090 + 285K 上 `8:2048` 使 8192³ 从 122 ms 降到 75 ms，[实测](../experiments/2026-12-23_checklist/summary.md)；线程太少会更慢 |
 | `RESIDUUM_HOST_FORCE=1` | 测试和测量用：不看盈亏数据，能上 GPU 就上 |
 
@@ -44,7 +45,7 @@ RESIDUUM_HOST_TUNING=/路径/host_285k_rtx5090.txt ./程序
 - α = 0、空矩阵、非法参数：语义和报错以原来的 BLAS 为准。
 - 没有受支持的 GPU、显存不够、fork 出来的子进程。
 
-误差保证和 [默认契约](contracts.md) 相同。留在 CPU 的调用和不挂这个库逐位一致。
+默认使用严格证明契约 `NativeCompat`（见 [contracts](contracts.md)），可通过 `RESIDUUM_ACCURACY=level` 切换为 `NativeLevel`。留在 CPU 的调用和不挂这个库逐位一致。
 
 ## 注意
 

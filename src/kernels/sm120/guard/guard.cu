@@ -7,16 +7,29 @@ constexpr int kThreads = 256;
 struct Check {
   Contract contract;
   int64_t k, sum_length;
-  int qa, qb, outliers;
+  int qa, qb, outliers, s, cs_scaling;
   uint32_t windows;
 };
 __global__ void check_kernel(Check x, const dispatch::ProblemStats *__restrict__ st,
                              int *__restrict__ ok) {
   const dispatch::ProblemStats p = *st;
+  if (x.cs_scaling) {
+    const bool zero = !p.a.nonzero || !p.b.nonzero;
+    const bool cs_ok = !p.a.nonfinite && !p.b.nonfinite &&
+                       (zero || (p.sample.cs_valid && p.sample.pairs && !p.sample.unresolved &&
+                                 double(p.sample.cs_a[x.s]) + double(p.sample.cs_b[x.s]) <= 1.0));
+    *ok = cs_ok ? (zero ? 1 : 2) : 0;
+    return;
+  }
   *ok = !p.a.nonfinite && !p.b.nonfinite && p.split.outliers == x.outliers &&
         p.product.windows == x.windows &&
         dispatch::sum_length(p, x.k, x.qa, x.qb) <= x.sum_length &&
         dispatch::contract_check(x.contract, p, x.k, x.qa, x.qb);
+  if (*ok && x.contract.accuracy == Accuracy::NativeLevel) {
+    x.contract.accuracy = Accuracy::NativeCompat;
+    if (!dispatch::contract_check(x.contract, p, x.k, x.qa, x.qb))
+      *ok = 2;
+  }
 }
 __device__ arith::Epilogue epilogue_of(const Scalars &x) {
   return x.alpha_at ? arith::make_epilogue(*x.alpha_at, *x.beta_at)
@@ -87,7 +100,8 @@ int guard_check(cudaStream_t s, const dispatch::KernelPlan &p, const Contract &c
                 int64_t k, const dispatch::ProblemStats *stats, int *ok) {
   if (!stats || !ok)
     return 1;
-  check_kernel<<<1, 1, 0, s>>>(Check{c, k, p.sum_length, p.qa, p.qb, p.outliers, p.windows}, stats, ok);
+  check_kernel<<<1, 1, 0, s>>>(
+      Check{c, k, p.sum_length, p.qa, p.qb, p.outliers, p.basis_s, p.cs_scaling, p.windows}, stats, ok);
   return launched();
 }
 int guard_commit(cudaStream_t s, int64_t m, int64_t n, const int *ok, const double *T,

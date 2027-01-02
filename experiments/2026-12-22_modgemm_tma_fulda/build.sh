@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Rebuild modgemm and relink every GPU test and benchmark on fulda.
+# Rebuild modgemm and relink every GPU test and benchmark on gpu-host.
 # Usage (synced repo root): bash experiments/2026-12-22_modgemm_tma_fulda/build.sh OUT PREV_OBJ_DIR
 # PREV_OBJ_DIR supplies the objects whose sources did not change.
 set -eo pipefail

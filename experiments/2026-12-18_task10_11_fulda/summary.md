@@ -1,6 +1,6 @@
 # M1 Task 10 & Task 11 · SM120 单模 INT8 MMA GEMM 与 V0 端到端 GPU DGEMM · 2026-12-18
 
-**平台：** `fulda` RTX 5090（SM120，驱动 620.70.10），CUDA 13.4.92，CUTLASS v4.9.0（`0383f97e16189dd5872503395e2f9be7dcf26c3f`）。
+**平台：** `gpu-host` RTX 5090（SM120，驱动 620.70.10），CUDA 13.4.92，CUTLASS v4.9.0（`0383f97e16189dd5872503395e2f9be7dcf26c3f`）。
 
 **原始日志：** [env.log](raw/env.log) · [build_task10.log](raw/build_task10.log) · [build_bench_modgemm.log](raw/build_bench_modgemm.log) · [build_task11.log](raw/build_task11.log) · [sass_audit.log](raw/sass_audit.log) · [test_modgemm.log](raw/test_modgemm.log) · [memcheck_modgemm.log](raw/memcheck_modgemm.log) · [test_v0.log](raw/test_v0.log) · [memcheck_v1.log](raw/memcheck_v1.log) · [bench_modgemm.log](raw/bench_modgemm.log)。
 

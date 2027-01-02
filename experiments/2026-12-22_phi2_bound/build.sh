@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# On fulda, synced repo root: bash experiments/2026-12-22_phi2_bound/build.sh OUT PREV_OBJ_DIR
+# On gpu-host, synced repo root: bash experiments/2026-12-22_phi2_bound/build.sh OUT PREV_OBJ_DIR
 set -eo pipefail
 OUT=${1:?out dir} PREV=${2:?previous object dir}
 NVCC=/usr/local/cuda-13.4/bin/nvcc

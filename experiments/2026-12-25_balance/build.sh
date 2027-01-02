@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# On fulda (CPU only): libgvhf_rys_df64_p.so and libgvhf_md_df64_p.so, the df64 libraries with split_tasks.py applied.
+# On gpu-host (CPU only): libgvhf_rys_df64_p.so and libgvhf_md_df64_p.so, the df64 libraries with split_tasks.py applied.
 # build.sh native: libgvhf_rys_base_p.so and libgvhf_md_base_p.so, the same for upstream's double kernels.
 # Needs the builds of ../df64_k, ../2026-12-25_df64_grad and ../2026-12-25_df64_j.
 set -eo pipefail

@@ -1,0 +1,16 @@
+n=48 modes=41
+direct    0.047 GFLOP          error 1.41e-07
+fold 1    0.026 GFLOP  1.83x  error 1.32e-07
+fold 2    0.013 GFLOP  3.53x  error 1.40e-07
+n=96 modes=81
+direct    0.733 GFLOP          error 2.69e-07
+fold 1    0.383 GFLOP  1.91x  error 2.05e-07
+fold 2    0.195 GFLOP  3.75x  error 1.84e-07
+n=128 modes=107
+direct    2.275 GFLOP          error 3.04e-07
+fold 1    1.176 GFLOP  1.94x  error 3.17e-07
+fold 2    0.597 GFLOP  3.81x  error 1.78e-07
+n=192 modes=159
+direct   11.316 GFLOP          error 3.79e-07
+fold 1    5.785 GFLOP  1.96x  error 3.00e-07
+fold 2    2.922 GFLOP  3.87x  error 2.18e-07

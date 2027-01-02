@@ -1,0 +1,31 @@
+ptxas info    : 0 bytes gmem
+ptxas info    : Compiling entry function '_ZN49_GLOBAL__N__cebf24b1_20_bench_fp32_budget_cu_main20merge_3levels_kernelEPKiS1_S1_S1_S1_Pfii' for 'sm_120a'
+ptxas info    : Function properties for _ZN49_GLOBAL__N__cebf24b1_20_bench_fp32_budget_cu_main20merge_3levels_kernelEPKiS1_S1_S1_S1_Pfii
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 18 registers, used 0 barriers
+ptxas info    : Compile time = 5.433 ms
+ptxas info    : Compiling entry function '_ZN49_GLOBAL__N__cebf24b1_20_bench_fp32_budget_cu_main21transpose_pack_kernelEPKfPKiPaS4_S4_ii' for 'sm_120a'
+ptxas info    : Function properties for _ZN49_GLOBAL__N__cebf24b1_20_bench_fp32_budget_cu_main21transpose_pack_kernelEPKfPKiPaS4_S4_ii
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 28 registers, used 1 barriers, 3168 bytes smem
+ptxas info    : Compile time = 6.583 ms
+ptxas info    : Compiling entry function '_ZN49_GLOBAL__N__cebf24b1_20_bench_fp32_budget_cu_main19finalize_col_scalesEPKjPii' for 'sm_120a'
+ptxas info    : Function properties for _ZN49_GLOBAL__N__cebf24b1_20_bench_fp32_budget_cu_main19finalize_col_scalesEPKjPii
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 13 registers, used 0 barriers
+ptxas info    : Compile time = 4.182 ms
+ptxas info    : Compiling entry function '_ZN49_GLOBAL__N__cebf24b1_20_bench_fp32_budget_cu_main14col_max_kernelEPKfPjii' for 'sm_120a'
+ptxas info    : Function properties for _ZN49_GLOBAL__N__cebf24b1_20_bench_fp32_budget_cu_main14col_max_kernelEPKfPjii
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 38 registers, used 1 barriers, 1056 bytes smem
+ptxas info    : Compile time = 4.155 ms
+ptxas info    : Compiling entry function '_ZN49_GLOBAL__N__cebf24b1_20_bench_fp32_budget_cu_main17pack_rows_large_kEPKfPaS2_S2_Piii' for 'sm_120a'
+ptxas info    : Function properties for _ZN49_GLOBAL__N__cebf24b1_20_bench_fp32_budget_cu_main17pack_rows_large_kEPKfPaS2_S2_Piii
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 26 registers, used 1 barriers, 32 bytes smem
+ptxas info    : Compile time = 5.735 ms
+ptxas info    : Compiling entry function '_ZN49_GLOBAL__N__cebf24b1_20_bench_fp32_budget_cu_main17pack_rows_small_kEPKfPaS2_S2_Piii' for 'sm_120a'
+ptxas info    : Function properties for _ZN49_GLOBAL__N__cebf24b1_20_bench_fp32_budget_cu_main17pack_rows_small_kEPKfPaS2_S2_Piii
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 32 registers, used 0 barriers
+ptxas info    : Compile time = 6.412 ms

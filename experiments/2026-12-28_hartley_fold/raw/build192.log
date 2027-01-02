@@ -1,0 +1,31 @@
+ptxas info    : 0 bytes gmem
+ptxas info    : Compiling entry function '_ZN7hartley8backwardINS_5ShapeILi192ELi79EEEEEvPKfPfii' for 'sm_120'
+ptxas info    : Function properties for _ZN7hartley8backwardINS_5ShapeILi192ELi79EEEEEvPKfPfii
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 56 registers, used 1 barriers, 24576 bytes smem
+ptxas info    : Compile time = 138.622 ms
+ptxas info    : Compiling entry function '_ZN7hartley6middleINS_5ShapeILi192ELi79EEEEEvPKfPfS4_' for 'sm_120'
+ptxas info    : Function properties for _ZN7hartley6middleINS_5ShapeILi192ELi79EEEEEvPKfPfS4_
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 96 registers, used 1 barriers, 25344 bytes smem
+ptxas info    : Compile time = 397.632 ms
+ptxas info    : Compiling entry function '_ZN7hartley7forwardINS_5ShapeILi192ELi79EEEEEvPKfPfii' for 'sm_120'
+ptxas info    : Function properties for _ZN7hartley7forwardINS_5ShapeILi192ELi79EEEEEvPKfPfii
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 64 registers, used 1 barriers, 24576 bytes smem
+ptxas info    : Compile time = 133.436 ms
+ptxas info    : Compiling entry function '_Z5scaleIdEvPT_PKS0_i' for 'sm_120'
+ptxas info    : Function properties for _Z5scaleIdEvPT_PKS0_i
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 16 registers, used 0 barriers
+ptxas info    : Compile time = 1.153 ms
+ptxas info    : Compiling entry function '_Z5scaleIfEvPT_PKS0_i' for 'sm_120'
+ptxas info    : Function properties for _Z5scaleIfEvPT_PKS0_i
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 16 registers, used 0 barriers
+ptxas info    : Compile time = 0.884 ms
+ptxas info    : Compiling entry function '_Z12scaleComplexP6float2PKfi' for 'sm_120'
+ptxas info    : Function properties for _Z12scaleComplexP6float2PKfi
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 16 registers, used 0 barriers
+ptxas info    : Compile time = 0.905 ms

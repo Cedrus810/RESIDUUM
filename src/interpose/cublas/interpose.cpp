@@ -168,6 +168,15 @@ residuum_handle open_handle(bool tensor) {
       fprintf(stderr, "residuum_interpose: RESIDUUM_BUDGET ignored: %s\n", b);
   }
   residuum_contract c = RESIDUUM_CONTRACT_INIT;
+  c.accuracy = RESIDUUM_ACCURACY_NATIVE_COMPAT;
+  if (const char *acc = getenv("RESIDUUM_ACCURACY"); acc && *acc) {
+    if (!strcmp(acc, "compat"))
+      c.accuracy = RESIDUUM_ACCURACY_NATIVE_COMPAT;
+    else if (!strcmp(acc, "level"))
+      c.accuracy = RESIDUUM_ACCURACY_NATIVE_LEVEL;
+    else
+      fprintf(stderr, "residuum_interpose: RESIDUUM_ACCURACY ignored: %s\n", acc);
+  }
   if (g.limit)
     c.workspace_limit = size_t(strtoull(g.limit, nullptr, 10)) << 20;
   if (tensor) {
@@ -395,18 +404,22 @@ bool run(const Call &c, residuum_op ta, residuum_op tb, cudaStream_t stream, cub
     }
   };
   if (s == RESIDUUM_STATUS_SUCCESS) {
-    if (use_gate) {
-      residuum_plan_info info;
-      info.struct_size = sizeof info;
-      if (residuum_get_plan_info(e->h, &info) == RESIDUUM_STATUS_SUCCESS) {
-        const bool not_provable =
-            info.path == RESIDUUM_PATH_NATIVE && info.fallback_reason == RESIDUUM_REASON_NOT_PROVABLE;
-        const bool proved = info.path == RESIDUUM_PATH_EMULATED || info.path == RESIDUUM_PATH_TRIVIAL;
-        record_gate(not_provable, proved);
-      }
-    }
-    log_call(c, e->h);
     *out = CUBLAS_STATUS_SUCCESS;
+    // C is written. An exception must not reach intercept(), which would have cuBLAS do it again.
+    try {
+      if (use_gate) {
+        residuum_plan_info info;
+        info.struct_size = sizeof info;
+        if (residuum_get_plan_info(e->h, &info) == RESIDUUM_STATUS_SUCCESS) {
+          const bool not_provable =
+              info.path == RESIDUUM_PATH_NATIVE && info.fallback_reason == RESIDUUM_REASON_NOT_PROVABLE;
+          const bool proved = info.path == RESIDUUM_PATH_EMULATED || info.path == RESIDUUM_PATH_TRIVIAL;
+          record_gate(not_provable, proved);
+        }
+      }
+      log_call(c, e->h);
+    } catch (...) { // host memory, for the gate or the log
+    }
     return true;
   }
   if (s == RESIDUUM_STATUS_CONTRACT_UNSATISFIABLE)

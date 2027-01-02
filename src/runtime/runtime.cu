@@ -9,7 +9,9 @@
 #include <cstdio>
 #include <cstring>
 #include <memory>
+#include <mutex>
 #include <new>
+#include <optional>
 #include <residuum/version.h>
 namespace residuum::runtime {
 using namespace residuum::dispatch;
@@ -169,18 +171,61 @@ int load_tuning(Handle *h, const char *path) {
 static bool wait_ready(cudaStream_t s, const Prepared *p) {
   return !p || cudaStreamWaitEvent(s, p->ready) == cudaSuccess;
 }
-static bool note_use(cudaStream_t s, const Prepared *c) {
-  if (!c)
+// Makes room for note_use(). It may throw, so it comes before anything is enqueued.
+static bool will_use(cudaStream_t s, const Prepared *p) {
+  if (!p)
     return true;
-  auto *p = const_cast<Prepared *>(c); // bookkeeping only
+  std::lock_guard guard(p->lock);
+  for (auto &u : p->uses)
+    if (u.first == s)
+      return true;
+  p->uses.push_back({s, nullptr});
+  if (!cudaEventCreateWithFlags(&p->uses.back().second, cudaEventDisableTiming))
+    return true;
+  p->uses.pop_back();
+  return false;
+}
+static bool note_use(cudaStream_t s, const Prepared *p) {
+  if (!p)
+    return true;
+  std::lock_guard guard(p->lock);
   for (auto &u : p->uses)
     if (u.first == s) // also covers a new stream at the address of a finished one
       return !cudaStreamWaitEvent(s, u.second) && !cudaEventRecord(u.second, s);
-  cudaEvent_t e;
-  if (cudaEventCreateWithFlags(&e, cudaEventDisableTiming))
-    return false;
-  p->uses.push_back({s, e});
-  return cudaEventRecord(e, s) == cudaSuccess;
+  return false;
+}
+// The slot and the prepared operands are busy until what the call enqueued is done. Also if the
+// call throws: another stream would take the workspace otherwise.
+namespace {
+struct InFlight {
+  Slot *slot;
+  cudaStream_t s;
+  const Prepared *a = nullptr, *b = nullptr;
+  bool open = true;
+  InFlight(Slot *slot, cudaStream_t s, const Prepared *a = nullptr, const Prepared *b = nullptr)
+      : slot(slot), s(s), a(a), b(b) {
+    slot->stream = s;
+    slot->used = true;
+  }
+  InFlight(const InFlight &) = delete;
+  InFlight &operator=(const InFlight &) = delete;
+  bool close() {
+    open = false;
+    const bool done = !cudaEventRecord(slot->done, s), used_a = note_use(s, a), used_b = note_use(s, b);
+    return done && used_a && used_b;
+  }
+  ~InFlight() {
+    if (open)
+      close();
+  }
+};
+} // namespace
+
+void forget_call(Handle *h) {
+  h->call = {};
+  h->called = true;
+  h->complex = false;
+  h->last = nullptr;
 }
 
 int dgemm(Handle *h, cudaStream_t s, const Contract &c, char ta, char tb, int64_t m,
@@ -188,6 +233,8 @@ int dgemm(Handle *h, cudaStream_t s, const Contract &c, char ta, char tb, int64_
           const double *B, int64_t ldb, double beta, double *C, int64_t ldc,
           const Options &opt) {
   int device = -1;
+  if (h)
+    forget_call(h);
   if (!h || cudaGetDevice(&device) || device != h->device)
     return status(M1Status::InvalidValue);
   const bool graph = capturing(s);
@@ -208,7 +255,7 @@ int dgemm(Handle *h, cudaStream_t s, const Contract &c, char ta, char tb, int64_
   }
   if (!slot)
     return status(M1Status::AllocFailed);
-  if (!wait_ready(s, opt.a) || !wait_ready(s, opt.b))
+  if (!wait_ready(s, opt.a) || !wait_ready(s, opt.b) || !will_use(s, opt.a) || !will_use(s, opt.b))
     return status(M1Status::ExecutionFailed);
   DgemmPlan plan;
   plan.contract = &c;
@@ -226,27 +273,25 @@ int dgemm(Handle *h, cudaStream_t s, const Contract &c, char ta, char tb, int64_
   plan.alpha_at = opt.alpha_at;
   plan.beta_at = opt.beta_at;
   plan.trace = graph ? nullptr : &slot->trace;
-  h->complex = false;
-  h->call = {};
-  int rc = blas::dgemm(s, plan, ta, tb, m, n, k, alpha, A, lda, B, ldb, beta, C, ldc,
-                       &h->call, &slot->ws);
-  h->called = true;
+  std::optional<InFlight> busy;
+  if (!graph)
+    busy.emplace(slot, s, opt.a, opt.b);
+  const int rc = blas::dgemm(s, plan, ta, tb, m, n, k, alpha, A, lda, B, ldb, beta, C, ldc,
+                             &h->call, &slot->ws);
   h->last = slot;
   if (graph) {
     slot->captured = true;
     return rc;
   }
-  slot->stream = s;
-  slot->used = true;
   // Also after a failure: part of the call may have been enqueued.
-  if (cudaEventRecord(slot->done, s) || !note_use(s, opt.a) || !note_use(s, opt.b))
-    return status(M1Status::ExecutionFailed);
-  return rc;
+  return busy->close() ? rc : status(M1Status::ExecutionFailed);
 }
 
 int dgemm_batched(Handle *h, cudaStream_t s, const Contract &c, const blas::BatchedArgs &x,
                   bool allow_native) {
   int device = -1;
+  if (h)
+    forget_call(h);
   if (!h || cudaGetDevice(&device) || device != h->device)
     return status(M1Status::InvalidValue);
   if (capturing(s))
@@ -254,19 +299,17 @@ int dgemm_batched(Handle *h, cudaStream_t s, const Contract &c, const blas::Batc
   Slot *slot = h->acquire(s);
   if (!slot)
     return status(M1Status::AllocFailed);
-  h->complex = false;
-  h->call = {};
+  InFlight busy(slot, s);
   const int rc = blas::dgemm_batched(s, c, allow_native ? h->native : nullptr, x, &h->call,
                                      &slot->ws, &slot->trace, h->tuning.get());
-  h->called = true;
   h->last = slot;
-  slot->stream = s;
-  slot->used = true;
-  return cudaEventRecord(slot->done, s) ? status(M1Status::ExecutionFailed) : rc;
+  return busy.close() ? rc : status(M1Status::ExecutionFailed);
 }
 
 int zgemm(Handle *h, cudaStream_t s, const Contract &c, const ComplexArgs &x, bool allow_native) {
   int device = -1;
+  if (h)
+    forget_call(h);
   if (!h || cudaGetDevice(&device) || device != h->device)
     return status(M1Status::InvalidValue);
   if (capturing(s))
@@ -274,16 +317,14 @@ int zgemm(Handle *h, cudaStream_t s, const Contract &c, const ComplexArgs &x, bo
   Slot *slot = h->acquire(s);
   if (!slot)
     return status(M1Status::AllocFailed);
-  slot->stream = s;
-  slot->used = true;
+  InFlight busy(slot, s);
   slot->trace.reset(true);
   slot->outer.reset(true);
   h->last = slot;
-  h->called = h->complex = true;
-  h->call = {};
+  h->complex = true;
   DgemmDiag &d = h->call;
   const auto finish = [&](M1Status st) {
-    return cudaEventRecord(slot->done, s) ? status(M1Status::ExecutionFailed) : status(st);
+    return busy.close() ? status(st) : status(M1Status::ExecutionFailed);
   };
   const auto bad = [&](int arg) {
     d.bad_arg = arg;
@@ -421,9 +462,11 @@ const DgemmDiag &last_call(const Handle *h) { return h->call; }
 int diagnostics(Handle *h, Diagnostics *out) {
   if (!h || !out || !h->called)
     return status(M1Status::InvalidValue);
+  *out = {};
+  if (!h->last) // it failed before anything was enqueued: no path, nothing proved, no times
+    return 0;
   if (h->last->captured)
     return status(M1Status::NotSupported);
-  *out = {};
   if (cudaEventSynchronize(h->last->done) || !h->last->trace.resolve(out->ms))
     return status(M1Status::ExecutionFailed);
   if (h->complex) { // the stages of the real product and those around it
@@ -436,9 +479,13 @@ int diagnostics(Handle *h, Diagnostics *out) {
   out->path = h->call.path;
   out->plan = h->call.kernel_plan;
   out->workspace_bytes = h->call.stages.workspace_bytes;
+  out->head_bytes = h->call.head_bytes;
   // The paths without a product (alpha == 0, K == 0) have nothing to prove.
-  out->proved = h->call.path == DgemmPath::Fixed ? *h->last->proved
-                                                 : h->call.path != DgemmPath::Native;
+  const int verdict = h->call.path == DgemmPath::Fixed ? *h->last->proved
+                      : h->call.path == DgemmPath::Native || h->call.path == DgemmPath::None ? 0
+                      : h->call.estimated ? 2 : 1;
+  out->proved = verdict == 1;
+  out->estimated = verdict == 2;
   return 0;
 }
 
@@ -478,7 +525,7 @@ M1Status budget(cudaStream_t s, const Contract &c, const Prepared &p, const VecN
   // op(A) = op(X) and op(B) = op(X)^T, or the other way round: both are X.
   const int ta = p.role == 0 ? p.trans : !p.trans, tb = !ta;
   const ProblemDesc d{p.count, p.count, p.k, ta, tb};
-  Contract want = c;
+  Contract want = proved(c);
   want.workspace_limit = 0;
   DeviceCaps caps;
   KernelPlan kp;
@@ -527,8 +574,8 @@ int prepare(Handle *h, cudaStream_t s, const Contract &c, Role role, char trans,
   DeviceCaps caps;
   if (capturing(s) || !current_caps(&caps) || !arch_supported(caps))
     return status(M1Status::NotSupported);
-  auto p = std::make_unique<Prepared>();
-  *p = {};
+  auto p = std::make_unique<Prepared>(); // zeros
+  p->alive = std::make_shared<const int>(0);
   p->device = device;
   p->role = int(role);
   p->trans = t;
@@ -617,6 +664,8 @@ int prepared_validate(Handle *h, cudaStream_t s, const Prepared *p, bool *unchan
   Slot *slot = h->acquire(s);
   if (!slot)
     return status(M1Status::AllocFailed);
+  if (!will_use(s, p))
+    return status(M1Status::ExecutionFailed);
   slot->stream = s;
   slot->used = true;
   const size_t count = size_t(p->count), side = align(sizeof(SideStats)),

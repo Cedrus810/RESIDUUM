@@ -1,4 +1,4 @@
-# modgemm 升级：TMA + 256×128×128 · fulda RTX 5090 · 2026-12-22
+# modgemm 升级：TMA + 256×128×128 · gpu-host RTX 5090 · 2026-12-22
 
 2026-12-22。独占 GPU，驱动 620.70.10，nvcc 13.4.92，cuBLAS 13.8.0。构建见 [build.sh](build.sh)。ncu 仍无权限（`ERR_NVGPUCTRPERM`），以下靠对照实验和消融。
 

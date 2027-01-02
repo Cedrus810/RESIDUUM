@@ -31,5 +31,7 @@ AT(residuum_diagnostics, contract_proved, 16);
 AT(residuum_diagnostics, workspace_bytes, 24);
 AT(residuum_diagnostics, scan_ms, 32);
 AT(residuum_diagnostics, total_ms, 88);
+AT(residuum_diagnostics, contract_estimated, 96);
+AT(residuum_diagnostics, statistics_bytes, 104);
 _Static_assert(RESIDUUM_STATUS_CONTRACT_UNSATISFIABLE == 7, "status codes are fixed");
 int residuum_layout_checked(void) { return 1; }

@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# build.sh OUT PREV: everything touched here, on top of the objects PREV/obj. fulda, repo root.
+# build.sh OUT PREV: everything touched here, on top of the objects PREV/obj. gpu-host, repo root.
 set -eo pipefail
 O=${1:?out} PREV=${2:?previous build} C=/usr/local/cuda-13.4 G=third_party/GEMMul8; mkdir -p "$O/obj"
 F="-O3 -std=c++20 -arch=sm_120 --expt-relaxed-constexpr --expt-extended-lambda -Isrc -Iinclude -Itests -Ithird_party/cutlass/include"

@@ -1,0 +1,7 @@
+PASS bad arguments: refused, C untouched
+PASS empty products
+PASS workspace limit and graph capture go native
+PASS one weight for forward and gradient, prepared again after a change
+PASS 44 calls: the way they went, and C bit by bit
+PASS 24 calls on two streams, one workspace
+ALL SGEMM TESTS PASSED

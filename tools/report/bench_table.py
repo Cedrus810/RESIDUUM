@@ -50,10 +50,13 @@ class Point:
         return f"{self.method[8:].upper()} {self.moduli} 模 {'fast' if self.fast else 'accurate'}"
 
 
-def load(path):
+def load(path, complex_=False):
+    other = "d" if complex_ else "z"  # files from before 2026-12-29 have no type
     groups = collections.defaultdict(list)
     with open(path, newline="") as f:
         for r in csv.DictReader(f):
+            if r.get("type") == other:
+                continue
             groups[r["dist"], int(r["n"]), r["method"], r["moduli"], r["fast"]].append(r)
     points = collections.defaultdict(list)
     for (dist, n, *_), rows in groups.items():
@@ -82,7 +85,16 @@ def cell(p):
 
 
 def keeps(p):
-    return "—" if p is None or not p.ok else f"{p.ratio:.3g}{'' if p.keeps_contract else '（不满足）'}"
+    if p is None or not p.ok:
+        return "—"
+    if p.keeps_contract:
+        return f"{p.ratio:.3g}"
+    s = f"{p.ratio:.3g}"
+    if s == "1":
+        s = f"{p.ratio:.6g}"
+    if s == "1":
+        s = ">1"
+    return f"{s}（不满足）"
 
 
 def rows_for(points, fixed=15):
@@ -126,4 +138,5 @@ def table(points, complex_=False):
 
 
 if __name__ == "__main__":
-    print(table(load(sys.argv[1]), "--complex" in sys.argv[2:]))
+    z = "--complex" in sys.argv[2:]
+    print(table(load(sys.argv[1], z), z))

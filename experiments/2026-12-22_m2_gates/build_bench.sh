@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Benchmarks and contract matrix of the M2 gates, linked to the objects of build_batched. Repo root, fulda.
+# Benchmarks and contract matrix of the M2 gates, linked to the objects of build_batched. Repo root, gpu-host.
 # GEMMul8 first: make -j8 BACKEND=cuda CUDA_PATH=/usr/local/cuda-13.4 GPU_ARCH=120 OPS=gemm
 set -eo pipefail
 OUT=${1:?out dir} OBJ=${2:-build_batched/obj} C=/usr/local/cuda-13.4 G=third_party/GEMMul8

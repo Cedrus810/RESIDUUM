@@ -2,7 +2,7 @@
 
 > Implementation RFC 0001 · **v0.2** · 2026-12-16 · 状态：Proposed（大部分未实现、未实测）
 > 取代 v0.1（`RESIDUUM_design.md`，保留原文供 A/B 册的 `§` 引用）。章节对照见附录 A。
-> 首发平台：fulda RTX 5090（SM120）。SM89 / SM86 在有硬件前只声明编译状态。
+> 首发平台：gpu-host RTX 5090（SM120）。SM89 / SM86 在有硬件前只声明编译状态。
 > 决策记录：ADR-0001（独立实现）、0002（首发 SM120）、0005（长期维护）、0006（范围）、0007（算术计划 IR）。
 > 当前进度只看 `docs/STATUS.md`。本文不记录进度。
 
@@ -58,7 +58,7 @@
 
 | 架构 | 用途 | 状态 |
 |---|---|---|
-| SM120 / RTX 5090（fulda） | 首发、优化主机 | 已实测：170 SM，32607 MiB（`nvidia-smi`；`cudaGetDeviceProperties` 为 32202 MiB），驱动 615.71.09，CUDA 13.4.2（`fingerprint.json` 记录 cuBLAS 13.8.0）；INT8 `m16n8k32` 已知答案探针 384/384 通过，memcheck 0 错误 |
+| SM120 / RTX 5090（gpu-host） | 首发、优化主机 | 已实测：170 SM，32607 MiB（`nvidia-smi`；`cudaGetDeviceProperties` 为 32202 MiB），驱动 615.71.09，CUDA 13.4.2（`fingerprint.json` 记录 cuBLAS 13.8.0）；INT8 `m16n8k32` 已知答案探针 384/384 通过，memcheck 0 错误 |
 | SM89 / SM86 | 兼容回归 | 无硬件，只要求能编译 |
 | SM75（181 本机） | CPU 算术与跨架构编译 | — |
 

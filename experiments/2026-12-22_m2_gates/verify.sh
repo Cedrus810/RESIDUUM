@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# On fulda, repo root. `test`: every GPU test and memcheck subset, may share the GPU.
+# On gpu-host, repo root. `test`: every GPU test and memcheck subset, may share the GPU.
 # `abi`: rebuild libresiduum.so and test it. `bench`: waits for a quiet GPU by itself.
 set -o pipefail
 B=build_t23 L=logs_t23 C=/usr/local/cuda-13.4; export LD_LIBRARY_PATH=$C/lib64; mkdir -p $L

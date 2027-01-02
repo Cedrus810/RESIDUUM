@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Rebuild what the relaxed U1 contract touches and relink tests / benchmarks on fulda.
+# Rebuild what the relaxed U1 contract touches and relink tests / benchmarks on gpu-host.
 # Usage (synced repo root): bash experiments/2026-12-22_m2_relaxed_u1/build.sh OUT PREV_OBJ_DIR
 # PREV_OBJ_DIR supplies the objects whose sources did not change.
 set -eo pipefail

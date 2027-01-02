@@ -3,12 +3,12 @@
   "configurePresets": [
     {"name":"base","hidden":true,"generator":"Unix Makefiles","binaryDir":"${sourceDir}/build/${presetName}","cacheVariables":{"CMAKE_BUILD_TYPE":"Release"}},
     {"name":"cpu-181","inherits":"base","cacheVariables":{"RESIDUUM_ENABLE_ORACLE":"ON"}},
-    {"name":"gpu-fulda","inherits":"base","generator":"Ninja","cacheVariables":{"RESIDUUM_ENABLE_CUDA":"ON","CMAKE_CUDA_COMPILER":"/usr/local/cuda-13.4/bin/nvcc"}},
+    {"name":"gpu-gpu-host","inherits":"base","generator":"Ninja","cacheVariables":{"RESIDUUM_ENABLE_CUDA":"ON","CMAKE_CUDA_COMPILER":"/usr/local/cuda-13.4/bin/nvcc"}},
     {"name":"compile-only-sm89-sm86","inherits":"base","cacheVariables":{"RESIDUUM_ENABLE_CUDA":"ON","RESIDUUM_CUDA_ARCHS":"89;86;120","CMAKE_CUDA_COMPILER":"/opt/cuda/bin/nvcc"}}
   ],
   "buildPresets":[
     {"name":"cpu-181","configurePreset":"cpu-181","jobs":4},
-    {"name":"gpu-fulda","configurePreset":"gpu-fulda","jobs":4},
+    {"name":"gpu-gpu-host","configurePreset":"gpu-gpu-host","jobs":4},
     {"name":"compile-only-sm89-sm86","configurePreset":"compile-only-sm89-sm86","targets":["device_check"]}
   ],
   "testPresets":[{"name":"cpu-181","configurePreset":"cpu-181","output":{"outputOnFailure":true},"execution":{"noTestsAction":"error"}}]

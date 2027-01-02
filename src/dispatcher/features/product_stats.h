@@ -27,4 +27,15 @@ struct ProductCodes {
   int64_t stride;
 };
 ProductCodes product_codes(int64_t m, int64_t n, int64_t k, const void *scratch);
+// ErrorSample of finite op(A), op(B) from their scanned norms, same conventions. scratch and out
+// are device memory, *out is zero on entry.
+int64_t error_sample_bytes(int64_t m, int64_t n, int64_t k);
+int scan_error_sample(cudaStream_t s, int ta, int tb, int64_t m, int64_t n, int64_t k,
+                      const double *A, int64_t lda, const double *B, int64_t ldb,
+                      const VecNorm *norm_a, const VecNorm *norm_b, void *scratch,
+                      ErrorSample *out, const float *l2_a = nullptr, const float *l2_b = nullptr);
+struct CsNorm;
+int scan_error_sample_cs(cudaStream_t s, int ta, int tb, int64_t m, int64_t n, int64_t k,
+                         const double *A, int64_t lda, const double *B, int64_t ldb,
+                         const CsNorm *cs_a, const CsNorm *cs_b, void *scratch, ErrorSample *out);
 } // namespace residuum::dispatch

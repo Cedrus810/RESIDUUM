@@ -1,6 +1,6 @@
 # C0 实测结果审阅 · 2026-12-16
 
-**数据：** `experiments/2026-12-16_c0_fulda/`。fulda RTX 5090，19:45–19:55，用时 655 s。共 35 行：MMA 和 SIMT 全部 `ok`，INT4 为 `unavailable`（SASS 走 CALL），6 项混跑为 `unsteady`。每项单次 kernel 约 65 ms，p10–p90 区间很窄。
+**数据：** `experiments/2026-12-16_c0_fulda/`。gpu-host RTX 5090，19:45–19:55，用时 655 s。共 35 行：MMA 和 SIMT 全部 `ok`，INT4 为 `unavailable`（SASS 走 CALL），6 项混跑为 `unsteady`。每项单次 kernel 约 65 ms，p10–p90 区间很窄。
 
 ## 1. 单元吞吐（C2 用随机变体）
 
@@ -70,7 +70,7 @@
 | 原网格，随机数据，读 GB/s | 6677 | 6105 | 1696 | 1689 |
 | 驻留网格（680 block），读 GB/s | 1720 | 1697 | 1691 | 1694 |
 
-fulda 上 ncu 没有性能计数器权限（`ERR_NVGPUCTRPERM`），没有改系统权限，改用上面这组扫描来定位。
+gpu-host 上 ncu 没有性能计数器权限（`ERR_NVGPUCTRPERM`），没有改系统权限，改用上面这组扫描来定位。
 
 **修复（验收方改动，`benchmarks/micro/roofline.cu`）：**
 - 带宽内核的网格改为按占用率算出的驻留 block 数（`memBlocks`）。

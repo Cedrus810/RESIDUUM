@@ -1,0 +1,13 @@
+2026-12-28 13:48:38 start
+NVIDIA GeForce RTX 5090, 620.70.10, 575.00 W
+37 variants, 0 failed
+cublas 130800, layout check, worst error / |A||B| 1.57e-07
+skip: none src2 chains4 blocks8, only 6 resident
+skip: none src2 chains8 blocks8, only 6 resident
+skip: none src2 chains16 blocks8, only 6 resident
+skip: none src2 chains20 blocks8, only 6 resident
+skip: none src3 chains4 blocks8, only 6 resident
+skip: none src3 chains8 blocks8, only 6 resident
+skip: none src3 chains16 blocks8, only 6 resident
+skip: none src3 chains20 blocks8, only 6 resident
+2026-12-28 13:50:27 end

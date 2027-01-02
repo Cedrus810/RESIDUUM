@@ -1,0 +1,106 @@
+ptxas info    : 0 bytes gmem
+ptxas info    : Compiling entry function '_Z6kernelILi2ELi16ELi0ELi4EEvPK6InputsP3OutP5Stampiiiii' for 'sm_120a'
+ptxas info    : Function properties for _Z6kernelILi2ELi16ELi0ELi4EEvPK6InputsP3OutP5Stampiiiii
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 48 registers, used 0 barriers
+ptxas info    : Compile time = 0.399 ms
+ptxas info    : Compiling entry function '_Z6kernelILi3ELi16ELi0ELi3EEvPK6InputsP3OutP5Stampiiiii' for 'sm_120a'
+ptxas info    : Function properties for _Z6kernelILi3ELi16ELi0ELi3EEvPK6InputsP3OutP5Stampiiiii
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 63 registers, used 0 barriers
+ptxas info    : Compile time = 0.567 ms
+ptxas info    : Compiling entry function '_Z6kernelILi3ELi16ELi0ELi2EEvPK6InputsP3OutP5Stampiiiii' for 'sm_120a'
+ptxas info    : Function properties for _Z6kernelILi3ELi16ELi0ELi2EEvPK6InputsP3OutP5Stampiiiii
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 63 registers, used 0 barriers
+ptxas info    : Compile time = 0.537 ms
+ptxas info    : Compiling entry function '_Z6kernelILi3ELi16ELi20ELi1EEvPK6InputsP3OutP5Stampiiiii' for 'sm_120a'
+ptxas info    : Function properties for _Z6kernelILi3ELi16ELi20ELi1EEvPK6InputsP3OutP5Stampiiiii
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 48 registers, used 0 barriers
+ptxas info    : Compile time = 0.559 ms
+ptxas info    : Compiling entry function '_Z6kernelILi3ELi16ELi4ELi1EEvPK6InputsP3OutP5Stampiiiii' for 'sm_120a'
+ptxas info    : Function properties for _Z6kernelILi3ELi16ELi4ELi1EEvPK6InputsP3OutP5Stampiiiii
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 54 registers, used 0 barriers
+ptxas info    : Compile time = 0.420 ms
+ptxas info    : Compiling entry function '_Z6kernelILi3ELi16ELi2ELi1EEvPK6InputsP3OutP5Stampiiiii' for 'sm_120a'
+ptxas info    : Function properties for _Z6kernelILi3ELi16ELi2ELi1EEvPK6InputsP3OutP5Stampiiiii
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 54 registers, used 0 barriers
+ptxas info    : Compile time = 0.386 ms
+ptxas info    : Compiling entry function '_Z6kernelILi3ELi16ELi1ELi1EEvPK6InputsP3OutP5Stampiiiii' for 'sm_120a'
+ptxas info    : Function properties for _Z6kernelILi3ELi16ELi1ELi1EEvPK6InputsP3OutP5Stampiiiii
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 46 registers, used 0 barriers
+ptxas info    : Compile time = 0.349 ms
+ptxas info    : Compiling entry function '_Z6kernelILi2ELi16ELi0ELi3EEvPK6InputsP3OutP5Stampiiiii' for 'sm_120a'
+ptxas info    : Function properties for _Z6kernelILi2ELi16ELi0ELi3EEvPK6InputsP3OutP5Stampiiiii
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 63 registers, used 0 barriers
+ptxas info    : Compile time = 0.538 ms
+ptxas info    : Compiling entry function '_Z6kernelILi2ELi16ELi0ELi2EEvPK6InputsP3OutP5Stampiiiii' for 'sm_120a'
+ptxas info    : Function properties for _Z6kernelILi2ELi16ELi0ELi2EEvPK6InputsP3OutP5Stampiiiii
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 63 registers, used 0 barriers
+ptxas info    : Compile time = 0.542 ms
+ptxas info    : Compiling entry function '_Z6kernelILi2ELi16ELi20ELi1EEvPK6InputsP3OutP5Stampiiiii' for 'sm_120a'
+ptxas info    : Function properties for _Z6kernelILi2ELi16ELi20ELi1EEvPK6InputsP3OutP5Stampiiiii
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 46 registers, used 0 barriers
+ptxas info    : Compile time = 0.555 ms
+ptxas info    : Compiling entry function '_Z6kernelILi2ELi16ELi4ELi1EEvPK6InputsP3OutP5Stampiiiii' for 'sm_120a'
+ptxas info    : Function properties for _Z6kernelILi2ELi16ELi4ELi1EEvPK6InputsP3OutP5Stampiiiii
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 46 registers, used 0 barriers
+ptxas info    : Compile time = 0.385 ms
+ptxas info    : Compiling entry function '_Z6kernelILi2ELi16ELi2ELi1EEvPK6InputsP3OutP5Stampiiiii' for 'sm_120a'
+ptxas info    : Function properties for _Z6kernelILi2ELi16ELi2ELi1EEvPK6InputsP3OutP5Stampiiiii
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 48 registers, used 0 barriers
+ptxas info    : Compile time = 0.351 ms
+ptxas info    : Compiling entry function '_Z6kernelILi2ELi16ELi1ELi1EEvPK6InputsP3OutP5Stampiiiii' for 'sm_120a'
+ptxas info    : Function properties for _Z6kernelILi2ELi16ELi1ELi1EEvPK6InputsP3OutP5Stampiiiii
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 37 registers, used 0 barriers
+ptxas info    : Compile time = 0.343 ms
+ptxas info    : Compiling entry function '_Z6kernelILi3ELi20ELi0ELi0EEvPK6InputsP3OutP5Stampiiiii' for 'sm_120a'
+ptxas info    : Function properties for _Z6kernelILi3ELi20ELi0ELi0EEvPK6InputsP3OutP5Stampiiiii
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 38 registers, used 0 barriers
+ptxas info    : Compile time = 0.324 ms
+ptxas info    : Compiling entry function '_Z6kernelILi3ELi16ELi0ELi0EEvPK6InputsP3OutP5Stampiiiii' for 'sm_120a'
+ptxas info    : Function properties for _Z6kernelILi3ELi16ELi0ELi0EEvPK6InputsP3OutP5Stampiiiii
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 34 registers, used 0 barriers
+ptxas info    : Compile time = 0.342 ms
+ptxas info    : Compiling entry function '_Z6kernelILi3ELi8ELi0ELi0EEvPK6InputsP3OutP5Stampiiiii' for 'sm_120a'
+ptxas info    : Function properties for _Z6kernelILi3ELi8ELi0ELi0EEvPK6InputsP3OutP5Stampiiiii
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 27 registers, used 0 barriers
+ptxas info    : Compile time = 0.297 ms
+ptxas info    : Compiling entry function '_Z6kernelILi3ELi4ELi0ELi0EEvPK6InputsP3OutP5Stampiiiii' for 'sm_120a'
+ptxas info    : Function properties for _Z6kernelILi3ELi4ELi0ELi0EEvPK6InputsP3OutP5Stampiiiii
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 23 registers, used 0 barriers
+ptxas info    : Compile time = 0.289 ms
+ptxas info    : Compiling entry function '_Z6kernelILi2ELi20ELi0ELi0EEvPK6InputsP3OutP5Stampiiiii' for 'sm_120a'
+ptxas info    : Function properties for _Z6kernelILi2ELi20ELi0ELi0EEvPK6InputsP3OutP5Stampiiiii
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 34 registers, used 0 barriers
+ptxas info    : Compile time = 0.319 ms
+ptxas info    : Compiling entry function '_Z6kernelILi2ELi16ELi0ELi0EEvPK6InputsP3OutP5Stampiiiii' for 'sm_120a'
+ptxas info    : Function properties for _Z6kernelILi2ELi16ELi0ELi0EEvPK6InputsP3OutP5Stampiiiii
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 39 registers, used 0 barriers
+ptxas info    : Compile time = 0.485 ms
+ptxas info    : Compiling entry function '_Z6kernelILi2ELi8ELi0ELi0EEvPK6InputsP3OutP5Stampiiiii' for 'sm_120a'
+ptxas info    : Function properties for _Z6kernelILi2ELi8ELi0ELi0EEvPK6InputsP3OutP5Stampiiiii
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 25 registers, used 0 barriers
+ptxas info    : Compile time = 0.296 ms
+ptxas info    : Compiling entry function '_Z6kernelILi2ELi4ELi0ELi0EEvPK6InputsP3OutP5Stampiiiii' for 'sm_120a'
+ptxas info    : Function properties for _Z6kernelILi2ELi4ELi0ELi0EEvPK6InputsP3OutP5Stampiiiii
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 19 registers, used 0 barriers
+ptxas info    : Compile time = 0.242 ms

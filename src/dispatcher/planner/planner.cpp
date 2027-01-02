@@ -22,7 +22,7 @@ KernelPlan native(RejectReason why) {
 bool valid(const ProblemDesc &d, const Contract &c) {
   auto tol = [](double x) { return std::isfinite(x) && x >= 0; };
   return d.m > 0 && d.n > 0 && d.k > 0 && (d.trans_a | 1) == 1 &&
-         (d.trans_b | 1) == 1 && int(c.accuracy) >= 0 && int(c.accuracy) <= 2 &&
+         (d.trans_b | 1) == 1 && int(c.accuracy) >= 0 && int(c.accuracy) <= int(Accuracy::FixedModuli) &&
          (c.accuracy != Accuracy::Bounded || (tol(c.atol) && tol(c.rtol)));
 }
 // L3 budget for these statistics: 2 L 2^(qa + qb) < P with L = sum_length instead of K. L does
@@ -38,7 +38,7 @@ BitBudget budget(const basis::Table &t, int64_t k, const ProblemStats &st) {
 bool provable(int s, const ProblemDesc &d, const Contract &c,
               const ProblemStats &st) {
   const basis::Table *t = find_basis(s);
-  if (!t)
+  if (!t || (c.accuracy == Accuracy::FixedModuli && s != c.moduli))
     return false;
   BitBudget q = budget(*t, d.k, st);
   return q.ok && contract_holds(c, st, d.k, q.qa, q.qb);
@@ -309,7 +309,7 @@ int PlanCache::select(const ProblemDesc &d, const Contract &c,
   }
   auto bin = [](int64_t x) { return int(std::bit_width(uint64_t(x))); };
   // Column-major binary64 is the only layout / dtype so far.
-  Key key{int(st.product.windows), st.split.outliers, kArch, int(kPlanVersion), d.trans_a,
+  Key key{int(st.product.windows), st.split.outliers, kArch, int(kPlanVersion) | c.moduli << 8, d.trans_a,
           d.trans_b,    bin(d.m),          bin(d.n),
           bin(d.k),     st.a.need_bits,    st.b.need_bits,
           int(c.accuracy), std::bit_cast<uint64_t>(c.atol),

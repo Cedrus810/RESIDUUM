@@ -1,5 +1,5 @@
 #!/bin/bash
-# Hardware counters of the heaviest launch of each integral kernel, on fulda (one program run per kernel).
+# Hardware counters of the heaviest launch of each integral kernel, on gpu-host (one program run per kernel).
 #   ncu.sh            all kernels, --set full
 #   SET="--section LaunchStats" OUT=dir ncu.sh    dry run
 set -eo pipefail

@@ -1,6 +1,7 @@
 #pragma once
 // Stage times of one call from events recorded on its stream. Recording never
-// blocks; resolve() waits for the events of this call only.
+// blocks; resolve() waits for the events of this call only. Nor does it throw: a call that has
+// begun to write C must not end for want of memory for its times. The stage is then missing.
 #include <cuda_runtime.h>
 #include <vector>
 namespace residuum::runtime {
@@ -19,11 +20,19 @@ public:
     used_ = 0;
     marks_.clear();
   }
-  int begin(cudaStream_t s, Stage stage) {
-    marks_.push_back({stage, record(s), nullptr});
+  int begin(cudaStream_t s, Stage stage) noexcept {
+    try {
+      marks_.push_back({stage, nullptr, nullptr});
+    } catch (...) {
+      return -1;
+    }
+    marks_.back().a = record(s);
     return int(marks_.size()) - 1;
   }
-  void end(cudaStream_t s, int mark) { marks_[size_t(mark)].b = record(s); }
+  void end(cudaStream_t s, int mark) noexcept {
+    if (mark >= 0)
+      marks_[size_t(mark)].b = record(s);
+  }
   // Milliseconds per stage. Stages that did not finish count as 0.
   bool resolve(float (&ms)[int(Stage::Count)]) {
     for (auto &x : ms)
@@ -44,14 +53,19 @@ private:
     Stage stage;
     cudaEvent_t a, b;
   };
-  cudaEvent_t record(cudaStream_t s) {
+  cudaEvent_t record(cudaStream_t s) noexcept {
     if (!enabled_)
       return nullptr;
     if (used_ == events_.size()) {
-      cudaEvent_t e;
-      if (cudaEventCreate(&e))
+      try {
+        events_.push_back(nullptr);
+      } catch (...) {
         return nullptr;
-      events_.push_back(e);
+      }
+      if (cudaEventCreate(&events_.back())) {
+        events_.pop_back();
+        return nullptr;
+      }
     }
     cudaEvent_t e = events_[used_++];
     return cudaEventRecord(e, s) ? nullptr : e;

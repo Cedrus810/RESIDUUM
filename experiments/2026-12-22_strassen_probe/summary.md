@@ -1,4 +1,4 @@
-# 模环上的 1 层 Strassen-Winograd · fulda RTX 5090 · 2026-12-22
+# 模环上的 1 层 Strassen-Winograd · gpu-host RTX 5090 · 2026-12-22
 
 计划第 1 项，规则是端到端净赚才接入。驱动 620.70.10，nvcc 13.4.92，cuBLAS 13.8.0。计时只在没有其他计算进程时进行。
 

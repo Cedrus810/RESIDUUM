@@ -1,0 +1,8 @@
+2026-12-28 19:33:32 start
+NVIDIA GeForce RTX 5090, 620.70.10, 575.00 W
+check chk_nt_small (NT 64x48x128): rms_6x=2.239e-07 rms_native=2.098e-07
+check chk_nn_small (NN 64x48x128): rms_6x=2.268e-07 rms_native=2.046e-07
+check chk_nt_med (NT 128x96x512): rms_6x=3.562e-07 rms_native=1.546e-07
+check chk_nn_med (NN 128x96x512): rms_6x=3.651e-07 rms_native=1.554e-07
+ALL CHECKS PASS
+2026-12-28 19:34:02 end

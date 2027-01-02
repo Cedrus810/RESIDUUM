@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# fulda, repo root. One after another: each timing waits for a quiet GPU by itself.
+# gpu-host, repo root. One after another: each timing waits for a quiet GPU by itself.
 export LD_LIBRARY_PATH=/usr/local/cuda-13.4/lib64
 B=build_gates L=logs_gates; mkdir -p $L
 $B/crossover > $L/crossover.csv 2> $L/crossover.err; echo "crossover rc=$?"

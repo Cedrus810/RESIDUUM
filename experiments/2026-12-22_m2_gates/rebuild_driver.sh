@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# fulda, repo root: after a change of dgemm.cu only, relink what depends on it.
+# gpu-host, repo root: after a change of dgemm.cu only, relink what depends on it.
 set -eo pipefail
 C=/usr/local/cuda-13.4 O=build_t23; F="-O3 -std=c++20 -arch=sm_120 --expt-relaxed-constexpr --expt-extended-lambda -Isrc -Iinclude -Itests -Ithird_party/cutlass/include"
 $C/bin/nvcc $F -c src/blas/gemm/dgemm.cu -o $O/obj/dgemm.o

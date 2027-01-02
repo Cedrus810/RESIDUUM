@@ -1,6 +1,6 @@
 # M3 Task 24 · LD_PRELOAD 拦截器，以及 M2 收尾的两处修正 · 2026-12-22
 
-起因：D-M2 审阅意见。先在本机 181（RTX 2080 Ti）写和测，fulda 空出来后在 RTX 5090 上测，步骤见 [fulda.sh](fulda.sh)。
+起因：D-M2 审阅意见。先在本机 181（RTX 2080 Ti）写和测，gpu-host 空出来后在 RTX 5090 上测，步骤见 [gpu-host.sh](gpu-host.sh)。
 
 **结论**
 

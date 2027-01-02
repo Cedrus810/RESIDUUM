@@ -19,6 +19,13 @@ enum class Accuracy : int32_t {
   /* U2: bound_ij <= 1e-14 * |A_i|_inf * |B_j|_inf. This is a norm proxy, not
    * |A||B|: no promise on the relative error of small or cancelled entries. */
   FastFp64 = 2,
+  /* No less accurate than native DGEMM, estimated from sampled elements (ErrorSample),
+   * not proved. Where the sample cannot tell, NativeCompat takes over. The default of
+   * the public interface. */
+  NativeLevel = 3,
+  /* Internal, for comparisons at equal cost: Contract::moduli moduli, no accuracy target.
+   * Zero-sync path requires finite inputs (does not sync to check NaN/Inf). */
+  FixedModuli = 4,
 };
 
 struct Contract {
@@ -28,6 +35,13 @@ struct Contract {
   /* NativeCompat, internal: the product is a term of a sum (ADR-0017). Its bound stays
    * 2^kPartialError (|A||B|)_ij below u (|A||B|)_ij, which pays for the additions. */
   bool term = false;
+  int32_t moduli = 0; /* FixedModuli only */
 };
+/* For the paths that take no sample: NativeCompat promises more than NativeLevel. */
+inline Contract proved(Contract c) {
+  if (c.accuracy == Accuracy::NativeLevel)
+    c.accuracy = Accuracy::NativeCompat;
+  return c;
+}
 
 } // namespace residuum

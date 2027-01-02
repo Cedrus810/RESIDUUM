@@ -54,6 +54,16 @@ class BenchTable(unittest.TestCase):
         ours, = [r for r in b.table(found, True).splitlines() if "| RESIDUUM |" in r]
         self.assertIn(f"{8e-9 * 4096**3 / 10:.2f}", ours)
 
+    def test_types_in_one_file_stay_apart(self):
+        with tempfile.TemporaryDirectory() as d:
+            path = pathlib.Path(d) / "r.csv"
+            with open(path, "w", newline="") as f:
+                csv.writer(f).writerows([HEAD + ["type"], line(0, "residuum", [1] * 3) + ["d"],
+                                         line(0, "residuum", [9] * 3) + ["z"]])
+            for complex_, ms in ((False, 1), (True, 9)):
+                p, = b.load(path, complex_)["uniform", 4096]
+                self.assertEqual((p.processes, p.median), (1, ms))
+
     def test_one_bad_process_disqualifies(self):
         rows = dict(b.rows_for(points([
             line(0, "residuum", [10] * 3), line(1, "residuum", [10] * 3),
@@ -72,6 +82,18 @@ class BenchTable(unittest.TestCase):
         self.assertIn("inf（不满足）", text)
         widths = {l.count("|") for l in text.splitlines()}
         self.assertEqual(len(widths), 1, text)
+
+    def test_ratio_just_above_one_fails_contract(self):
+        pts = points([
+            line(0, "residuum", [10] * 3),
+            line(0, "gemmul8_int8", [5] * 3, 15, 1, ratio=1.00004),
+            line(0, "gemmul8_int8", [6] * 3, 16, 1, ratio=1.0000001),
+        ])
+        rows = dict(b.rows_for(pts["uniform", 4096]))
+        self.assertIsNone(rows["GEMMul8 事后最优，满足契约界"])
+        text = b.table(pts)
+        self.assertIn("1.00004（不满足）", text)
+        self.assertNotIn(" 1（不满足）", text)
 
 
 if __name__ == "__main__":

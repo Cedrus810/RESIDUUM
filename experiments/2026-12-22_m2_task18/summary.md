@@ -2,7 +2,7 @@
 
 2026-12-22。U1–U3 取 B 册默认。只做正确性，**没有测速**。
 
-**平台：** `fulda` RTX 5090，驱动 620.70.10，nvcc 13.4.92；CPU 侧在本机 `build/m2-cpu`。构建命令见 [build.sh](build.sh)，`src/kernels/sm120` 没有改动，复用 12-21 的目标文件。
+**平台：** `gpu-host` RTX 5090，驱动 620.70.10，nvcc 13.4.92；CPU 侧在本机 `build/m2-cpu`。构建命令见 [build.sh](build.sh)，`src/kernels/sm120` 没有改动，复用 12-21 的目标文件。
 
 ## 1. 交付
 

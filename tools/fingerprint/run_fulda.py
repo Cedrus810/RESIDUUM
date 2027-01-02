@@ -1,4 +1,4 @@
-"""Run on fulda from the project root. No persistent PATH or install changes."""
+"""Run on gpu-host from the project root. No persistent PATH or install changes."""
 from datetime import datetime
 from pathlib import Path
 import subprocess

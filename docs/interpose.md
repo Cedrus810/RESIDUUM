@@ -17,6 +17,7 @@ RESIDUUM_TUNING=/路径/rtx5090.txt ./程序
 | `RESIDUUM_TUNING=文件` | 小矩阵走原生的实测数据（`tools/autotune/data/`）。**建议总是设**：不设时小矩阵也会走 RESIDUUM，比原生慢 |
 | `RESIDUUM_WORKSPACE_MB=数字` | 每次调用最多用多少显存，默认不限。放不下时分块，结果不变 |
 | `RESIDUUM_BUDGET=performance`、`balanced`、`background` | 一次占用多少 GPU，结果逐位不变，见 [contracts](contracts.md) §4。GPU 同时带桌面或别的程序时用 `background` |
+| `RESIDUUM_ACCURACY=compat`、`level` | 精度契约，默认 `compat`（严格证明 `RESIDUUM_ACCURACY_NATIVE_COMPAT`）；设为 `level` 切到抽样估算 `RESIDUUM_ACCURACY_NATIVE_LEVEL` |
 | `RESIDUUM_INTERPOSE_LOG=文件` | 每次调用追加一行 JSON：形状、选路、原因、模数。不等待 GPU |
 | `RESIDUUM_INTERPOSE_TIMES=1` | 日志里再加一项 `ms`：扫描、同步、下界、编码、模乘、还原、原生和总时间（GPU 事件，毫秒）。**每次调用都会等 GPU 做完**，只用来分析，不要拿这次运行比速度。直接交给 cuBLAS 的调用没有时间 |
 | `RESIDUUM_INTERPOSE_SAVE=目录` | 把实际相乘的 A、B 存成 `call<序号>.bin`，给 [check_saved](../benchmarks/gemm/check_saved.cu) 离线核对误差。会等 GPU 并写盘，不要拿这次运行比速度。批量调用只存第一个成员，复数调用不存 |

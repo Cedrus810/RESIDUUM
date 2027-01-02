@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# fulda, repo root, GPU to itself: the version after the optimization list (build_opt) by
+# gpu-host, repo root, GPU to itself: the version after the optimization list (build_opt) by
 # docs/bench_protocol.md. Resumes: repeat the same command.
 B=build_opt O=experiments/2026-12-23_opt_protocol/out; mkdir -p $O
 say() { echo "$(date '+%F %T') $*"; }

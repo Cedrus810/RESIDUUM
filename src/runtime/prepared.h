@@ -6,6 +6,8 @@
 #include "dispatcher/features/stats.h"
 #include <cuda_runtime.h>
 #include <cstdint>
+#include <memory>
+#include <mutex>
 #include <utility>
 #include <vector>
 namespace residuum::runtime {
@@ -26,6 +28,10 @@ struct Prepared {
   size_t bytes;
   dispatch::SideStats host_side;
   cudaEvent_t ready;
-  std::vector<std::pair<cudaStream_t, cudaEvent_t>> uses; // last use per stream
+  std::shared_ptr<const int> alive; // expires with the object: BoundCache entries follow it
+  // Last use per stream. The only part that calls change: handles are independent, so two
+  // threads may use one object at a time.
+  mutable std::mutex lock;
+  mutable std::vector<std::pair<cudaStream_t, cudaEvent_t>> uses;
 };
 } // namespace residuum::runtime

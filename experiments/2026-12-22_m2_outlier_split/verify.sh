@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# On fulda, repo root: tests, memcheck and benchmark of the outlier split.
+# On gpu-host, repo root: tests, memcheck and benchmark of the outlier split.
 # Waits for an idle GPU; a benchmark size is accepted only if no other compute
 # process was present before, during (polled) or after it, and is retried otherwise.
 set -o pipefail

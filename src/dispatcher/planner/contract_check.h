@@ -3,10 +3,23 @@
 // the planner (host) and behind a FixedPlan (device).
 #include "arithmetic/bounds/directed.h"
 #include "arithmetic/crt/partial.h"
+#include "arithmetic/rns/basis.h"
 #include "dispatcher/features/stats.h"
 #include "dispatcher/planner/contract.h"
 #include <bit>
+#include <cmath>
 namespace residuum::dispatch {
+// Conservative Cauchy-Schwarz L2 radius R_s so that ||quant(a)||_2 ||quant(b)||_2 < P/2
+// with margin for FP32 L2 reduction and log2f rounding.
+inline double cs_radius(int s, int64_t k) {
+  const auto *t = arith::find_basis(s);
+  if (!t || k < 1)
+    return 0.0;
+  double log2_p = 0.0;
+  for (int l = 0; l < s; ++l)
+    log2_p += std::log2(double(t->moduli[l]));
+  return std::exp2(0.5 * (log2_p - 1.0)) * 0.998 - 0.5 * std::sqrt(double(k));
+}
 RESIDUUM_HD arith::Up up_from_float(float x) { // exact, x finite and >= 0
   const uint32_t b = std::bit_cast<uint32_t>(x), e = b >> 23;
   return arith::up_make((b & 0x7fffff) | (e ? 1u << 23 : 0), int32_t(e ? e : 1) - 150);
@@ -47,6 +60,8 @@ RESIDUUM_HD bool contract_check(const Contract &c, const ProblemStats &st,
   const SideStats &a = st.a, &b = st.b;
   if (a.nonfinite || b.nonfinite || k < 1 || qa < 1 || qb < 1)
     return false;
+  if (c.accuracy == Accuracy::FixedModuli)
+    return true;
   bool exact_a = qa >= a.need_bits, exact_b = qb >= b.need_bits;
   if (!a.nonzero || !b.nonzero)
     return true; // the product is exactly 0
@@ -56,6 +71,18 @@ RESIDUUM_HD bool contract_check(const Contract &c, const ProblemStats &st,
       return false;
   } else if (exact_a && exact_b) {
     return true; // the bound is exactly 0
+  }
+  if (c.accuracy == Accuracy::NativeLevel) {
+    // At every sampled pair, expected error no larger than native. An estimate: binary64.
+    const ErrorSample &e = st.sample;
+    if (!e.pairs || e.unresolved)
+      return false;
+    const auto quarter = [](int q) { // 4^-q, q <= 127
+      return std::bit_cast<double>(uint64_t(1023 - 2 * q) << 52);
+    };
+    return (exact_a ? 0 : quarter(qa) * double(e.noise_a)) +
+               (exact_b ? 0 : quarter(qb) * double(e.noise_b)) <=
+           quarter(53) / 2;
   }
   const Up kk = up_make(uint64_t(k), 0), zero{0, 0};
   if (c.accuracy == Accuracy::NativeCompat) {

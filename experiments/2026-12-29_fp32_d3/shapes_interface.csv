@@ -1,0 +1,17 @@
+name,op,M,N,K,source
+sq2048_nt,NT,2048,2048,2048,synthetic
+sq2048_nn,NN,2048,2048,2048,synthetic
+sq4096_nt,NT,4096,4096,4096,synthetic
+sq4096_nn,NN,4096,4096,4096,synthetic
+sq8192_nt,NT,8192,8192,8192,synthetic
+sq8192_nn,NN,8192,8192,8192,synthetic
+m2048_n1024_k512_nt,NT,2048,1024,512,synthetic
+m2048_n1024_k512_nn,NN,2048,1024,512,synthetic
+m4096_n512_k512_nt,NT,4096,512,512,synthetic
+m4096_n512_k512_nn,NN,4096,512,512,synthetic
+m4096_n1024_k1024_nt,NT,4096,1024,1024,synthetic
+m4096_n1024_k1024_nn,NN,4096,1024,1024,synthetic
+m16384_n1024_k1024_nt,NT,16384,1024,1024,synthetic
+m16384_n1024_k1024_nn,NN,16384,1024,1024,synthetic
+m32768_n1024_k512_nt,NT,32768,1024,512,synthetic
+m32768_n1024_k512_nn,NN,32768,1024,512,synthetic

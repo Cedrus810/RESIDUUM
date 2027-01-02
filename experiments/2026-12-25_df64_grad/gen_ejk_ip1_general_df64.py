@@ -57,7 +57,7 @@ def sub(p, r, s, n=1):
 
 
 src = open(sys.argv[1] + "/rys_contract_jk_ip1.cu").read()
-# fulda's copy has an earlier attempt under this macro; upstream's code is its #else
+# gpu-host's copy has an earlier attempt under this macro; upstream's code is its #else
 src = re.sub(r"#ifdef RESIDUUM_USE_DF64\n(?:(?!#endif|#else).*\n)*(?:#else\n((?:(?!#endif).*\n)*))?#endif\n", lambda m: m[1] or "", src)
 assert "RESIDUUM" not in src
 macro = open(sys.argv[1] + "/build_rys_gxyz.cuh").read()

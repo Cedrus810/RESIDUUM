@@ -1,0 +1,5 @@
+2026-12-28 13:54:06 start
+NVIDIA GeForce RTX 5090, 620.70.10, 575.00 W
+47 variants, 0 failed
+cublas 130800, layout check, worst error / |A||B| 1.57e-07
+2026-12-28 13:55:16 end

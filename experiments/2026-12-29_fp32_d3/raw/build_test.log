@@ -1,0 +1,36 @@
+ptxas info    : 0 bytes gmem
+ptxas info    : Compiling entry function '_ZN8residuum5sm1204fp3211gemm_kernelILb0EEEv14CUtensorMap_stS3_iiiNS1_6TargetE' for 'sm_120'
+ptxas info    : Function properties for _ZN8residuum5sm1204fp3211gemm_kernelILb0EEEv14CUtensorMap_stS3_iiiNS1_6TargetE
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 251 registers, used 1 barriers
+ptxas info    : Compile time = 49.941 ms
+ptxas info    : Compiling entry function '_ZN8residuum5sm1204fp3211gemm_kernelILb1EEEv14CUtensorMap_stS3_iiiNS1_6TargetE' for 'sm_120'
+ptxas info    : Function properties for _ZN8residuum5sm1204fp3211gemm_kernelILb1EEEv14CUtensorMap_stS3_iiiNS1_6TargetE
+    104 bytes stack frame, 176 bytes spill stores, 112 bytes spill loads
+ptxas info    : Used 255 registers, used 1 barriers, 104 bytes cumulative stack size
+ptxas info    : Compile time = 66.512 ms
+ptxas info    : Compiling entry function '_ZN8residuum5sm1204fp3219pack_columns_kernelEPKflNS1_6SlicedEPNS1_6VectorE' for 'sm_120'
+ptxas info    : Function properties for _ZN8residuum5sm1204fp3219pack_columns_kernelEPKflNS1_6SlicedEPNS1_6VectorE
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 32 registers, used 1 barriers, 6144 bytes smem
+ptxas info    : Compile time = 6.041 ms
+ptxas info    : Compiling entry function '_ZN8residuum5sm1204fp3222column_exponent_kernelEPjiPNS1_6VectorE' for 'sm_120'
+ptxas info    : Function properties for _ZN8residuum5sm1204fp3222column_exponent_kernelEPjiPNS1_6VectorE
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 14 registers, used 0 barriers
+ptxas info    : Compile time = 1.651 ms
+ptxas info    : Compiling entry function '_ZN8residuum5sm1204fp3217column_max_kernelEPKfliiPj' for 'sm_120'
+ptxas info    : Function properties for _ZN8residuum5sm1204fp3217column_max_kernelEPKfliiPj
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 64 registers, used 1 barriers, 1024 bytes smem
+ptxas info    : Compile time = 7.140 ms
+ptxas info    : Compiling entry function '_ZN8residuum5sm1204fp3216pack_rows_kernelEPKflNS1_6SlicedEPNS1_6VectorE' for 'sm_120'
+ptxas info    : Function properties for _ZN8residuum5sm1204fp3216pack_rows_kernelEPKflNS1_6SlicedEPNS1_6VectorE
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 40 registers, used 1 barriers, 1024 bytes smem
+ptxas info    : Compile time = 9.596 ms
+ptxas info    : Compiling entry function '_ZN8residuum5sm1204fp3213spread_kernelEPKNS1_6VectorEiiPNS1_6SpreadE' for 'sm_120'
+ptxas info    : Function properties for _ZN8residuum5sm1204fp3213spread_kernelEPKNS1_6VectorEiiPNS1_6SpreadE
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 29 registers, used 1 barriers, 1024 bytes smem
+ptxas info    : Compile time = 9.369 ms

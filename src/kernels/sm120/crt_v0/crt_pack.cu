@@ -43,6 +43,45 @@ __global__ void crt_pack_kernel(basis::Table t, CrtQuotient quot, int64_t m, int
   }
 }
 
+template <int N, int Mode>
+__global__ void crt_pack2_kernel(basis::Table t, CrtQuotient quot, int64_t m, int64_t n,
+                                 const uint8_t *__restrict__ R,
+                                 const int32_t *__restrict__ a,
+                                 const int32_t *__restrict__ b,
+                                 uint64_t *__restrict__ C, int64_t ldc,
+                                 Epilogue epi) {
+  int64_t i = (int64_t(blockIdx.x) * kCrtThreads + threadIdx.x) * 2;
+  if (i >= m)
+    return;
+  int64_t plane_stride = m * n;
+  int2 ai = *reinterpret_cast<const int2 *>(a + i);
+  for (int64_t j = blockIdx.y; j < n; j += gridDim.y) {
+    int64_t elem = j * m + i;
+    WideUint<N> s0{}, s1{};
+#pragma unroll 4
+    for (int l = 0; l < t.s; ++l) {
+      uint16_t r2 = *reinterpret_cast<const uint16_t *>(R + int64_t(l) * plane_stride + elem);
+      const uint32_t *w = t.weights[l];
+      mul_add_small(s0, w, r2 & 0xffu);
+      mul_add_small(s1, w, r2 >> 8);
+    }
+    int32_t bj = b[j];
+    bool neg0 = center(s0, t.P, quot);
+    bool neg1 = center(s1, t.P, quot);
+    uint64_t t0 = pack_limbs(s0.limb, neg0, ai.x + bj);
+    uint64_t t1 = pack_limbs(s1.limb, neg1, ai.y + bj);
+    auto *dst = reinterpret_cast<ulonglong2 *>(C + j * ldc + i);
+    if constexpr (Mode == 2) {
+      ulonglong2 old = *dst;
+      *dst = make_ulonglong2(epilogue_apply<Mode>(epi, t0, old.x),
+                             epilogue_apply<Mode>(epi, t1, old.y));
+    } else {
+      *dst = make_ulonglong2(epilogue_apply<Mode>(epi, t0, 0),
+                             epilogue_apply<Mode>(epi, t1, 0));
+    }
+  }
+}
+
 } // namespace
 
 int crt_pack(cudaStream_t s, const basis::Table &t, int64_t m, int64_t n,
@@ -54,7 +93,12 @@ int crt_pack(cudaStream_t s, const basis::Table &t, int64_t m, int64_t n,
       t.crt_e_limbs > basis::kMaxLimbs || m <= 0 || n <= 0 || ldc < m || !R ||
       !a || !b || !C)
     return 1;
-  int64_t gx = (m + kCrtThreads - 1) / kCrtThreads;
+  const bool vec2 = !part && (m & 1) == 0 && (ldc & 1) == 0 &&
+                    (reinterpret_cast<uintptr_t>(R) & 1) == 0 &&
+                    (reinterpret_cast<uintptr_t>(a) & 7) == 0 &&
+                    (reinterpret_cast<uintptr_t>(C) & 15) == 0;
+  int64_t gx = vec2 ? (m / 2 + kCrtThreads - 1) / kCrtThreads
+                    : (m + kCrtThreads - 1) / kCrtThreads;
   int64_t gy = n < 65535 ? n : 65535;
   if (gx > INT32_MAX)
     return 1;
@@ -65,37 +109,25 @@ int crt_pack(cudaStream_t s, const basis::Table &t, int64_t m, int64_t n,
   const PartialSum to = part ? *part : PartialSum{};
   auto launch = [&](auto mode_c) -> int {
     constexpr int M = decltype(mode_c)::value;
+    auto run = [&](auto limbs_c) {
+      constexpr int L = decltype(limbs_c)::value;
+      if constexpr (M < kPart) {
+        if (vec2) {
+          crt_pack2_kernel<L, M><<<grid, block, 0, s>>>(t, quot, m, n, R, a, b, out, ldc, epi);
+          return;
+        }
+      }
+      crt_pack_kernel<L, M><<<grid, block, 0, s>>>(t, quot, m, n, R, a, b, out, ldc, epi, to);
+    };
     switch (t.crt_e_limbs) {
-    case 1:
-      crt_pack_kernel<1, M><<<grid, block, 0, s>>>(t, quot, m, n, R, a, b, out, ldc, epi,
-                                                       to);
-      break;
-    case 2:
-      crt_pack_kernel<2, M><<<grid, block, 0, s>>>(t, quot, m, n, R, a, b, out, ldc, epi,
-                                                       to);
-      break;
-    case 3:
-      crt_pack_kernel<3, M><<<grid, block, 0, s>>>(t, quot, m, n, R, a, b, out, ldc, epi,
-                                                       to);
-      break;
-    case 4:
-      crt_pack_kernel<4, M><<<grid, block, 0, s>>>(t, quot, m, n, R, a, b, out, ldc, epi,
-                                                       to);
-      break;
-    case 5:
-      crt_pack_kernel<5, M><<<grid, block, 0, s>>>(t, quot, m, n, R, a, b, out, ldc, epi,
-                                                       to);
-      break;
-    case 6:
-      crt_pack_kernel<6, M><<<grid, block, 0, s>>>(t, quot, m, n, R, a, b, out, ldc, epi,
-                                                       to);
-      break;
-    case 7:
-      crt_pack_kernel<7, M><<<grid, block, 0, s>>>(t, quot, m, n, R, a, b, out, ldc, epi,
-                                                       to);
-      break;
-    default:
-      return 1;
+    case 1: run(std::integral_constant<int, 1>{}); break;
+    case 2: run(std::integral_constant<int, 2>{}); break;
+    case 3: run(std::integral_constant<int, 3>{}); break;
+    case 4: run(std::integral_constant<int, 4>{}); break;
+    case 5: run(std::integral_constant<int, 5>{}); break;
+    case 6: run(std::integral_constant<int, 6>{}); break;
+    case 7: run(std::integral_constant<int, 7>{}); break;
+    default: return 1;
     }
     return 0;
   };

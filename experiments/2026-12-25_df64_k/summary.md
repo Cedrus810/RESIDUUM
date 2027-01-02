@@ -4,7 +4,7 @@
 
 起因：上一步（[记录第 9 节](../2026-12-24_track_n/summary.md)）SCF 只快 8%，因为 K 内核里只有求根用了 `df64`。
 
-**结果（fulda RTX 5090，16 H2O，def2-TZVPP，B3LYP 直接积分，不开拦截器，都是 12 轮）：**
+**结果（gpu-host RTX 5090，16 H2O，def2-TZVPP，B3LYP 直接积分，不开拦截器，都是 12 轮）：**
 
 | 版本 | SCF s | 梯度 s | 合计 s | 能量差 Ha | 梯度最大差 Ha/Bohr |
 |---|---|---|---|---|---|
@@ -35,7 +35,7 @@
 
 ## 在 5090 上跑
 
-fulda 的 `/path/to/gpu4pyscf_df64/df64_k`。Python 用本地盘的 `../venv`（用户 2026-12-25 同意建；numpy 2.5.3、pyscf 2.14.0、gpu4pyscf 1.8.1、cupy 14.3.0），几秒导入完，不要再用 NFS 上的 `pyscf-env`。
+gpu-host 的 `/path/to/gpu4pyscf_df64/df64_k`。Python 用本地盘的 `../venv`（用户 2026-12-25 同意建；numpy 2.5.3、pyscf 2.14.0、gpu4pyscf 1.8.1、cupy 14.3.0），几秒导入完，不要再用 NFS 上的 `pyscf-env`。
 
 ```sh
 ./check_base write ref.bin 30 && ./check_df64 compare ref.bin 30   # 逐类误差和耗时；原子数不要再大，文件按平方增长

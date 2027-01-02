@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# fulda, repo root: shared library, interposer and host adapter with ZGEMM, then their tests.
+# gpu-host, repo root: shared library, interposer and host adapter with ZGEMM, then their tests.
 # build_abi.sh build | test
 C=/usr/local/cuda-13.4 O=${OUT:-build_zl}; L=logs_${O#build_}; mkdir -p $L; renice -n 19 $$ > /dev/null
 [ "$1" = test ] || {

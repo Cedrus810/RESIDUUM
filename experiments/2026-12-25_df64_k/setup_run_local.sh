@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# fulda: a Python environment on the local disk (pyscf-env is on a slow NFS), then bench.py with it.
+# gpu-host: a Python environment on the local disk (pyscf-env is on a slow NFS), then bench.py with it.
 set -eo pipefail
 cd "$(dirname "$0")"; V=/path/to/gpu4pyscf_df64/venv
 if [ ! -f $V/READY ]; then

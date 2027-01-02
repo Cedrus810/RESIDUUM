@@ -4,7 +4,7 @@
 
 分两步，都只改任务怎么分给 SM，不改算术：先把任务切小，再把原函数循环也切开。
 
-**最终结果**（fulda RTX 5090，B3LYP 直接积分，SCF + 梯度，`final.log`；16 H2O 是两次的平均，其余各一遍；原生取自之前的测量）：
+**最终结果**（gpu-host RTX 5090，B3LYP 直接积分，SCF + 梯度，`final.log`；16 H2O 是两次的平均，其余各一遍；原生取自之前的测量）：
 
 | 体系 | 原生 s | 只切小任务 s | **再切原函数 s** | 比原生 | 能量差 Ha | 梯度最大差 Ha/Bohr |
 |---|---|---|---|---|---|---|
@@ -18,7 +18,7 @@
 
 **比原生的倍数是 `df64` 和任务切分合起来的，`df64` 自己是 1.8–2.3 倍**，见最后一节「对照」。
 
-现在用的库：fulda `gpu4pyscf/lib/libgvhf_rys_df64_p.so`、`libgvhf_md_df64_p.so`，`build.sh` 生成，构建目录 `build_prims`。
+现在用的库：gpu-host `gpu4pyscf/lib/libgvhf_rys_df64_p.so`、`libgvhf_md_df64_p.so`，`build.sh` 生成，构建目录 `build_prims`。
 
 ## 第一步：切小任务
 
@@ -61,7 +61,7 @@
 - 5090 上逐类和上游的双精度内核比（`check.sh`，16 个原子，`check_{k,grad,j}.log`）：K 55 类、梯度 55 类、J 28 类，超过 1e-9 的为 0。
 - 同一密度下和切之前的 `df64` 库比：J ≤ 3.3e-13，K ≤ 5.3e-15，梯度 ≤ 3e-12。
 
-这一版的库：fulda `gpu4pyscf/lib/libgvhf_rys_df64_kgt.so`、`libgvhf_md_df64_t.so`，由当时的 `split_tasks.py` 生成（fulda 上留有 `split_tasks_t.py`、`build_t.sh`）。
+这一版的库：gpu-host `gpu4pyscf/lib/libgvhf_rys_df64_kgt.so`、`libgvhf_md_df64_t.so`，由当时的 `split_tasks.py` 生成（gpu-host 上留有 `split_tasks_t.py`、`build_t.sh`）。
 
 ### 换体系（2026-12-25 18:15，各一遍，`systems.log`）
 

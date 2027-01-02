@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Build the M2 Task 19 (SyncPlan part) GPU tests on fulda (run from the synced repo root).
+# Build the M2 Task 19 (SyncPlan part) GPU tests on gpu-host (run from the synced repo root).
 # Usage: bash experiments/2026-12-22_m2_task19_sync/build.sh OUT_DIR [KERNEL_OBJ_DIR]
 # KERNEL_OBJ_DIR: reuse the objects of src/kernels/sm120 and epilogue.cu, which
 # Task 18 and 19 did not change (fused_v1.cu alone compiles for about 3 minutes).

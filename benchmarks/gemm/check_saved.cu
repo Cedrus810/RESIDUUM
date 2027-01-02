@@ -112,7 +112,7 @@ int main(int argc, char **argv) {
           native = ratio;
         t.worse += ratio > 1 && ratio > native;
       }
-      printf("%s,%lld,%lld,%lld,%d,%d,%s,%s,%.4g,%.3g,%.3e,%s\n", file.c_str(), s.m, s.n, s.k, s.ta,
+      printf("%s,%lld,%lld,%lld,%d,%d,%s,%s,%.17g,%.3g,%.3e,%s\n", file.c_str(), s.m, s.n, s.k, s.ta,
              s.tb, name.c_str(), rc ? ("failed rc=" + std::to_string(rc)).c_str() : "ok", ratio, ulp,
              elem, rc ? "" : note().c_str());
     };

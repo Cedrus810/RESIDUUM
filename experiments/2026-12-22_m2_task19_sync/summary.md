@@ -1,6 +1,6 @@
 # M2 Task 19（SyncPlan 部分）· 原生回退与分块 · 2026-12-22
 
-接着 [Task 18](../2026-12-22_m2_task18/summary.md) 做。B 册 Task 19 的七项里，这次完成第 1 项（Path C）、第 2 项的 `SyncPlan`、第 4 项的 M/N 分块（B 册默认的 streaming 方式）。**平台：** `fulda` RTX 5090，驱动 620.70.10，nvcc 13.4.92，[build.sh](build.sh)。
+接着 [Task 18](../2026-12-22_m2_task18/summary.md) 做。B 册 Task 19 的七项里，这次完成第 1 项（Path C）、第 2 项的 `SyncPlan`、第 4 项的 M/N 分块（B 册默认的 streaming 方式）。**平台：** `gpu-host` RTX 5090，驱动 620.70.10，nvcc 13.4.92，[build.sh](build.sh)。
 
 ## 1. 交付
 

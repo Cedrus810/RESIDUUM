@@ -289,7 +289,7 @@ residuum_status residuum_release(residuum_handle h, residuum_prepared p);
 
 **行为约定（§9.2）：**
 - 独立的 `libresiduum_interpose.so`，只在环境变量 `RESIDUUM_INTERPOSE=1` 时生效；未设置时每个被拦截符号直接跳到真实符号（零行为变化）。
-- 第一版只拦截 `cublasDgemm_v2`（及 64-bit 变体，若 fulda 的 `libcublas.so.13` 导出）。导出符号清单以 `nm -D /usr/local/cuda-13.4/lib64/libcublas.so.13` 实际输出为准，记入 `docs/interpose.md`。
+- 第一版只拦截 `cublasDgemm_v2`（及 64-bit 变体，若 gpu-host 的 `libcublas.so.13` 导出）。导出符号清单以 `nm -D /usr/local/cuda-13.4/lib64/libcublas.so.13` 实际输出为准，记入 `docs/interpose.md`。
 - 真实符号用 `dlsym(RTLD_NEXT, …)` 解析；线程局部 reentrancy guard：RESIDUUM 内部的 Path C 调用 cuBLAS 时不得再次进入拦截逻辑。
 - 从调用方 handle **只读**取：stream、pointer mode、math mode / 模拟设置、是否处于 graph capture。任何一项读不出来或值不认识 → 透传（Global Constraint 18）。绝不调用调用方 handle 的任何 setter。
 - 映射：每个 `cublasHandle_t` 懒创建一个 `residuum_handle`（弱映射表，`cublasDestroy` 被调用时一并销毁——因此 `cublasDestroy_v2` 也要拦截，仅用于清理）。
@@ -322,7 +322,7 @@ residuum_status residuum_release(residuum_handle h, residuum_prepared p);
 - runtime budgets：`performance/balanced/background` 三档只改 workspace 预算、单次 kernel 的工作量上限、stream priority（§9.3）；**测试必须证明三档的输出逐位相同**。
 
 **必测：**
-- [ ] LP64 / ILP64 各自：四种 trans × row/column-major × alpha/beta 四组 → 与参考 BLAS（系统 OpenBLAS 或参考实现；具体用哪个由施工方查 181/fulda 上现有的并写明）误差在契约内。
+- [ ] LP64 / ILP64 各自：四种 trans × row/column-major × alpha/beta 四组 → 与参考 BLAS（系统 OpenBLAS 或参考实现；具体用哪个由施工方查 181/gpu-host 上现有的并写明）误差在契约内。
 - [ ] 无数据文件 → 100% 透传（计数器）。
 - [ ] 三档 budget → 输出 `memcmp` 相同。
 - [ ] 盈亏平衡表：N ∈ {256,…,8192} 的 host 端到端（含 H2D/D2H）vs 原 BLAS，E2。

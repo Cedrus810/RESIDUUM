@@ -1,0 +1,7 @@
+========= COMPUTE-SANITIZER
+PASS bad arguments: refused, C untouched
+PASS empty products
+PASS workspace limit and graph capture go native
+PASS one weight for forward and gradient, prepared again after a change
+ALL SGEMM TESTS PASSED
+========= ERROR SUMMARY: 0 errors

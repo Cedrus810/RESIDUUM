@@ -4,7 +4,7 @@
 // interface; the C ABI is Task 21.
 //
 // Threads: one handle must not be used by two threads at once (as in cuBLAS);
-// different handles are independent. One handle may enqueue on several streams:
+// different handles are independent, also when they use the same prepared operands. One handle may enqueue on several streams:
 // a workspace is handed to another stream only after its last call finished.
 // Contract::workspace_limit bounds the workspace of one call, not the memory of
 // the process.
@@ -27,8 +27,9 @@ struct Options {
 struct Diagnostics {
   blas::DgemmPath path;
   dispatch::KernelPlan plan; // scheme and fallback_reason included
-  int proved; // 1 = the contract was proved, 0 = not (native result, or C unchanged)
-  size_t workspace_bytes;
+  int proved;    // 1 = the contract was proved
+  int estimated; // 1 = NativeLevel by its sample. Neither: native result, or C unchanged
+  size_t workspace_bytes, head_bytes; // see DgemmDiag
   float ms[int(Stage::Count)];
 };
 
@@ -74,6 +75,8 @@ int zgemm(Handle *, cudaStream_t, const Contract &, const ComplexArgs &, bool al
 int load_tuning(Handle *, const char *path);
 // Plan of the last call. Host data, never waits.
 int plan_info(const Handle *, dispatch::KernelPlan *);
+// The last call failed before it got here: nothing of the one before may be reported for it.
+void forget_call(Handle *);
 // Everything the driver reported about the last call.
 const blas::DgemmDiag &last_call(const Handle *);
 // Waits for the last call only, not for the device or the stream. Not available
@@ -93,6 +96,7 @@ int prepare(Handle *, cudaStream_t, const Contract &, Role, char trans, int64_t 
 // Rescans X and compares the statistics. A debugging aid: equal statistics do not
 // prove equal data.
 int prepared_validate(Handle *, cudaStream_t, const Prepared *, bool *unchanged);
-// Waits for the last use on every stream, then frees the object.
+// Waits for the last use on every stream, then frees the object. No call may still be about to
+// use it.
 int release(Prepared *);
 } // namespace residuum::runtime

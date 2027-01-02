@@ -1,4 +1,4 @@
-# M2 Task 23 · 验收包 · fulda RTX 5090 · 2026-12-22
+# M2 Task 23 · 验收包 · gpu-host RTX 5090 · 2026-12-22
 
 驱动 620.70.10，nvcc 13.4.92，cuBLAS 13.8.0，GEMMul8 v3.5.8（`a94ac1c`）。
 

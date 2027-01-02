@@ -16,7 +16,7 @@
 
 | 机器 | GPU | 工具链 | 缺什么 |
 |---|---|---|---|
-| fulda（`ssh user@host`） | RTX 5090 32607 MiB，compute cap 12.0，驱动 615.71.09 | CUDA 13.4.2 在 `/usr/local/cuda-13.4`（cuBLAS 13.8.0.4，带 `ncu`、`compute-sanitizer`）；g++ 14.3.1；Python 3.12.14；24 核 / 62 GB；能看到 NFS `/path/to/residuum` | `nvcc` 不在 PATH；没有 `cmake`、`ninja`；没有 `/usr/include/gmp.h`、`mpfr.h` |
+| gpu-host（`ssh user@host`） | RTX 5090 32607 MiB，compute cap 12.0，驱动 615.71.09 | CUDA 13.4.2 在 `/usr/local/cuda-13.4`（cuBLAS 13.8.0.4，带 `ncu`、`compute-sanitizer`）；g++ 14.3.1；Python 3.12.14；24 核 / 62 GB；能看到 NFS `/path/to/residuum` | `nvcc` 不在 PATH；没有 `cmake`、`ninja`；没有 `/usr/include/gmp.h`、`mpfr.h` |
 | 181（本机） | RTX 2080 Ti 11 GB，compute cap 7.5 | CUDA 13.5.37 在 `/opt/cuda`（cuBLAS 13.10.0.20）；gcc 16.2.1；cmake 4.5.1；~~ninja~~（2026-12-16 验收时核对：181 没有 ninja，`cpu-181` 用 Unix Makefiles）；`/usr/include/gmp.h`、`mpfr.h`；Python 3.14.10 + numpy 2.5.5 | Python 没有 gmpy2、mpmath、pytest；没有 CUTLASS |
 
 机器表里没有 RTX 4090（SM89）和 RTX 3090（SM86）。
@@ -39,19 +39,19 @@
 
 ### 已定
 
-- **D1 首发 GPU 平台 = fulda 的 RTX 5090（SM120）。** 设计稿写的首发是 4090（SM89），本计划改为：所有 GPU Task 的首发架构目录是 `src/kernels/sm120/`；`sm89/`、`sm86/` 在有硬件之前只要求**能编译**（`-arch=sm_89` / `sm_86` 通过），按 §10"无硬件时仅声明编译状态，不称运行支持"。设计稿里针对 Ada 的数字（64K registers/SM、100 KiB SMEM/SM）不得照搬到 SM120，一律以 Task 6 的设备属性查询和实测为准。
-- **D2 CPU 侧工作（算术层、oracle、生成器）在 181 上做**，因为 181 有 GMP/MPFR 头文件、cmake、ninja，fulda 没有。
+- **D1 首发 GPU 平台 = gpu-host 的 RTX 5090（SM120）。** 设计稿写的首发是 4090（SM89），本计划改为：所有 GPU Task 的首发架构目录是 `src/kernels/sm120/`；`sm89/`、`sm86/` 在有硬件之前只要求**能编译**（`-arch=sm_89` / `sm_86` 通过），按 §10"无硬件时仅声明编译状态，不称运行支持"。设计稿里针对 Ada 的数字（64K registers/SM、100 KiB SMEM/SM）不得照搬到 SM120，一律以 Task 6 的设备属性查询和实测为准。
+- **D2 CPU 侧工作（算术层、oracle、生成器）在 181 上做**，因为 181 有 GMP/MPFR 头文件、cmake、ninja，gpu-host 没有。
 
 ### 待定（施工到对应 Task 前必须由用户拍板；没拍板就停在该 Task 之前，其余照做）
 
 | 编号 | 问题 | 卡住哪些 Task | 建议 |
 |---|---|---|---|
-| D3 | fulda 上没有 cmake / ninja，`nvcc` 不在 PATH。怎么在 fulda 构建？（不允许擅自装东西 / 改环境） | Task 6 起所有 GPU Task | 用户在 fulda 提供 cmake ≥ 3.26 与 ninja（装在哪由用户定）；`CMAKE_CUDA_COMPILER` 显式指向 `/usr/local/cuda-13.4/bin/nvcc`，不改 PATH、不改 alternatives |
+| D3 | gpu-host 上没有 cmake / ninja，`nvcc` 不在 PATH。怎么在 gpu-host 构建？（不允许擅自装东西 / 改环境） | Task 6 起所有 GPU Task | 用户在 gpu-host 提供 cmake ≥ 3.26 与 ninja（装在哪由用户定）；`CMAKE_CUDA_COMPILER` 显式指向 `/usr/local/cuda-13.4/bin/nvcc`，不改 PATH、不改 alternatives |
 | D4 | CUTLASS 锁哪个 commit、放哪 | Task 7、9 起 | `third_party/cutlass/` 浅克隆固定 tag，SHA 记入 `docs/PROVENANCE.md`；需要用户同意 git clone |
-| D5 | GEMMul8 基线：克隆位置、版本、是否允许在 fulda 构建 | Task 8 | `third_party_baselines/GEMMul8/`（不进主库构建图），SHA 记入 PROVENANCE |
+| D5 | GEMMul8 基线：克隆位置、版本、是否允许在 gpu-host 构建 | Task 8 | `third_party_baselines/GEMMul8/`（不进主库构建图），SHA 记入 PROVENANCE |
 | D6 | 许可证 Apache-2.0（设计稿"待确认"） | Task 0 的 LICENSE | 用户确认前不放 LICENSE 文件，只在 README 写"许可证待定" |
 | D7 | `git init`、提交节奏 | Task 0 | git 命令一律先问用户；施工方每个 Task 结束写 `.commit_drafts/` |
-| D8 | "最新 cuBLAS 基线"用哪个版本：fulda 现有 13.4.2（cuBLAS 13.8.0.4），181 有 13.5.37 但 181 的 GPU 是 SM75 | Task 8、G4 | 基线先用 fulda 的 13.4.2 并在报告里写明版本；13.5 基线等用户决定是否在 fulda 并排装一套 |
+| D8 | "最新 cuBLAS 基线"用哪个版本：gpu-host 现有 13.4.2（cuBLAS 13.8.0.4），181 有 13.5.37 但 181 的 GPU 是 SM75 | Task 8、G4 | 基线先用 gpu-host 的 13.4.2 并在报告里写明版本；13.5 基线等用户决定是否在 gpu-host 并排装一套 |
 | D9 | 4090 / 3090 何时有 | Task 26（移植回归） | 无硬件则只保留编译状态 |
 
 ---
@@ -89,7 +89,7 @@
   - (b) **认证界**：浮点输出对精确参考 $C^*$ 的误差按 §4.4 的界核对（定义见 Task 4），界本身由精确有理数/整数算出。
   - (c) **设计稿给出的门禁数字**：G1 的 ≥80%、G4 的 ≥10%、`FAST_FP64` 的 normalized 1e-14。除此之外不设数值阈值。
 - **E2 性能数字的报告格式**（§11）：每个点报告 median / p10 / p90、重复次数、warmup 次数、计时方法（CUDA event）、显存峰值、实际执行计划。"A 比 B 快 x%"的判定写法：`median(B)/median(A) ≥ 1+x` **且** A 的 [p10,p90] 与 B 的 [p10,p90] 不重叠。重复次数由施工方按实测抖动定并写进 `docs/bench_protocol.md`；抖动大到区间重叠就如实报"未分出胜负"。
-- **E3 机时**：任何单次运行预计超过 5 分钟、或要占 fulda 的 GPU 做正式基准，先交计划表（命令、机器、资源、预计耗时及依据、能否续跑、输出目录），等用户说"跑"。性能基准要独占 GPU；正确性测试不用。
+- **E3 机时**：任何单次运行预计超过 5 分钟、或要占 gpu-host 的 GPU 做正式基准，先交计划表（命令、机器、资源、预计耗时及依据、能否续跑、输出目录），等用户说"跑"。性能基准要独占 GPU；正确性测试不用。
 - **E4 产物位置**：实验产物放 `experiments/<日期>_<主题>/`（`config.json`、`results.csv`、`run.log`、fingerprint JSON）。不写 `/tmp`。大量小文件的批量产物先写本地盘再打包回 NFS。
 - **E5 日志**：`run.log` 每行带墙钟时间戳，有 START/END 和总耗时。
 - **E6 测试分层**：`ctest -L unit`（CPU，秒级，无 GPU）；`ctest -L gpu`（需要 GPU，单个测试 < 60 s）；长扫描、基准不进 ctest，是 `benchmarks/` 下带日志的脚本。单元测试通过不算性能或大规模正确性证据。
@@ -212,7 +212,7 @@ RESIDUUM/
 
 **行为约定：**
 - CMake 选项：`RESIDUUM_ENABLE_CUDA`（默认 OFF 时只构建 CPU 算术层和 CPU 测试，§10"CPU CI 无 GPU 也能跑数学 oracle"）、`RESIDUUM_CUDA_ARCHS`（默认 `120`；可加 `89;86` 做仅编译检查）、`RESIDUUM_ENABLE_ORACLE`（需要 GMP/MPFR；找不到时该选项报清楚的配置错误，不静默跳过）。
-- Presets：`cpu-181`（无 CUDA，有 oracle）、`gpu-fulda`（CUDA，`CMAKE_CUDA_COMPILER=/usr/local/cuda-13.4/bin/nvcc`，无 oracle）、`compile-only-sm89-sm86`。
+- Presets：`cpu-181`（无 CUDA，有 oracle）、`gpu-gpu-host`（CUDA，`CMAKE_CUDA_COMPILER=/usr/local/cuda-13.4/bin/nvcc`，无 oracle）、`compile-only-sm89-sm86`。
 - `version.h`：`RESIDUUM_VERSION_{MAJOR,MINOR,PATCH}` = 0.0.0。
 - README 第一屏写明：状态 = 施工中、无任何已测性能；许可证待定（D6）。
 - `PROVENANCE.md` 表头：来源 / 是否复制 / commit SHA / 许可 / 修改路径（§1.1）。首批登记：Ozaki-II 论文（未复制）、验收方 Python 参考（本仓库原创）。
@@ -418,7 +418,7 @@ int query_device_caps(int device, DeviceCaps* out);
 - fingerprint JSON 字段（§11）：GPU 名称 / SM / VRAM / PCIe link（宽度与代际）/ driver / toolkit / cuBLAS 版本 / CUTLASS commit（没锁时写 null）/ 编译器与 flags / git SHA（没有仓库时写 null）/ 功耗上限与当前温度 / ECC（不可用写 null）。每个实验目录都要拷一份。
 
 **必测：**
-- [ ] fulda 上运行 fingerprint → JSON 中 GPU 名称含 "5090"、SM = 12.0、driver = 615.71.09（与 `nvidia-smi` 输出一致）。
+- [ ] gpu-host 上运行 fingerprint → JSON 中 GPU 名称含 "5090"、SM = 12.0、driver = 615.71.09（与 `nvidia-smi` 输出一致）。
 - [ ] MMA 探针：16×8×32，A 全 127、B 全 127 → 每个元素 = 127·127·32 = 516128；A 全 -128、B 全 -128 → 524288；随机 int8 → 与 CPU 一致。
 - [ ] `compute-sanitizer` 跑探针无报错。
 
@@ -468,7 +468,7 @@ int native_destroy(NativeBlas* h);
 ```
 
 **行为约定：**
-- `cublas_native`：handle 的模拟策略显式设为关闭；`cublas_emu`：显式开启，并把 cuBLAS **实际选路**（是否真的走了模拟、mantissa 位数等 13.4.2 提供的可观察量）记进 CSV（§12 M0"记录实际模拟选路"）。具体 API 名以 fulda 上 `/usr/local/cuda-13.4/include/cublas_api.h` 与 13.4.2 文档为准，施工方查到后把所用符号与出处写进 `bench_protocol.md`；查不到选路观测手段就如实写"无法观测"。
+- `cublas_native`：handle 的模拟策略显式设为关闭；`cublas_emu`：显式开启，并把 cuBLAS **实际选路**（是否真的走了模拟、mantissa 位数等 13.4.2 提供的可观察量）记进 CSV（§12 M0"记录实际模拟选路"）。具体 API 名以 gpu-host 上 `/usr/local/cuda-13.4/include/cublas_api.h` 与 13.4.2 文档为准，施工方查到后把所用符号与出处写进 `bench_protocol.md`；查不到选路观测手段就如实写"无法观测"。
 - `gemmul8`：按其 README 构建，记录 commit、编译 flags、所用模数个数与 fast/accurate 模式（§1 表）。
 - `cutlass_int8`：CUTLASS 自带的 INT8 GEMM（同 `m16n8k32` 形状），作为 G1 的"实测同形基线"。
 - 所有基线统一用同一个 harness：同一输入生成器（Task 4）、同一计时方法、同一精度度量（Task 14 的 `metrics.py`，届时回填），输入输出均在设备上。
@@ -694,7 +694,7 @@ int fused_v1(cudaStream_t s, const FusedConfig& cfg, const basis::Table& t,
 
 **文件：** `benchmarks/gemm/bench_m1.{cu,sh}`、`experiments/<日期>_m1_gates/{results.csv, summary.md, ncu/}`。
 
-- [ ] 同精度性能曲线（E2、E3，独占 fulda）：N ∈ {1024, 2048, 4096, 8192} 方阵 + Task 14 的 skinny/矩形形状；输入 uniform 与 phi ∈ {0.5, 2, 4}；对象：RESIDUUM V0、V1（ADR-0003 的默认配置）、cuBLAS native FP64、cuBLAS emulation、GEMMul8（Task 8）。每个点：端到端 effective TFLOP/s、分阶段时间、显存峰值、误差指标（同一 `metrics.py`）、实际计划。
+- [ ] 同精度性能曲线（E2、E3，独占 gpu-host）：N ∈ {1024, 2048, 4096, 8192} 方阵 + Task 14 的 skinny/矩形形状；输入 uniform 与 phi ∈ {0.5, 2, 4}；对象：RESIDUUM V0、V1（ADR-0003 的默认配置）、cuBLAS native FP64、cuBLAS emulation、GEMMul8（Task 8）。每个点：端到端 effective TFLOP/s、分阶段时间、显存峰值、误差指标（同一 `metrics.py`）、实际计划。
 - [ ] "同精度"的含义写清楚：每个对象列出其 $e_{\rm elem}$ 与 ULP max；精度明显不同的点不得放在同一条性能对比结论里（§11 G3"同精度对比"）。
 - [ ] `summary.md`：G1/G2/G3（M1 支持域）逐条给出证据位置；与 Task 7 的 $I_8/s$ 上限并排，给出"编码 + 约减 + CRT 的实际损失"（§1 表对 CUTLASS 的那一行）。
 - [ ] 没达到的门禁写"未达到 + 数据 + 候选原因"，不改门禁、不挑有利形状。

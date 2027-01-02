@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# fulda, repo root, GPU alone: scaled.sh [BUILD [BEFORE]]. Panels with scales of their own
+# gpu-host, repo root, GPU alone: scaled.sh [BUILD [BEFORE]]. Panels with scales of their own
 # (ADR-0017): the Markov problems with every kind of method, then ordinary matrices with this
 # build and the one before it, three alternating rounds.
 B=${1:-build_sk} OLD=${2:-build_opt} D=experiments/2026-12-24_solver/raw; export LD_LIBRARY_PATH=/usr/local/cuda-13.4/lib64

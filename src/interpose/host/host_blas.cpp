@@ -209,6 +209,15 @@ const char *open_gpu(State &g, void *blas) {
   if (residuum_create(&g.h, g.device) != RESIDUUM_STATUS_SUCCESS || cudaStreamCreate(&g.stream))
     return "no residuum handle";
   residuum_contract c = RESIDUUM_CONTRACT_INIT;
+  c.accuracy = RESIDUUM_ACCURACY_NATIVE_COMPAT;
+  if (const char *acc = getenv("RESIDUUM_ACCURACY"); acc && *acc) {
+    if (!strcmp(acc, "compat"))
+      c.accuracy = RESIDUUM_ACCURACY_NATIVE_COMPAT;
+    else if (!strcmp(acc, "level"))
+      c.accuracy = RESIDUUM_ACCURACY_NATIVE_LEVEL;
+    else
+      fprintf(stderr, "residuum_blas: RESIDUUM_ACCURACY ignored: %s\n", acc);
+  }
   c.allow_native_fallback = 0; // the CPU does what cannot be proved
   if (g.limit)
     c.workspace_limit = size_t(strtoull(g.limit, nullptr, 10)) << 20;

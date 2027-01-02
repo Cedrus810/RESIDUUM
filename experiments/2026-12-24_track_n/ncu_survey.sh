@@ -1,5 +1,5 @@
 #!/bin/bash
-# Load of the SMs over many launches of the integral kernels, four metrics each; on fulda, as root.
+# Load of the SMs over many launches of the integral kernels, four metrics each; on gpu-host, as root.
 set -eo pipefail
 export HOME=/path/to/home PYTHONDONTWRITEBYTECODE=1
 cd /path/to/residuum

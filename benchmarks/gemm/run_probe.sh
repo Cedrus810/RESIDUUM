@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# On fulda, from the synced repo root: bash benchmarks/gemm/run_probe.sh LOG SECONDS [FILTER] [N...]
+# On gpu-host, from the synced repo root: bash benchmarks/gemm/run_probe.sh LOG SECONDS [FILTER] [N...]
 # Needs the objects of an earlier build in build_t19/obj.
 set -eo pipefail
 LOG=$1 SEC=$2 FILTER=${3:-}; shift 3 || true

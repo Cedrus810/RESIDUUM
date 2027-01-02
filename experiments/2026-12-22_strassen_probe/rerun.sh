@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# On fulda, repo root: bash .../rerun.sh PROGRAM SECONDS N...   (PROGRAM in build_probe/)
+# On gpu-host, repo root: bash .../rerun.sh PROGRAM SECONDS N...   (PROGRAM in build_probe/)
 # Runs each size when no other compute process is on the GPU; a run that shared the
 # GPU is thrown away and repeated. Gives up after WAIT seconds (default 3600).
 set -o pipefail

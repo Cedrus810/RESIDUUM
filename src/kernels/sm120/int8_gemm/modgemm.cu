@@ -925,6 +925,8 @@ int launch_tma(cudaStream_t s, int num, int batch, const uint32_t *moduli,
   bool single = true;
   for (int l = 0; l < num; ++l) {
     mod.p[l] = moduli[l];
+    mod.inv[l] = uint32_t((1ull << 32) / moduli[l]);
+    mod.off[l] = (1u << 31) % moduli[l];
     // One tile below the safe chunk: K R^2 + 2R stays below 2^31 because
     // 2R <= 128 R^2 (the carried residue is at most p - 1 = 2R).
     mod.chunk_tiles[l] = chunks[l] / BK - 1;

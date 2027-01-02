@@ -108,7 +108,7 @@ static void test_struct_sizes(residuum_handle h) {
   OK(residuum_get_contract(h, &r));
   uint64_t canary;
   std::memcpy(&canary, &r.rtol, 8);
-  REQUIRE(canary == 0x5a5a5a5a5a5a5a5aull && r.accuracy == RESIDUUM_ACCURACY_NATIVE_COMPAT);
+  REQUIRE(canary == 0x5a5a5a5a5a5a5a5aull && r.accuracy == RESIDUUM_ACCURACY_NATIVE_LEVEL);
   for (double t : {-1.0, double(NAN), double(INFINITY)}) {
     c = RESIDUUM_CONTRACT_INIT;
     c.accuracy = RESIDUUM_ACCURACY_BOUNDED;
@@ -119,7 +119,7 @@ static void test_struct_sizes(residuum_handle h) {
   c.accuracy = 9;
   REQUIRE(residuum_set_contract(h, &c) == RESIDUUM_STATUS_INVALID_VALUE);
   OK(residuum_get_contract(h, &(r = {sizeof r})));
-  REQUIRE(r.accuracy == RESIDUUM_ACCURACY_NATIVE_COMPAT); // failures change nothing
+  REQUIRE(r.accuracy == RESIDUUM_ACCURACY_NATIVE_LEVEL); // failures change nothing
   c = RESIDUUM_CONTRACT_INIT;
   OK(residuum_set_contract(h, &c));
   printf("PASS struct_size: shorter, equal, longer with zero and nonzero tail; canaries\n");
@@ -238,6 +238,12 @@ static void test_errors(residuum_handle h) {
     REQUIRE(s == RESIDUUM_STATUS_INVALID_VALUE);
     position = last_param(h);
     REQUIRE(position == want);
+    // Nothing of the good call before it is left.
+    REQUIRE(info_of(h).path == RESIDUUM_PATH_NONE && info_of(h).moduli == 0);
+    const residuum_diagnostics g = diag_of(h);
+    REQUIRE(g.path == RESIDUUM_PATH_NONE && !g.contract_proved && !g.contract_estimated && g.total_ms == 0);
+    residuum_plan stale;
+    REQUIRE(residuum_get_plan(h, &stale) == RESIDUUM_STATUS_INVALID_VALUE && !stale);
     OK(raw(0, 1, 40, 50, 60, &one, A, la, B, lb, &zero, C, lc));
     ++count;
   };

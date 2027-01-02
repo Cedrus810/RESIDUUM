@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# fulda, repo root: tests/contract_suite/test_matrix.cu on every shape, one log per shape.
+# gpu-host, repo root: tests/contract_suite/test_matrix.cu on every shape, one log per shape.
 # At most two processes at a time (each checks with 8 host threads).
 export LD_LIBRARY_PATH=/usr/local/cuda-13.4/lib64
 B=${1:-build_gates} L=${2:-logs_gates}/matrix; mkdir -p "$L"

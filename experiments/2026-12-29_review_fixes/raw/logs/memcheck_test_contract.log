@@ -1,0 +1,16 @@
+========= COMPUTE-SANITIZER
+PASS Strassen with the moduli in 1, 2, 3 groups, and without: bit-identical (12 problems)
+PASS GPU |A||B| bound == host specification (52 products)
+PASS GPU |A||B| bound == host specification (52 products)
+PASS GPU |A||B| bound == host specification (52 products)
+PASS error sample == host definition: 12 problems
+PASS native level: 22 plans from the sample
+PASS proof by element: 1 calls within the exact bound, 2 elements repaired, 0 also in blocks
+PASS contract mode bit-identical to the CPU reference: 41 V0, 42 V1, 41 Strassen, 41 K panels; 2 rejected with C unchanged; 3 split; cache 111 hits
+  bases: s2 x12 s9 x4 s11 x20 s12 x20 s13 x8 s14 x27 s15 x61 s16 x1 s17 x7 s20 x1 s21 x4
+PASS outlier split bit-identical to the host reference: 8 problems (0 also in blocks), 0 of 8 not provable
+PASS repairs: 2 problems, 32 elements, within the exact bound; same bits in blocks (4 calls), 0 refused for lack of workspace
+PASS K panels with their own scales: 8 problems (1 with outliers), 0 runs with less memory, 12 runs in one piece after all, 24 refused
+PASS workspace / tolerance / non-finite rejections leave C unchanged
+ALL TASK 18 GPU TESTS PASSED
+========= ERROR SUMMARY: 0 errors

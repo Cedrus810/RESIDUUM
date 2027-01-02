@@ -1,4 +1,4 @@
-# 契约模式的速度与精度 · fulda RTX 5090 · 2026-12-22
+# 契约模式的速度与精度 · gpu-host RTX 5090 · 2026-12-22
 
 2026-12-22。独占 GPU，驱动 620.70.10。程序 [bench_contract.cu](../../benchmarks/gemm/bench_contract.cu)，CUDA event 包住整次调用（含 host 侧 planner），预热 2 次，重复 20 次（原生 10 次，8192 上 3 次），各方法依次连续运行。误差取 1024 个点，对照 `__float128` 点积。全部数据见 [results.csv](results.csv)、[run.log](run.log)，用的是 cuBLAS 13.8.0（CUDA 13.4）。
 

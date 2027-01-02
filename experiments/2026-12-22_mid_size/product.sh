@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# fulda, repo root, GPU free: fewer launches in scan, split and the |A||B| bound. Baseline:
+# gpu-host, repo root, GPU free: fewer launches in scan, split and the |A||B| bound. Baseline:
 # build_enc. product.sh time (1-2 min) | test (1-2 min) | app (3-4 min, in the background).
 set -o pipefail
 C=/usr/local/cuda-13.4 O=build_prod B=build_enc L=logs_prod; export LD_LIBRARY_PATH=$C/lib64; mkdir -p $L
@@ -25,8 +25,8 @@ app)
   ( bash experiments/2026-12-22_m2_task21_abi/build.sh $O/abi && bash tests/interpose/build.sh $O/abi $C ) 2>&1 | grep -E "rror|built"
   for t in c_client test_api; do $O/abi/$t > $L/$t.log 2>&1; echo "$t rc=$?"; done
   bash tests/interpose/test.sh $O/abi emulated 2>&1 | tail -1
-  sed "s/O=build_m3 OLD=build_t23 L=logs_m3/O=$O OLD=$B L=$L/" experiments/2026-12-22_m3_interpose/fulda.sh > $O/fulda.sh
+  sed "s/O=build_m3 OLD=build_t23 L=logs_m3/O=$O OLD=$B L=$L/" experiments/2026-12-22_m3_interpose/gpu-host.sh > $O/gpu-host.sh
   others
-  setsid nohup bash -c "( while :; do nvidia-smi --query-compute-apps=pid,name --format=csv,noheader; sleep 0.5; done ) > $L/who_app.log & w=\$!; bash $O/fulda.sh app mp2 16 cutensor > $L/app.txt 2>&1; kill \$w; echo finished >> $L/app.txt" > /dev/null 2>&1 < /dev/null &
+  setsid nohup bash -c "( while :; do nvidia-smi --query-compute-apps=pid,name --format=csv,noheader; sleep 0.5; done ) > $L/who_app.log & w=\$!; bash $O/gpu-host.sh app mp2 16 cutensor > $L/app.txt 2>&1; kill \$w; echo finished >> $L/app.txt" > /dev/null 2>&1 < /dev/null &
   echo "app started $!, see $L/app.txt" ;;
 esac

@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# fulda, repo root: build_proto = build_prod plus the sources changed on 2026-12-23.
+# gpu-host, repo root: build_proto = build_prod plus the sources changed on 2026-12-23.
 #   build.sh          then: build.sh test
 set -o pipefail
 C=/usr/local/cuda-13.4 O=build_proto PREV=build_prod L=logs_proto; export LD_LIBRARY_PATH=$C/lib64; mkdir -p $O/abi $L

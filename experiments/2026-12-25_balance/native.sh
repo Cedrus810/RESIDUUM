@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# fulda: how much of the speedup is the smaller tasks. Upstream's double kernels with split_tasks.py against df64 with it.
+# gpu-host: how much of the speedup is the smaller tasks. Upstream's double kernels with split_tasks.py against df64 with it.
 # Every step waits for a free GPU. Finished steps are skipped, so it can be started again.
 cd "$(dirname "$0")"
 step() { local log=$1; shift; grep -qs "=== .* END" $log || bash run.sh "$@" > $log 2>&1; }

@@ -51,7 +51,7 @@ int tuning_load(const char *path, Tuning *out) {
   return 0;
 }
 bool small_problem(const Tuning &t, const ProblemDesc &d, const Contract &c, int64_t batch) {
-  if (c.accuracy != Accuracy::NativeCompat)
+  if (proved(c).accuracy != Accuracy::NativeCompat)
     return false;
   const double m = double(d.m), n = double(d.n), k = double(d.k), b = double(batch);
   return t.native[0] + t.native[1] * b * m * n * k <

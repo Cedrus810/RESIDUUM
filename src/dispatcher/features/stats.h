@@ -17,7 +17,7 @@
 #include <vector>
 namespace residuum::dispatch {
 constexpr int kNormBits = 30;
-constexpr int kRowChunk = 128;
+constexpr int kRowChunk = 64;
 
 struct VecNorm {
   int32_t emax, lsb_min;
@@ -115,10 +115,40 @@ RESIDUUM_HD uint64_t product_value(uint8_t code) { // G; code >= 1
   return uint64_t(4 + ((code - 1) & 3)) << ((code - 1) >> 2);
 }
 
+// Errors expected at sampled pairs (row i of op(A), column j of op(B)), with every vector
+// scaled by 2^-emax. Rounding to a_i = 2^(emax + 1 - q)
+// leaves errors uniform in +-2^(emax - q), so the quantization error of the pair has variance
+//   (4^-qa |B_j|_2^2 + 4^-qb |A_i|_2^2) / 3.
+// A native sum of K_ij nonzero products t_h in random order rounds K_ij partial sums, whose mean
+// square is |t|_2^2 / 2, by u |partial| / sqrt(3) at most: variance u^2 K_ij |t|_2^2 / 6.
+// Compared pair by pair: the largest errors of the two methods may sit at different elements, and
+// a comparison of the maxima missed phi=4 at 4096. FP32 is enough.
+constexpr int kSamples = 128; // rows and columns, at most
+constexpr int kCsMinS = 10;
+struct ErrorSample {
+  uint32_t pairs;      // sampled pairs of nonzero vectors
+  uint32_t unresolved; // those whose S_ij = (|A||B|)_ij is 0 or tiny: the sample tells nothing
+  float noise_a, noise_b; // max |B_j|_2^2 / (K_ij |t|_2^2), max |A_i|_2^2 / (K_ij |t|_2^2)
+  // Per-vector Cauchy-Schwarz variance terms scaled by 2^107, for basis size s in [kCsMinS..24].
+  // NativeLevel holds under CS scaling iff cs_valid && (cs_a[s] + cs_b[s]) <= 1.
+  uint32_t cs_valid;
+  float cs_a[25], cs_b[25];
+};
+// The v-th of the sampled vectors out of count: groups of 4 neighbours (one DRAM sector),
+// one group at a fixed pseudorandom place in each of 32 equal parts.
+RESIDUUM_HD int64_t sample_vector(int64_t count, int v) {
+  if (count <= kSamples)
+    return v;
+  const int64_t g = v / 4, groups = kSamples / 4, first = g * count / groups,
+                room = ((g + 1) * count / groups - first) / 4;
+  return first + int64_t((uint64_t(g + 1) * 0x9e3779b97f4a7c15ull >> 32) % uint64_t(room)) * 4 + v % 4;
+}
+
 struct ProblemStats {
   SideStats a, b;
   ProductStats product; // windows == 0 unless the planner asked for it
   SplitStats split;     // outliers == 0 unless the driver split the operands
+  ErrorSample sample;   // pairs == 0 unless the driver took one
 };
 
 // Window to try first. ratio / K is the mean of |x| / |x|_inf, so 64 ratio / K is

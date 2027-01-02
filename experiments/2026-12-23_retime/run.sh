@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# fulda, repo root, GPU to itself: every timing of 2026-12-23 again, all with one build.
+# gpu-host, repo root, GPU to itself: every timing of 2026-12-23 again, all with one build.
 # Resumes: repeat the same command. No compiling on this machine meanwhile.
 B=build_zl O=experiments/2026-12-23_retime/out; mkdir -p $O
 say() { echo "$(date '+%F %T') $*"; }

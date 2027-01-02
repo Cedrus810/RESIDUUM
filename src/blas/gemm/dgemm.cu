@@ -7,6 +7,7 @@
 #include "blas/gemm/layout.h"
 #include "dispatcher/features/product_stats.h"
 #include "dispatcher/features/scan_stats.h"
+#include "dispatcher/planner/contract_check.h"
 #include "kernels/common/current_caps.h"
 #include "kernels/sm120/complex/gaussian.h"
 #include "kernels/sm120/crt_fused/fused_v1.h"
@@ -76,9 +77,11 @@ struct Head {
   uint64_t *found;
   repair::Element *list;         // and those of the chosen one
   VecNorm *parts; // chunk norms of the sides whose vectors are stored as rows
+  float *l2_a, *l2_b, *l2_parts; // optional scaled L2^2 for Cauchy-Schwarz NativeLevel
+  CsNorm *cs_a, *cs_b;           // one-pass CS norms (reuses parts as CsPart scratch)
 };
 size_t map_head(const ProblemDesc &d, bool split, void *base, Head *h, bool repairs = false,
-                bool complex = false) {
+                bool complex = false, bool l2 = false) {
   size_t off = 0;
   auto take = [&](auto *&p, int64_t count) {
     using T = std::remove_reference_t<decltype(*p)>;
@@ -99,8 +102,15 @@ size_t map_head(const ProblemDesc &d, bool split, void *base, Head *h, bool repa
   take(h->counts, repairs);
   take(h->found, repairs);
   take(h->list, repairs ? repair_limit(d.m, d.n) : 0);
-  take(h->parts, std::max(d.trans_a ? 0 : row_parts(d.m, d.k),
-                          !d.trans_b ? 0 : complex ? row_parts(2 * d.n, d.k / 2) : row_parts(d.n, d.k)));
+  const int64_t nparts = std::max(
+      d.trans_a ? 0 : row_parts(d.m, d.k),
+      !d.trans_b ? 0 : complex ? row_parts(2 * d.n, d.k / 2) : row_parts(d.n, d.k));
+  take(h->parts, nparts);
+  take(h->l2_a, l2 ? d.m : 0);
+  take(h->l2_b, l2 ? d.n : 0);
+  take(h->l2_parts, l2 ? nparts : 0);
+  take(h->cs_a, l2 ? d.m : 0);
+  take(h->cs_b, l2 ? d.n : 0);
   return off;
 }
 
@@ -122,7 +132,7 @@ struct Driver {
   M1Workspace &ws;
   CallTrace &trace;
   ProblemDesc desc{x.m, x.n, x.k, x.ta, x.tb};
-  const Prepared *pa = plan.prep_a, *pb = plan.prep_b;
+  const Prepared *pa = plan.prep_a, *pb = plan.prep_b; // null once the call goes on without them
 
   Head h{};
   const VecNorm *norm_a = nullptr, *norm_b = nullptr; // of what gets encoded
@@ -132,7 +142,14 @@ struct Driver {
   GemmLayout w{};
   uint8_t *base = nullptr;
   int32_t *exp_a = nullptr, *exp_b = nullptr;
+  bool want_l2 = false;
+  bool fast_cs_scan = false;
 
+  // Statistics buffer. False: out of memory.
+  bool ensure_head(size_t bytes) {
+    d.head_bytes = std::max(d.head_bytes, bytes);
+    return !ws.ensure_head(bytes);
+  }
   int32_t *dev(int64_t off) const { return reinterpret_cast<int32_t *>(base + off); }
   int64_t rows_a() const { return x.ta ? x.k : x.m; }
   int64_t cols_a() const { return x.ta ? x.m : x.k; }
@@ -168,12 +185,14 @@ struct Driver {
   SideScan side_a() const {
     if (!expanded)
       return {x.ta, rows_a(), cols_a() / 2, x.A, x.lda, h.norm_a, &h.stats->a, !x.ta, 2};
-    return {x.ta, rows_a(), cols_a(), x.A, x.lda, h.norm_a, &h.stats->a};
+    return {x.ta, rows_a(), cols_a(), x.A, x.lda, h.norm_a, &h.stats->a, 0, 1,
+            want_l2 ? h.l2_a : nullptr};
   }
   SideScan side_b() const {
     if (!expanded && x.tb)
       return {0, 2 * x.n, x.k / 2, x.B, x.ldb, h.norm_b, &h.stats->b, 1, 1};
-    return {!x.tb, rows_b(), cols_b(), x.B, x.ldb, h.norm_b, &h.stats->b};
+    return {!x.tb, rows_b(), cols_b(), x.B, x.ldb, h.norm_b, &h.stats->b, 0, 1,
+            want_l2 ? h.l2_b : nullptr};
   }
   // Statistics of both operands; a prepared one brings its own.
   bool scan() {
@@ -191,7 +210,8 @@ struct Driver {
     if (!pb)
       sides[count++] = side_b();
     if (cudaMemsetAsync(h.stats, 0, sizeof(ProblemStats), x.s) || (pa && !known(pa, &h.stats->a)) ||
-        (pb && !known(pb, &h.stats->b)) || (count && scan_sides(x.s, sides, count, h.parts)))
+        (pb && !known(pb, &h.stats->b)) ||
+        (count && scan_sides(x.s, sides, count, h.parts, want_l2 ? h.l2_parts : nullptr)))
       return false;
     trace.end(x.s, mark);
     return true;
@@ -210,6 +230,13 @@ struct Driver {
   bool add_window(int window, uint32_t used) {
     return !scan_product_stats(x.s, x.ta, x.tb, x.m, x.n, x.k, x.A, x.lda, x.B, x.ldb,
                                norm_a, norm_b, window, used, ws.ptr, &h.stats->product);
+  }
+
+  // Expected errors at sampled elements. It borrows the workspace too.
+  bool sample() {
+    return !scan_error_sample(x.s, x.ta, x.tb, x.m, x.n, x.k, x.A, x.lda, x.B, x.ldb, norm_a,
+                              norm_b, ws.ptr, &h.stats->sample, want_l2 ? h.l2_a : nullptr,
+                              want_l2 ? h.l2_b : nullptr);
   }
 
   // Follows a failed attempt, whose codes are still in the workspace. Leaves kp alone if
@@ -286,6 +313,16 @@ struct Driver {
     return true;
   }
   bool exponents() {
+    if (kp.cs_scaling) {
+      const float log2_R = float(std::log2(cs_radius(kp.basis_s, x.k)));
+      if (fast_cs_scan)
+        return !vector_exponents_cs_norms(x.s, x.m, h.cs_a, exp_a, x.n, h.cs_b, exp_b, log2_R);
+      return !vector_exponents_cs_pair(x.s, x.m, norm_a, h.l2_a, exp_a, x.n, norm_b, h.l2_b,
+                                       exp_b, log2_R);
+    }
+    if (!pa && !pb)
+      return !vector_exponents_pair(x.s, x.m, norm_a, kp.qa, exp_a, x.n, norm_b, kp.qb, exp_b,
+                                    kp.outliers);
     return (pa || !vector_exponents(x.s, x.m, norm_a, kp.qa, exp_a, kp.outliers)) &&
            (pb || !vector_exponents(x.s, x.n, norm_b, kp.qb, exp_b, kp.outliers));
   }
@@ -323,6 +360,7 @@ struct Driver {
   }
   M1Status search(const Contract &want, const DeviceCaps &caps, bool may_split, bool may_repair);
   M1Status run_scaled(const DeviceCaps &caps, bool *done);
+  M1Status run_fixed_moduli(const DeviceCaps &caps);
   M1Status run_sync();
   M1Status run_fixed();
   M1Status run_basis();
@@ -402,7 +440,7 @@ M1Status Driver::search(const Contract &want, const DeviceCaps &caps, bool may_s
       pa && pb && want.accuracy == Accuracy::NativeCompat ? plan.bounds : nullptr;
   if (bounds && stuck_now())
     if (const auto it = bounds->find({pa->generation, pb->generation}); it != bounds->end()) {
-      d.stats.product = it->second;
+      d.stats.product = it->second.stats;
       if (select(want, caps))
         return M1Status::InvalidValue;
       if (stuck_now()) // fewer windows than this needs: from the start, as without the entry
@@ -461,8 +499,11 @@ M1Status Driver::search(const Contract &want, const DeviceCaps &caps, bool may_s
     if (open() && cramped)
       kp.fallback_reason = RejectReason::Workspace;
     trace.end(x.s, mark);
-    if (bounds && kp.scheme == Scheme::ModularCRT)
-      bounds->insert_or_assign({pa->generation, pb->generation}, d.stats.product);
+    if (bounds && kp.scheme == Scheme::ModularCRT) {
+      std::erase_if(*bounds, [](const auto &e) { return e.second.a.expired() || e.second.b.expired(); });
+      bounds->insert_or_assign({pa->generation, pb->generation},
+                               BoundEntry{d.stats.product, pa->alive, pb->alive});
+    }
   }
   return form == M1Status::ExecutionFailed ? form : M1Status::Ok;
 }
@@ -489,7 +530,7 @@ M1Status Driver::run_scaled(const DeviceCaps &caps, bool *done) {
   if (form != M1Status::Ok)
     return form == M1Status::AllocFailed ? M1Status::Ok : form;
   const size_t sum_bytes = (size_t(x.m) * size_t(x.n) * sizeof(arith::Partial) + 255) & ~size_t(255);
-  Contract want = *plan.contract;
+  Contract want = proved(*plan.contract);
   want.term = true;
   if (want.workspace_limit) {
     if (want.workspace_limit <= sum_bytes)
@@ -503,7 +544,7 @@ M1Status Driver::run_scaled(const DeviceCaps &caps, bool *done) {
   Head unused;
   const size_t each = map_head({x.m, x.n, width, x.ta, x.tb}, true, nullptr, &unused);
   most = std::min(most, round_up(x.k) / kShortest);
-  if (ws.ensure_head(each * size_t(most)))
+  if (!ensure_head(each * size_t(most)))
     return M1Status::Ok;
   struct Panel {
     int64_t k0;
@@ -538,7 +579,6 @@ M1Status Driver::run_scaled(const DeviceCaps &caps, bool *done) {
   if (!wait())
     return M1Status::ExecutionFailed;
   size_t body = 0;
-  int64_t shortest = width;
   const Driver *widest = nullptr;
   uint32_t windows = 0;
   int32_t outliers = 0;
@@ -560,7 +600,6 @@ M1Status Driver::run_scaled(const DeviceCaps &caps, bool *done) {
       const auto second = panels.insert(std::next(p), Panel{p->k0 + half, int(count++), {}, nullptr});
       if (!open(*p, half) || !open(*second, whole - half) || !wait())
         return M1Status::ExecutionFailed;
-      shortest = std::min(shortest, half);
       continue; // with the first half
     }
     r.cut_blocks();
@@ -574,6 +613,9 @@ M1Status Driver::run_scaled(const DeviceCaps &caps, bool *done) {
     return M1Status::Ok;
   *done = true;
   kp = widest->kp;
+  int64_t shortest = x.k; // but for the last panel, which has what is left of K
+  for (auto p = panels.begin(); p != std::prev(panels.end()); ++p)
+    shortest = std::min(shortest, p->run->x.k);
   kp.scaled_k = shortest;
   kp.windows = windows, kp.outliers = outliers;
   kp.workspace_bytes = body + sum_bytes;
@@ -591,12 +633,72 @@ M1Status Driver::run_scaled(const DeviceCaps &caps, bool *done) {
   return M1Status::Ok;
 }
 
+// Fast zero-sync path for FixedModuli: per-vector Cauchy-Schwarz scaling on GPU.
+// Internal equal-moduli benchmark path: requires finite inputs (no host sync to check NaN/Inf).
+M1Status Driver::run_fixed_moduli(const DeviceCaps &caps) {
+  const int s = plan.contract->moduli;
+  t = find_basis(s);
+  if (!t || !arch_supported(caps))
+    return M1Status::PlanRejected;
+  double log2_P = 0.0;
+  for (int l = 0; l < s; ++l)
+    log2_P += std::log2(double(t->moduli[l]));
+  const double R = std::exp2(0.5 * (log2_P - 1.0)) * (1.0 - 1e-3) - 0.5 * std::sqrt(double(x.k));
+  if (!(R > 1.0))
+    return M1Status::PlanRejected;
+  const float log2_R = float(std::log2(R));
+  const int max_q = std::min(127, int(std::floor(log2_R)) + 1);
+  kp = {};
+  kp.scheme = Scheme::ModularCRT;
+  kp.arch = 120;
+  kp.basis_s = kp.modulus_group = s;
+  kp.tile_m = kp.tile_n = 128;
+  kp.tile_k = 64;
+  kp.stages = 3;
+  kp.qa = kp.qb = max_q;
+  kp.sum_length = x.k;
+  kp.strassen = plan.strassen == 1 || (plan.strassen < 0 && std::min({x.m, x.n, x.k}) >= kStrassenMin);
+  for (int l = 0; l < s; ++l)
+    kp.chunk[l] = int(t->safe_k[l]) / kp.tile_k * kp.tile_k;
+  if (!plan_blocks(desc, plan.contract->workspace_limit, &kp, plan.panel_k))
+    return M1Status::PlanRejected;
+  cut_blocks();
+  while (!allocate())
+    if (!plan_blocks(desc, kp.strassen ? kp.workspace_bytes - 1 : kp.workspace_bytes / 2, &kp))
+      return fallback();
+  const int64_t need_a = x.ta ? 0 : cs_scratch_bytes(rows_a(), cols_a());
+  const int64_t need_b = !x.tb ? 0 : cs_scratch_bytes(rows_b(), cols_b());
+  const int64_t need_sc = std::max(need_a, need_b);
+  if (need_sc > 0 && !ensure_head(size_t(need_sc)))
+    return M1Status::AllocFailed;
+  d.kernel_plan = kp;
+  report();
+  const int mark = trace.begin(x.s, Stage::Scan);
+  if (scan_exponents_cs(x.s, x.ta, rows_a(), cols_a(), x.A, x.lda, log2_R, exp_a, ws.head) ||
+      scan_exponents_cs(x.s, !x.tb, rows_b(), cols_b(), x.B, x.ldb, log2_R, exp_b, ws.head))
+    return M1Status::ExecutionFailed;
+  trace.end(x.s, mark);
+  return execute(x.C, x.ldc, make_epilogue(x.alpha, x.beta)) ? M1Status::Ok
+                                                             : M1Status::ExecutionFailed;
+}
+
 // SyncPlan: read the statistics back and let the planner choose.
 M1Status Driver::run_sync() {
   if (x.m > INT32_MAX || x.n > INT32_MAX || x.k > INT32_MAX)
     return M1Status::NotSupported;
-  const Contract &contract = *plan.contract;
-  if (plan.tuning && plan.native && !pa && !pb && !plan.panel_k &&
+  if (plan.contract->accuracy == Accuracy::FixedModuli && !pa && !pb && !plan.complex &&
+      plan.variant == M1Variant::V0 && !plan.panel_k && plan.scaled_k <= 0) {
+    DeviceCaps caps;
+    if (!current_caps(&caps))
+      return M1Status::ExecutionFailed;
+    return run_fixed_moduli(caps);
+  }
+  // What is proved in the end: NativeLevel if its sample finds a plan, else NativeCompat.
+  Contract contract = proved(*plan.contract);
+  // Of the call as it was made: starting over from the source matrices must not lower the
+  // accuracy that prepared calls promise.
+  const bool prepared = plan.prep_a || plan.prep_b;
+  if (plan.tuning && plan.native && !prepared && !plan.panel_k &&
       small_problem(*plan.tuning, desc, contract))
     return refuse(RejectReason::SmallProblem);
   const bool force_v1 = plan.variant == M1Variant::V1;
@@ -610,24 +712,137 @@ M1Status Driver::run_sync() {
     if (const M1Status rc = run_scaled(caps, &done); rc != M1Status::Ok || done)
       return rc;
   }
-  if (ws.ensure_head(map_head(desc, may_split, nullptr, &h, may_split, plan.complex)))
+  const int64_t scratch = error_sample_bytes(x.m, x.n, x.k);
+  const bool sampled = plan.contract->accuracy == Accuracy::NativeLevel && may_split && !prepared && !plan.complex &&
+                       plan.scaled_k <= 0 && scratch &&
+                       (!contract.workspace_limit || uint64_t(scratch) <= contract.workspace_limit) &&
+                       !ws.ensure(size_t(scratch));
+  want_l2 = sampled;
+  if (!ensure_head(map_head(desc, may_split, nullptr, &h, may_split, plan.complex, want_l2)))
     return M1Status::AllocFailed;
-  map_head(desc, may_split, ws.head, &h, may_split, plan.complex);
-  if (!scan())
-    return M1Status::ExecutionFailed;
-  int mark = trace.begin(x.s, Stage::Sync);
-  if (!read())
-    return M1Status::ExecutionFailed;
-  trace.end(x.s, mark);
-  // V1 is an explicit override for tests and ablation. The planner sizes V0, so
-  // the workspace limit is applied to the V1 layout afterwards.
+  map_head(desc, may_split, ws.head, &h, may_split, plan.complex, want_l2);
   Contract want = contract;
   if (force_v1)
     want.workspace_limit = 0;
-  if (select(want, caps))
-    return M1Status::InvalidValue;
-  if (const M1Status rc = search(want, caps, may_split, may_split); rc != M1Status::Ok)
-    return rc;
+  // Fast one-pass CS NativeLevel path for non-tiny matrices: reads A and B only once
+  // (skipping the 2-pass column scan of scan_sides unless CS cannot decide).
+  bool cs_settled = false;
+  if (sampled && !force_v1 && std::min({x.m, x.n, x.k}) >= 256) {
+    int mark = trace.begin(x.s, Stage::Scan);
+    if (cudaMemsetAsync(h.stats, 0, sizeof(ProblemStats), x.s) ||
+        scan_cs_norms(x.s, x.ta, rows_a(), cols_a(), x.A, x.lda, h.cs_a, &h.stats->a.nonzero,
+                      &h.stats->a.nonfinite, h.parts) ||
+        scan_cs_norms(x.s, !x.tb, rows_b(), cols_b(), x.B, x.ldb, h.cs_b, &h.stats->b.nonzero,
+                      &h.stats->b.nonfinite, h.parts))
+      return M1Status::ExecutionFailed;
+    trace.end(x.s, mark);
+    if (scan_error_sample_cs(x.s, x.ta, x.tb, x.m, x.n, x.k, x.A, x.lda, x.B, x.ldb, h.cs_a,
+                             h.cs_b, ws.ptr, &h.stats->sample))
+      return M1Status::ExecutionFailed;
+    mark = trace.begin(x.s, Stage::Sync);
+    if (!read())
+      return M1Status::ExecutionFailed;
+    trace.end(x.s, mark);
+    if (d.stats.a.nonfinite || d.stats.b.nonfinite) {
+      kp = {};
+      kp.scheme = Scheme::Native;
+      kp.fallback_reason = RejectReason::NonFinite;
+      d.kernel_plan = kp;
+      return fallback();
+    }
+    const ErrorSample &es = d.stats.sample;
+    if (d.stats.a.nonzero && d.stats.b.nonzero && es.cs_valid && es.pairs && !es.unresolved) {
+      int best_cs = 0;
+      for (int s_id = kCsMinS; s_id <= 24; ++s_id)
+        if (cs_radius(s_id, x.k) > 1.0 && double(es.cs_a[s_id]) + double(es.cs_b[s_id]) <= 1.0) {
+          best_cs = s_id;
+          break;
+        }
+      if (best_cs > 0) {
+        const basis::Table *ct = find_basis(best_cs);
+        const double r = cs_radius(best_cs, x.k);
+        KernelPlan ckp{};
+        ckp.scheme = Scheme::ModularCRT;
+        ckp.arch = 120;
+        ckp.basis_s = ckp.modulus_group = best_cs;
+        ckp.tile_m = ckp.tile_n = 128;
+        ckp.tile_k = 64;
+        ckp.stages = 3;
+        ckp.qa = ckp.qb = std::min(127, int(std::floor(std::log2(r))) + 1);
+        ckp.sum_length = x.k;
+        ckp.cs_scaling = 1;
+        ckp.strassen = plan.strassen == 1 ||
+                       (plan.strassen < 0 && std::min({x.m, x.n, x.k}) >= kStrassenMin);
+        for (int l = 0; l < best_cs; ++l)
+          ckp.chunk[l] = int(ct->safe_k[l]) / ckp.tile_k * ckp.tile_k;
+        if (plan_blocks(desc, want.workspace_limit, &ckp, plan.panel_k)) {
+          kp = ckp;
+          contract.accuracy = Accuracy::NativeLevel;
+          fast_cs_scan = true;
+          cs_settled = true;
+        }
+      }
+    }
+  }
+  if (!cs_settled) {
+    if (!scan() || (sampled && !sample()))
+      return M1Status::ExecutionFailed;
+    int mark = trace.begin(x.s, Stage::Sync);
+    if (!read())
+      return M1Status::ExecutionFailed;
+    trace.end(x.s, mark);
+    // V1 is an explicit override for tests and ablation. The planner sizes V0, so
+    // the workspace limit is applied to the V1 layout afterwards.
+    if (sampled) {
+      want.accuracy = Accuracy::NativeLevel;
+      if (select(want, caps))
+        return M1Status::InvalidValue;
+      if (kp.scheme == Scheme::ModularCRT)
+        contract.accuracy = Accuracy::NativeLevel;
+      // Per-vector Cauchy-Schwarz scaling under NativeLevel: if it saves moduli over L-inf scaling
+      // (or succeeds where L-inf could not), use it.
+      const ErrorSample &es = d.stats.sample;
+      if (!force_v1 && !d.stats.a.nonfinite && !d.stats.b.nonfinite && d.stats.a.nonzero &&
+          d.stats.b.nonzero && es.cs_valid && es.pairs && !es.unresolved) {
+        int best_cs = 0;
+        for (int s_id = kCsMinS; s_id <= 24; ++s_id)
+          if (cs_radius(s_id, x.k) > 1.0 && double(es.cs_a[s_id]) + double(es.cs_b[s_id]) <= 1.0) {
+            best_cs = s_id;
+            break;
+          }
+        if (best_cs > 0 && (kp.scheme != Scheme::ModularCRT || best_cs < kp.basis_s)) {
+          const basis::Table *ct = find_basis(best_cs);
+          const double r = cs_radius(best_cs, x.k);
+          KernelPlan ckp{};
+          ckp.scheme = Scheme::ModularCRT;
+          ckp.arch = 120;
+          ckp.basis_s = ckp.modulus_group = best_cs;
+          ckp.tile_m = ckp.tile_n = 128;
+          ckp.tile_k = 64;
+          ckp.stages = 3;
+          ckp.qa = ckp.qb = std::min(127, int(std::floor(std::log2(r))) + 1);
+          ckp.sum_length = x.k;
+          ckp.cs_scaling = 1;
+          ckp.strassen = plan.strassen == 1 ||
+                         (plan.strassen < 0 && std::min({x.m, x.n, x.k}) >= kStrassenMin);
+          for (int l = 0; l < best_cs; ++l)
+            ckp.chunk[l] = int(ct->safe_k[l]) / ckp.tile_k * ckp.tile_k;
+          if (plan_blocks(desc, want.workspace_limit, &ckp, plan.panel_k)) {
+            kp = ckp;
+            contract.accuracy = Accuracy::NativeLevel;
+          }
+        }
+      }
+      if (contract.accuracy != Accuracy::NativeLevel)
+        want.accuracy = contract.accuracy;
+    }
+    if (contract.accuracy != Accuracy::NativeLevel) {
+      if (select(want, caps))
+        return M1Status::InvalidValue;
+      if (const M1Status rc = search(want, caps, may_split, may_split); rc != M1Status::Ok)
+        return rc;
+    }
+  }
   // One scale per row and column is not enough: K in panels that have their own.
   if (may_split && !plan.panel_k && kp.scheme == Scheme::Native &&
       kp.fallback_reason == RejectReason::PBasisExhausted && !plan.scaled_k) {
@@ -691,10 +906,14 @@ M1Status Driver::run_sync() {
   d.kernel_plan = kp;
   if (kp.scheme != Scheme::ModularCRT)
     return fallback();
+  // The sample let it through; exact operands are proved all the same (unless CS scaling is used).
+  d.estimated = contract.accuracy == Accuracy::NativeLevel &&
+                (kp.cs_scaling ? (d.stats.a.nonzero && d.stats.b.nonzero)
+                               : !contract_holds(proved(contract), d.stats, x.k, kp.qa, kp.qb));
   report();
   const Epilogue epi = make_epilogue(x.alpha, x.beta);
   if (kp.repaired) { // reads the old C
-    mark = trace.begin(x.s, Stage::Crt);
+    const int mark = trace.begin(x.s, Stage::Crt);
     if (repair::compute(x.s, x.ta, x.tb, x.m, x.n, x.k, x.A, x.lda, x.B, x.ldb, x.C, x.ldc, epi,
                         kp.repaired, h.list))
       return M1Status::ExecutionFailed;
@@ -712,22 +931,27 @@ M1Status Driver::run_fixed() {
   d.kernel_plan = kp;
   if (kp.scheme == Scheme::Native)
     return fallback();
+  // A plan that was found without windows, a split or prepared operands came from the sample.
+  const bool sampled = plan.contract->accuracy == Accuracy::NativeLevel && !kp.windows && !kp.outliers && !kp.prepared;
+  const Contract contract = sampled ? *plan.contract : proved(*plan.contract);
   size_t head = 0, body = 0;
   auto matches = [](const Prepared *p, int q, int s) { return !p || (p->q == q && p->s >= s); };
   if (kp.prepared != ((pa != nullptr) | (pb != nullptr) << 1) ||
       !matches(pa, kp.qa, kp.basis_s) || !matches(pb, kp.qb, kp.basis_s) ||
-      !plan_certify_static(kp, desc, *plan.contract) ||
+      !plan_certify_static(kp, desc, contract) ||
       !fixed_workspace(kp, desc, plan.native != nullptr, &head, &body) ||
       (plan.contract->workspace_limit && body > plan.contract->workspace_limit))
     return M1Status::PlanRejected;
   const size_t copy = (size_t(x.m) * size_t(x.n) * 8 + 255) & ~size_t(255);
-  if (ws.ensure_head(head) || ws.ensure(body) || !allocate())
+  if (!ensure_head(head) || ws.ensure(body) || !allocate())
     return M1Status::AllocFailed;
+  d.stages.workspace_bytes = body; // with the staging buffers
   auto *good = reinterpret_cast<double *>(base + body - copy * (plan.native ? 2 : 1));
   double *other = plan.native ? good + copy / 8 : nullptr;
   const Scalars scalars{x.alpha, x.beta, plan.alpha_at, plan.beta_at};
-  map_head(desc, kp.outliers != 0, ws.head, &h);
-  if (!scan())
+  want_l2 = kp.cs_scaling != 0;
+  map_head(desc, kp.outliers != 0, ws.head, &h, false, false, want_l2);
+  if (!scan() || (sampled && !sample()))
     return M1Status::ExecutionFailed;
   if (kp.outliers || kp.windows) {
     const int mark = trace.begin(x.s, Stage::Product);
@@ -742,7 +966,7 @@ M1Status Driver::run_fixed() {
       }
     trace.end(x.s, mark);
   }
-  if (guard_check(x.s, kp, *plan.contract, x.k, h.stats, h.ok) || !exponents())
+  if (guard_check(x.s, kp, contract, x.k, h.stats, h.ok) || !exponents())
     return M1Status::ExecutionFailed;
   report();
   if (other) {
@@ -979,10 +1203,10 @@ bool fixed_workspace(const KernelPlan &p, const ProblemDesc &d, bool native, siz
   if (!plan_layout(p, d, &w) || d.m > INT32_MAX || d.n > INT32_MAX || d.k > INT32_MAX ||
       !mul_nonneg(d.m, d.n, &copy) || copy > INT64_MAX / 64)
     return false;
-  const int64_t scratch = p.windows ? product_scratch_bytes(d.m, d.n, d.k) : 0;
-  if (p.windows && !scratch)
+  const int64_t scratch = p.windows ? product_scratch_bytes(d.m, d.n, d.k) : error_sample_bytes(d.m, d.n, d.k);
+  if (!scratch)
     return false;
-  *head = map_head(d, p.outliers != 0, nullptr, &h);
+  *head = map_head(d, p.outliers != 0, nullptr, &h, false, false, p.cs_scaling != 0);
   // Staging buffers behind everything that is overwritten while they are live.
   *body = ((size_t(std::max(w.bytes, scratch)) + 255) & ~size_t(255)) +
           ((size_t(copy) * 8 + 255) & ~size_t(255)) * (native ? 2 : 1);

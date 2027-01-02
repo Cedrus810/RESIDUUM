@@ -1,0 +1,16 @@
+PASS Strassen with the moduli in 1, 2, 3 groups, and without: bit-identical (12 problems)
+PASS GPU statistics == host specification (262 matrices)
+PASS bases s = 2..24, V0, V1, Strassen and K panels (184 cases)
+PASS GPU |A||B| bound == host specification (56 products)
+PASS GPU |A||B| bound == host specification (56 products)
+PASS GPU |A||B| bound == host specification (56 products)
+PASS error sample == host definition: 48 problems
+PASS native level: 169 plans from the sample
+PASS proof by element: 6 calls within the exact bound, 10 elements repaired, 0 also in blocks
+PASS contract mode bit-identical to the CPU reference: 290 V0, 297 V1, 290 Strassen, 290 K panels; 15 rejected with C unchanged; 21 split; cache 838 hits
+  bases: s2 x136 s8 x16 s9 x16 s10 x28 s11 x112 s12 x124 s13 x40 s14 x161 s15 x452 s16 x21 s17 x22 s18 x4 s19 x5 s20 x11 s21 x12 s22 x3 s23 x3 s24 x1
+PASS outlier split bit-identical to the host reference: 41 problems (10 also in blocks), 0 of 48 not provable
+PASS repairs: 12 problems, 368 elements, within the exact bound; same bits in blocks (23 calls), 1 refused for lack of workspace
+PASS K panels with their own scales: 22 problems (3 with outliers), 216 runs with less memory, 36 runs in one piece after all, 96 refused
+PASS workspace / tolerance / non-finite rejections leave C unchanged
+ALL TASK 18 GPU TESTS PASSED

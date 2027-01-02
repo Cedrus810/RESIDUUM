@@ -13,9 +13,9 @@
 | 梯度：转换、逐类对比 | `experiments/2026-12-25_df64_grad/`（[记录](../experiments/2026-12-25_df64_grad/summary.md)） |
 | 任务切分 `split_tasks.py`、按类计时 `probe.py`、逐类对比 `check.sh`、排队 `run.sh` | `experiments/2026-12-25_balance/`（[记录](../experiments/2026-12-25_balance/summary.md)） |
 | 换体系的四个例子 `systems.py` | `experiments/2026-12-25_df64_systems/`（[记录](../experiments/2026-12-25_df64_systems/summary.md)） |
-| fulda 工作目录 | `/path/to/gpu4pyscf_df64`：上游源码 `gpu4pyscf/`、Python 环境 `venv/`；K 目录在那边叫 `df64_k/`，其他同名 |
+| gpu-host 工作目录 | `/path/to/gpu4pyscf_df64`：上游源码 `gpu4pyscf/`、Python 环境 `venv/`；K 目录在那边叫 `df64_k/`，其他同名 |
 
-库在 fulda 的 `gpu4pyscf/lib/`，`bench.py` 和 `systems.py` 用标签选：
+库在 gpu-host 的 `gpu4pyscf/lib/`，`bench.py` 和 `systems.py` 用标签选：
 
 | 标签 | K 和梯度 / J | 说明 |
 |---|---|---|
@@ -39,6 +39,8 @@
 | Strassen | `src/kernels/sm120/strassen/`；`DgemmPlan::strassen` 可强制开关 |
 | 离群乘积 + CRT | `src/kernels/sm120/outlier/`、`src/arithmetic/crt/accumulate.h` |
 | 小问题规则 | `src/dispatcher/planner/tuning.{h,cpp}`、`tools/autotune/`；重测用 `benchmarks/gemm/crossover.cu` |
+| FP32 融合内核、接口 | `src/kernels/sm120/fp32/{pack,gemm_6x8}.cuh`、`src/blas/sgemm/`；测试 `tests/gpu/test_{fp32_slices,sgemm}.cu`、`tests/mpfr_oracle/fp32_reference.cpp`；构建和运行 `experiments/2026-12-29_fp32_d3/run.sh` |
+| FP32 前期测速 | D0a：`benchmarks/micro/fp32_increment.cu`、`benchmarks/gemm/sgemm_shapes.cu`；D2：`benchmarks/gemm/bench_fp32_budget.cu`；脚本在 `experiments/2026-12-28_fp32_d0a/`、`2026-12-28_fp32_d2/` |
 | 拦截器 | `src/interpose/cublas/`、`tests/interpose/{build,test}.sh`，说明 [interpose](interpose.md) |
 | 整数内核单独核对和计时 | `benchmarks/gemm/probe_pack.cu`：`check` 能在任何 GPU 上跑（本机编 `sm_75`） |
 | 契约矩阵、GEMMul8 对比 | `tests/contract_suite/test_matrix.cu`、`benchmarks/gemm/bench_gemmul8.cu`；构建和运行脚本在 `experiments/2026-12-22_m2_gates/` |

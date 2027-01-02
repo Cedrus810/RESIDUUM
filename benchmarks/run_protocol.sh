@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Measurements by docs/bench_protocol.md. Repo root, fulda. Every step resumes: what is
+# Measurements by docs/bench_protocol.md. Repo root, gpu-host. Every step resumes: what is
 # already in OUT is skipped, so repeat the same command after an interruption.
 #   run_protocol.sh build BUILD                 the programs, linked with BUILD/obj
 #   run_protocol.sh synthetic BUILD OUT [N...]  square products, 3 processes

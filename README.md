@@ -6,15 +6,33 @@ Accelerating FP64 computation on consumer NVIDIA GPUs (work in progress). Versio
 
 ## RTX 5090 Benchmarks
 
-### Matrix Multiplication · Faster than cuBLAS FP64 Emulation in 23 of 24 Cases
+### Matrix Multiplication · 12–24× Native FP64 with No Larger Error
 
-Under the default accuracy contract, **DGEMM throughput is 14%–121% higher than cuBLAS FP64 emulation**. ZGEMM is faster in 11 of 12 cases; the only slower case is N = 8192, φ = 4, which is 5.8% slower.
+With the default `NativeLevel` setting (Top-32 Cauchy–Schwarz sampling + single-pass scan), whose sampled error is no larger than that of native FP64 across all 12 benchmark points, **DGEMM is 12–24× as fast as native (16.3–24.4× on `uniform`/`normal`) and 42%–158% faster than cuBLAS emulation** ([data](experiments/2027-01-01_dgemm_p2/summary.md)). On `uniform` and `normal`, it is **18.0%–18.2% faster than GEMMul8 (15 moduli) at 4096 and 16.7% faster at 8192** with non-overlapping [p10, p90] intervals (+0.5%–0.8% at 2048).
 
-![Effective FP64 throughput of DGEMM and ZGEMM on RTX 5090 across four input distributions](docs/figures/gemm.png)
+ZGEMM still uses the stricter `NATIVE_COMPAT` contract ([figure](docs/figures/gemm_proved.png)). Against cuBLAS emulation it is faster in 11 of 12 cases; the only slower case is N = 8192, φ = 4, which is 5.8% slower.
 
-Hollow markers indicate sampled errors exceeding this project's threshold. For GEMMul8, the fastest configuration meeting the threshold *a posteriori* is shown; the two missing points have no qualifying configuration. RESIDUUM automatically selects moduli from the input and certifies the quantization error before computation.
+![Effective FP64 throughput of DGEMM on RTX 5090. Top: error no larger than native. Bottom: 15 moduli on both sides](docs/figures/gemm.png)
 
-[GEMM data](experiments/2026-12-23_opt_protocol/summary.md) · [PDF](docs/figures/gemm.pdf) · [SVG](docs/figures/gemm.svg)
+Labels in the top row are speedups over native FP64. Hollow markers indicate that the largest error of 16384 sampled elements exceeds that of native FP64: with 15 moduli, only GEMMul8 exceeds it at φ = 2, and both libraries exceed it at φ = 4. In the top row RESIDUUM selects the moduli from the input.
+
+[Data](experiments/2027-01-01_dgemm_p2/summary.md) · [`NATIVE_COMPAT` data](experiments/2026-12-23_opt_protocol/summary.md) · [PDF](docs/figures/gemm.pdf) · [SVG](docs/figures/gemm.svg)
+
+### FP32 SGEMM · 1.8–2.2× Native FP32 via Fused 6×INT8
+
+![FP32 SGEMM speedup and relative RMS error on RTX 5090: fused 6xINT8 vs native FP32 and single-pass TF32](docs/figures/fp32_gemm.png)
+
+The fused 6×INT8 FP32 kernel (D3) reaches **1.78–2.15× native FP32** on large square matrices (2048³–8192³) and up to **2.26×** on medium-width shapes (e.g., 16384×1024×1024) with prepared weights, while achieving **280–550× lower relative RMS error than single-pass TF32** (5.4 × 10⁻⁷–1.1 × 10⁻⁶ vs. 2.7 × 10⁻⁴–3.1 × 10⁻⁴). Wide dynamic-range inputs are automatically routed back to native cuBLAS SGEMM.
+
+[Data](experiments/2026-12-29_fp32_d3/summary.md) · [PDF](docs/figures/fp32_gemm.pdf) · [SVG](docs/figures/fp32_gemm.svg) · [Plot script](docs/figures/performance.py)
+
+### STRATA FP32 Tail Kernels · Non-FFT 3-Stage Folded Hartley (`fold3`)
+
+![STRATA FP32 tail kernel latency and relative FP64 RMS error across 96^3, 128^3, 192^3, and 256^3 grids on RTX 5090](experiments/2026-12-28_hartley_fold/tail_kernels.png)
+
+Applying a 3rd spatial fold (about N/8) and frequency pairing (`m ↔ H−m`) with 6-warp load balancing (`hartley_fold3.cuh`, C++17 / NVRTC compatible, 0 register spill) cuts FMA count by 2.2–2.45× over the 2-stage folded kernel. On RTX 5090: **96³ in 12.7 µs** (2.78× cuBLAS, 1.86× cuFFT), **128³ in 23.7 µs** (3.12× cuBLAS, 1.53× cuFFT), **192³ in 76.0 µs** (3.92× cuBLAS, 1.39× cuFFT), and **256³ in 325.9 µs** (2.80× cuBLAS, 0.96× cuFFT), with the lowest relative FP64 RMS error (1.38 × 10⁻⁷–2.21 × 10⁻⁷) among all tested methods.
+
+[Data](experiments/2026-12-28_hartley_fold/summary.md) · [PDF](experiments/2026-12-28_hartley_fold/tail_kernels.pdf) · [SVG](experiments/2026-12-28_hartley_fold/tail_kernels.svg) · [Plot script](experiments/2026-12-28_hartley_fold/figure.py)
 
 ### Direct Integrals · 1.8–2.3× Speedup from `df64` Under Identical Task Splitting
 
@@ -37,13 +55,13 @@ See [Positioning & Research Direction](docs/POSITIONING.md) for why we target co
 
 - **`dgemm`** (SM120, tested on RTX 5090): NN / NT / TN / TT, arbitrary `ld`, `α`/`β`, degenerate shapes.
 - **`zgemm`**: Complex GEMM for all N / T / C combinations, with the same guarantees for both real and imaginary parts.
-- **Certified Error Bounds**: The default contract guarantees quantization error ≤ 2⁻⁵³·|A||B|. When a single scaling cannot certify the bound, RESIDUUM tries outlier splitting, element-wise repair, and K-dimension panel scaling ([ADR-0017](docs/adr/0017-scaled-panels.md)) in sequence; if still uncertified—or if inputs contain NaN/Inf—it automatically falls back to native cuBLAS. See [contracts](docs/contracts.md).
+- **Optional Certified Error Bounds**: By default the error is estimated from samples to be no larger than that of native DGEMM; this is not a proof. `NATIVE_COMPAT` guarantees quantization error ≤ 2⁻⁵³·|A||B|. When a single scaling cannot certify the bound, RESIDUUM tries outlier splitting, element-wise repair, and K-dimension panel scaling ([ADR-0017](docs/adr/0017-scaled-panels.md)) in sequence; if still uncertified—or if inputs contain NaN/Inf—it automatically falls back to native cuBLAS. See [contracts](docs/contracts.md).
 - **`df64` Header**: [df64.cuh](include/residuum/df64.cuh), providing add, mul, FMA, div, sqrt, rsqrt, and exp using FP32 instructions only.
 - **Internal CPU Reference Library**: Fixed-point quantization, residue encoding, and exact CRT for bit-exact verification of GPU results.
 
 ## GEMM Performance Breakdown
 
-RTX 5090, default contract, effective FP64 TFLOP/s (parentheses show speedup over cuBLAS 13.8.0 FP64 emulation):
+RTX 5090, `NATIVE_COMPAT` contract, effective FP64 TFLOP/s (parentheses show speedup over cuBLAS 13.8.0 FP64 emulation):
 
 | Distribution | 2048³ | 4096³ | 8192³ | 16384³ |
 |---|---|---|---|---|

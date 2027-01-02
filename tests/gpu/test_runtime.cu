@@ -5,9 +5,24 @@
 #include "dgemm_test_util.h"
 #include "dispatcher/planner/planner.h"
 #include "runtime/runtime.h"
+#include <atomic>
 #include <chrono>
 #include <memory>
+#include <new>
 #include <thread>
+// Host memory runs out on request, on this thread: the allocation number `fail_at` from now fails.
+static thread_local long fail_at = -1;
+#ifndef __CUDA_ARCH__ // nvcc takes these operators for device functions as well
+void *operator new(size_t n) {
+  if (fail_at >= 0 && fail_at-- == 0)
+    throw std::bad_alloc();
+  if (void *p = std::malloc(n ? n : 1))
+    return p;
+  throw std::bad_alloc();
+}
+void operator delete(void *p) noexcept { std::free(p); }
+void operator delete(void *p, size_t) noexcept { std::free(p); }
+#endif
 using namespace residuum;
 using namespace residuum::dispatch;
 using namespace residuum::runtime;
@@ -351,6 +366,147 @@ static void test_prepared() {
          count, rejected);
 }
 
+// Prepared bits that are too few: the call starts over from the source matrices and must keep the
+// accuracy of prepared calls. Row 128 is the only one the sample of NativeLevel does not see.
+static void test_prepared_retry() {
+  Handle *h;
+  REQUIRE(!create(&h));
+  Problem p{129, 1, 2, 'N', 'N', HostMat(129, 2, 129, 0), HostMat(2, 1, 2, 0), HostMat(129, 1, 129, kCanary)};
+  for (int i = 0; i < 129; ++i)
+    p.A.set(i, 0, 1), p.A.set(i, 1, i < 128 ? 1 : 0x1p-70);
+  p.B.set(0, 0, 0), p.B.set(1, 0, 1);
+  OnDevice d(p);
+  const Contract level{Accuracy::NativeLevel};
+  KernelPlan kp;
+  Diagnostics g;
+  // The plain call: an estimate, and reported as one, also through a FixedPlan.
+  REQUIRE(!d.call(h, nullptr, level, 1, 0) && !plan_info(h, &kp) && !diagnostics(h, &g));
+  REQUIRE(g.path == DgemmPath::Emulated && !g.proved && g.estimated && g.head_bytes > 0);
+  Options o;
+  o.fixed = &kp;
+  o.allow_native = false;
+  REQUIRE(!d.call(h, nullptr, level, 1, 0, o) && !diagnostics(h, &g));
+  REQUIRE(g.path == DgemmPath::Fixed && !g.proved && g.estimated);
+  Prepared *b = nullptr;
+  REQUIRE(!prepare(h, nullptr, level, Role::B, 'N', 1, 2, d.b.ptr, p.B.ld, &b));
+  o = {};
+  o.b = b;
+  d.reset();
+  REQUIRE(!d.call(h, nullptr, level, 1, 0, o) && !plan_info(h, &kp) && !diagnostics(h, &g));
+  REQUIRE(kp.scheme == Scheme::ModularCRT && !kp.prepared); // it did start over
+  REQUIRE(g.proved && !g.estimated);
+  const auto c = d.c.read();
+  for (int i = 0; i < 129; ++i)
+    REQUIRE(std::bit_cast<double>(c[size_t(i)]) == (i < 128 ? 1 : 0x1p-70));
+  REQUIRE(!release(b));
+  // Exact operands are proved, whatever let them through.
+  const Problem q = make(Family::Uniform, 1, 40, 30, 20, 'N', 'N', 7);
+  Problem ints = q;
+  for (HostMat *x : {&ints.A, &ints.B})
+    for (int64_t j = 0; j < x->cols; ++j)
+      for (int64_t i = 0; i < x->rows; ++i)
+        x->set(i, j, double((i * 7 + j * 3) % 11) - 5);
+  OnDevice e(ints);
+  REQUIRE(!e.call(h, nullptr, level, 1, 0) && !diagnostics(h, &g) && g.proved && !g.estimated);
+  REQUIRE(!destroy(h));
+  printf("PASS prepared operands with too few bits keep NativeCompat; estimates are not called proofs\n");
+}
+
+// Two threads with a handle and a stream each use the same prepared operands.
+static void test_prepared_shared(int calls) {
+  const Problem p = make(Family::Uniform, 1, 140, 130, 210, 'N', 'T', 2700);
+  OnDevice d(p);
+  Handle *h;
+  Prepared *a = nullptr, *b = nullptr;
+  REQUIRE(!create(&h));
+  REQUIRE(!prepare(h, nullptr, {}, Role::A, 'N', 140, 210, d.a.ptr, p.A.ld, &a));
+  REQUIRE(!prepare(h, nullptr, {}, Role::B, 'T', 130, 210, d.b.ptr, p.B.ld, &b));
+  std::atomic<int> ready{0};
+  auto work = [&] {
+    Handle *mine;
+    REQUIRE(!create(&mine));
+    std::vector<cudaStream_t> s(8); // each adds an entry to the list of uses
+    for (auto &x : s)
+      CUDA_OK(cudaStreamCreate(&x));
+    OnDevice out(p);
+    Options o;
+    o.a = a, o.b = b;
+    ++ready;
+    while (ready < 2) {
+    }
+    for (int i = 0; i < calls; ++i) {
+      out.reset();
+      const cudaStream_t on = s[size_t(i % 8)];
+      REQUIRE(!out.call(mine, on, {}, 1, 0, o));
+      CUDA_OK(cudaStreamSynchronize(on));
+      KernelPlan kp;
+      REQUIRE(!plan_info(mine, &kp) && kp.prepared == 3);
+      if (i % 8 == 0)
+        compare_c(out.c.read(), reference(p, kp, 1, 0), "shared prepared", p.m, p.n, p.k);
+    }
+    REQUIRE(!destroy(mine));
+    for (auto x : s)
+      CUDA_OK(cudaStreamDestroy(x));
+  };
+  std::thread one(work), two(work);
+  one.join(), two.join();
+  REQUIRE(!release(a) && !release(b) && !destroy(h));
+  printf("PASS two handles on two threads share prepared operands, %d calls each\n", calls);
+}
+
+// Every host allocation of a call fails in turn. Either C is untouched, or the call succeeds.
+static void test_no_host_memory() {
+  int thrown = 0, survived = 0;
+  for (bool prepared : {false, true}) {
+    const Problem p = make(prepared ? Family::Uniform : Family::Phi, prepared ? 1 : 4, 300, 280, 150, 'N', 'N', 2800);
+    OnDevice d(p);
+    Handle *h;
+    REQUIRE(!create(&h));
+    Prepared *a = nullptr;
+    Options o;
+    if (prepared) {
+      REQUIRE(!prepare(h, nullptr, {}, Role::A, 'N', 300, 150, d.a.ptr, p.A.ld, &a));
+      o.a = a;
+    }
+    REQUIRE(!d.call(h, nullptr, {}, .3, .5, o)); // kernels are loaded, cuBLAS is set up
+    CUDA_OK(cudaDeviceSynchronize());
+    const auto want = d.c.read();
+    for (long at = 0;; ++at) {
+      cudaStream_t s; // new to the object and to the handle: every list grows
+      CUDA_OK(cudaStreamCreate(&s));
+      Handle *fresh;
+      REQUIRE(!create(&fresh));
+      d.reset();
+      int rc = 0;
+      bool threw = false;
+      fail_at = at;
+      try {
+        rc = d.call(fresh, s, {}, .3, .5, o);
+      } catch (const std::bad_alloc &) {
+        threw = true;
+      }
+      const bool reached = fail_at < 0;
+      fail_at = -1;
+      REQUIRE(threw || !rc);
+      CUDA_OK(cudaStreamSynchronize(s));
+      compare_c(d.c.read(), threw ? p.C.bits : want, threw ? "no memory, untouched" : "no memory, done", p.m, p.n, p.k);
+      threw ? ++thrown : survived += reached;
+      d.reset(); // the handle still works
+      REQUIRE(!d.call(fresh, s, {}, .3, .5, o));
+      CUDA_OK(cudaStreamSynchronize(s));
+      compare_c(d.c.read(), want, "after no memory", p.m, p.n, p.k);
+      REQUIRE(!destroy(fresh));
+      CUDA_OK(cudaStreamDestroy(s));
+      if (!reached)
+        break;
+    }
+    REQUIRE(!a || !release(a));
+    REQUIRE(!destroy(h));
+  }
+  REQUIRE(thrown && survived); // both kinds of allocation were met
+  printf("PASS host allocation failures: %d calls left C alone, %d went on without the times\n", thrown, survived);
+}
+
 static std::vector<uint64_t> device_c(Handle *h, const double *A, const double *B, double *C,
                                       int64_t m, int64_t n, int64_t k, const Contract &c,
                                       const Options &o, KernelPlan *kp) {
@@ -503,7 +659,7 @@ static void test_budgets(bool small) {
     for (double *x : {A, B, C})
       cudaFree(x);
   }
-  REQUIRE(repaired && scaled && terms && (small || strassen));
+  REQUIRE(repaired && scaled && terms && (small || kStrassenMin > 8200 || strassen));
   { // complex, 4M
     const int m = 2100, n = 4200, k = 64;
     const auto p = generate(Family::Normal, 2 * m, k, 2 * n, 26);
@@ -538,6 +694,10 @@ int main(int argc, char **argv) {
   test_no_wait();
   test_budgets(argc > 1 && !std::strcmp(argv[1], "--memcheck"));
   test_prepared();
+  test_prepared_retry();
+  test_prepared_shared(mem ? 16 : 400);
+  if (!mem)
+    test_no_host_memory();
   test_streams();
   test_threads(mem ? 10 : 200);
   test_graph();

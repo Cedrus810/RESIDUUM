@@ -1,4 +1,4 @@
-# gpu4pyscf 应用测试（2026-12-24，fulda RTX 5090，build_sk）
+# gpu4pyscf 应用测试（2026-12-24，gpu-host RTX 5090，build_sk）
 
 起因：把 DF-MP2 的协议级应用表补齐，并挑 1–2 个更吃动态范围的真实量子化学体系。`run.sh`，原始输出 `raw/`，08:42 开始，09:21 跑完。每个进程算两遍，取第二遍；秒。
 
@@ -18,7 +18,7 @@
 
 ## 真实矩阵的误差（`capture`）
 
-8 H2O aug-cc-pVTZ，每 20 次乘法存一次，136 组，对默认契约核对（`raw/aug8w-saved.csv`；矩阵 2.5 GB 只在 fulda）：
+8 H2O aug-cc-pVTZ，每 20 次乘法存一次，136 组，对默认契约核对（`raw/aug8w-saved.csv`；矩阵 2.5 GB 只在 gpu-host）：
 
 | 方法 | 超出契约 | 其中比 native 还差 |
 |---|---|---|

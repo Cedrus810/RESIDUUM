@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# On fulda (CPU only): libgvhf_rys_df64_kg.so, that is libgvhf_rys_df64_k2.so with the gradient kernels,
+# On gpu-host (CPU only): libgvhf_rys_df64_kg.so, that is libgvhf_rys_df64_k2.so with the gradient kernels,
 # and check_base / check_df64. build.sh [CLASS...]: classes that keep an unrolled kernel. Needs ../df64_k/build.sh to have run.
 set -eo pipefail
 HERE=$(cd "$(dirname "$0")" && pwd); G=/path/to/gpu4pyscf_df64; L=$G/gpu4pyscf/lib; N=/usr/local/cuda-13.4/bin/nvcc

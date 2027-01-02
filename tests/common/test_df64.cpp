@@ -1,6 +1,7 @@
 // Host unit test for residuum::df64 (Class-2 SIMT FP64 emulation header).
 // Verifies ~46-48 bit relative accuracy across add, sub, mul, fma, div, sqrt, rsqrt, exp.
 #include <residuum/df64.cuh>
+#include <climits>
 #include <cmath>
 #include <cstdio>
 #include <cstdlib>
@@ -14,7 +15,52 @@ static double rel_err(double ref, double got) {
   return std::fabs(got - ref) / std::fabs(ref);
 }
 
+// Keeps the largest error. fmax() would drop a NaN.
+static void worst(double &max, double err) {
+  if (!std::isfinite(err))
+    max = INFINITY;
+  else if (err > max)
+    max = err;
+}
+
+static int failures;
+#define CHECK(x) do { if (!(x)) fprintf(stderr, "FAIL line %d: %s\n", __LINE__, #x), ++failures; } while (0)
+
+// Values, whatever pair of floats holds them.
+static void test_compare() {
+  const double x = 1.0 + 0x1.8p-24; // cut to hi = 1 by the constructor, rounded up by the sum
+  const df64 cut(x), sum = df64(1.0) + df64(0x1.8p-24), more(1.0 + 0x1p-23), minus = -cut;
+  CHECK(cut.to_double() == sum.to_double() && cut.hi != sum.hi);
+  CHECK(cut == sum && !(cut != sum) && !(cut < sum) && !(sum < cut) && cut <= sum && cut >= sum);
+  CHECK(cut < more && sum < more && more > cut && more >= sum && !(more <= cut));
+  CHECK(minus < cut && -more < minus && minus == -sum);
+  CHECK(cut.to_float() == float(x) && sum.to_float() == float(x));
+  const df64 inf{INFINITY, 0.0f}, nan{NAN, 0.0f};
+  CHECK(inf == inf && cut < inf && -inf < cut && !(inf < inf) && inf <= inf);
+  for (const df64 y : {cut, inf, nan})
+    CHECK(!(nan == y) && nan != y && !(nan < y) && !(y < nan) && !(nan <= y) && !(nan >= y) && !(y <= nan));
+}
+static void test_edges() {
+  for (int n : {INT_MAX, INT_MAX - 1, INT_MIN, INT_MIN + 1, 0, -1, 16777217, -2147483583})
+    CHECK(df64(n).to_double() == double(n));
+  // exp() up to the largest finite float, 0 below -88.
+  for (double x : {88.0, 88.01, 88.5, 88.72, -70.0})
+    CHECK(rel_err(std::exp(x), residuum::exp(df64(x)).to_double()) <= 1e-13 * (1 + std::fabs(x)));
+  for (double x : {88.73, 88.9, 89.0, 100.0, 1e30, double(INFINITY)}) {
+    const df64 y = residuum::exp(df64(x));
+    CHECK(std::isinf(y.hi) && y.hi > 0 && y.lo == 0);
+  }
+  CHECK(residuum::exp(df64(-89.0)).to_double() == 0 && residuum::exp(df64(-double(INFINITY))).to_double() == 0);
+  CHECK(std::isnan(residuum::exp(df64{NAN, 0.0f}).to_double()));
+  CHECK(residuum::sqrt(df64(-1.0)).to_double() == 0); // by convention, see sqrt()
+  CHECK(std::isnan(residuum::sqrt(df64{NAN, 0.0f}).to_double()));
+}
+
 int main() {
+  test_compare();
+  test_edges();
+  if (failures)
+    return 1;
   std::mt19937_64 rng(20261224);
   std::uniform_real_distribution<double> u_mag(-10.0, 10.0);
   std::uniform_real_distribution<double> u_pos(1e-6, 1e6);
@@ -32,20 +78,20 @@ int main() {
 
     df64 da(a), db(b), dc(c);
     // Normalize add/fma by condition scale (|a|+|b| and |a*b|+|c|) to measure true mantissa bits.
-    max_add = std::fmax(max_add, std::fabs((da + db).to_double() - (a + b)) / (std::fabs(a) + std::fabs(b)));
-    max_mul = std::fmax(max_mul, rel_err(a * b, (da * db).to_double()));
-    max_fma = std::fmax(max_fma, std::fabs(residuum::fma(da, db, dc).to_double() - std::fma(a, b, c)) /
+    worst(max_add, std::fabs((da + db).to_double() - (a + b)) / (std::fabs(a) + std::fabs(b)));
+    worst(max_mul, rel_err(a * b, (da * db).to_double()));
+    worst(max_fma, std::fabs(residuum::fma(da, db, dc).to_double() - std::fma(a, b, c)) /
                                      (std::fabs(a * b) + std::fabs(c)));
-    max_div = std::fmax(max_div, rel_err(a / b, (da / db).to_double()));
+    worst(max_div, rel_err(a / b, (da / db).to_double()));
 
     double p = u_pos(rng);
     df64 dp(p);
-    max_sqrt = std::fmax(max_sqrt, rel_err(std::sqrt(p), residuum::sqrt(dp).to_double()));
-    max_rsqrt = std::fmax(max_rsqrt, rel_err(1.0 / std::sqrt(p), residuum::rsqrt(dp).to_double()));
+    worst(max_sqrt, rel_err(std::sqrt(p), residuum::sqrt(dp).to_double()));
+    worst(max_rsqrt, rel_err(1.0 / std::sqrt(p), residuum::rsqrt(dp).to_double()));
 
     double x = u_exp(rng);
     df64 dx(x);
-    max_exp = std::fmax(max_exp, rel_err(std::exp(x), residuum::exp(dx).to_double()) / (1.0 + std::fabs(x)));
+    worst(max_exp, rel_err(std::exp(x), residuum::exp(dx).to_double()) / (1.0 + std::fabs(x)));
   }
 
   printf("df64 host test (%d random trials each):\n", N);

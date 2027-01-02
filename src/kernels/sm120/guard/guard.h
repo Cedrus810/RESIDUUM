@@ -5,7 +5,8 @@
 #include "dispatcher/planner/planner.h"
 #include <cuda_runtime.h>
 namespace residuum::sm120 {
-// *ok = 1 if the finished statistics prove the contract for this plan, else 0.
+// *ok = 1 if the finished statistics prove the contract for this plan, 2 if they only meet the
+// estimate of NativeLevel, else 0.
 // The data-independent part (plan_certify_static) is checked on the host.
 int guard_check(cudaStream_t s, const dispatch::KernelPlan &p, const Contract &c,
                 int64_t k, const dispatch::ProblemStats *stats, int *ok);

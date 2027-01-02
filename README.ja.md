@@ -6,15 +6,33 @@
 
 ## RTX 5090 実測ベンチマーク
 
-### 行列積 · 24 条件中 23 条件で cuBLAS FP64 エミュレーションより高速
+### 行列積 · ネイティブ以下の誤差で、ネイティブ FP64 の 12–24 倍
 
-デフォルト精度契約のもとで、**DGEMM のスループットは cuBLAS エミュレーションより 14%–121% 高速**です。ZGEMM は 12 条件中 11 条件で高速であり、唯一遅い N = 8192・φ = 4 でも 5.8% の差にとどまります。
+デフォルトの `NativeLevel` 設定（Top-32 Cauchy–Schwarz サンプリング＋単一パス走査）では、全 12 条件でサンプリング誤差がネイティブ FP64 以下となり、**DGEMM はネイティブの 12–24 倍（`uniform`/`normal` で 16.3–24.4 倍）、cuBLAS エミュレーションより 42%–158% 高速**です（[データ](experiments/2027-01-01_dgemm_p2/summary.md)）。`uniform`・`normal` では GEMMul8（法 15 個）に対して **4096 で 18.0%–18.2%、8192 で 16.7% 高速**（`[p10, p90]` 区間は完全に非重複、2048 で 0.5%–0.8% 高速）です。
 
-![RTX 5090 における 4 種類の入力分布での DGEMM・ZGEMM 実効 FP64 スループット](docs/figures/gemm.png)
+ZGEMM は引き続き、より厳しい `NATIVE_COMPAT` 契約を使います（[図](docs/figures/gemm_proved.png)）。cuBLAS エミュレーションに対し、12 条件中 11 条件で高速であり、唯一遅い N = 8192・φ = 4 でも 5.8% の差にとどまります。
 
-白抜きマーカーはサンプリング誤差が本プロジェクトの閾値を超えた点です。GEMMul8 は事後的に閾値を満たす最速設定を表示しており、欠損している 2 点は条件を満たす設定が存在しません。RESIDUUM は入力から法（モジュラス）を自動選択し、計算前に量子化誤差を証明します。
+![RTX 5090 における DGEMM の実効 FP64 スループット。上段はネイティブ以下の誤差、下段は双方とも法 15 個](docs/figures/gemm.png)
 
-[行列積データ](experiments/2026-12-23_opt_protocol/summary.md) · [PDF](docs/figures/gemm.pdf) · [SVG](docs/figures/gemm.svg)
+上段の数字はネイティブ FP64 に対する倍率です。白抜きマーカーは、16384 要素のサンプルの最大誤差がネイティブ FP64 を超えた点です。法が 15 個の場合、φ = 2 では GEMMul8 のみが超え、φ = 4 では双方とも超えます。上段の RESIDUUM は入力から法（モジュラス）を自動選択します。
+
+[データ](experiments/2027-01-01_dgemm_p2/summary.md) · [`NATIVE_COMPAT` データ](experiments/2026-12-23_opt_protocol/summary.md) · [PDF](docs/figures/gemm.pdf) · [SVG](docs/figures/gemm.svg)
+
+### FP32 SGEMM · 融合 6×INT8 によりネイティブ FP32 の 1.8–2.2 倍
+
+![RTX 5090 における FP32 SGEMM（融合 6×INT8 対ネイティブ FP32・単一パス TF32）の高速化率と相対 RMS 誤差](docs/figures/fp32_gemm.png)
+
+融合 6×INT8 FP32 カーネル（D3）は、大規模正方行列（2048³–8192³）で**ネイティブ FP32 の 1.78–2.15 倍**、中幅形状（例：16384×1024×1024、重み事前パック）で最大 **2.26 倍**を達成し、単一パス TF32（2.7×10⁻⁴–3.1×10⁻⁴）と比べて **280–550 倍低い相対 RMS 誤差**（5.4×10⁻⁷–1.1×10⁻⁶）を維持します。広ダイナミックレンジの入力は自動的にネイティブ cuBLAS SGEMM へフォールバックします。
+
+[データ](experiments/2026-12-29_fp32_d3/summary.md) · [PDF](docs/figures/fp32_gemm.pdf) · [SVG](docs/figures/fp32_gemm.svg) · [プロットスクリプト](docs/figures/performance.py)
+
+### STRATA FP32 テールカーネル · non-FFT 3 段折りたたみ Hartley（`fold3`）
+
+![RTX 5090 における 96³・128³・192³・256³ グリッドの STRATA FP32 テールカーネル実行時間と相対 FP64 RMS 誤差](experiments/2026-12-28_hartley_fold/tail_kernels.png)
+
+N/8 に対する第 3 段空間折りたたみと周波数ペアリング（`m ↔ H−m`）、および 6-warp 負荷分散（`hartley_fold3.cuh`、C++17 / NVRTC 互換、レジスタスピル 0）により、2 段折りたたみ版から FMA 数を 2.2–2.45 倍削減しました。RTX 5090 実測：**96³ 12.7 µs**（cuBLAS 比 2.78×、cuFFT 比 1.86×）、**128³ 23.7 µs**（3.12× / 1.53×）、**192³ 76.0 µs**（3.92× / 1.39×）、**256³ 325.9 µs**（2.80× / 0.96×）。相対 FP64 RMS 誤差（1.38×10⁻⁷–2.21×10⁻⁷）は全手法中で最小です。
+
+[データ](experiments/2026-12-28_hartley_fold/summary.md) · [PDF](experiments/2026-12-28_hartley_fold/tail_kernels.pdf) · [SVG](experiments/2026-12-28_hartley_fold/tail_kernels.svg) · [プロットスクリプト](experiments/2026-12-28_hartley_fold/figure.py)
 
 ### 直接積分 · 同一タスク分割のもとで `df64` により 1.8–2.3 倍高速化
 
@@ -37,13 +55,13 @@
 
 - **`dgemm`**（SM120、RTX 5090 実測）：NN / NT / TN / TT、任意の `ld`、`α`/`β`、退化形状に対応。
 - **`zgemm`**：複素行列積。N / T / C の全組み合わせに対応し、実部・虚部ともに同一の誤差保証を提供。
-- **誤差保証**：デフォルト契約では量子化誤差 ≤ 2⁻⁵³·|A||B| を保証します。単一スケーリングで証明できない場合、外れ値分離・要素単位補修・K 方向パネル分割（[ADR-0017](docs/adr/0017-scaled-panels.md)）を順に試行し、それでも不可または入力に NaN/Inf が含まれる場合は自動的にネイティブ cuBLAS へフォールバックします。定義は [contracts](docs/contracts.md) を参照。
+- **誤差保証（選択可）**：デフォルトでは、誤差がネイティブ DGEMM 以下であることをサンプルから推定します（証明ではありません）。`NATIVE_COMPAT` を選ぶと量子化誤差 ≤ 2⁻⁵³·|A||B| を保証します。単一スケーリングで証明できない場合、外れ値分離・要素単位補修・K 方向パネル分割（[ADR-0017](docs/adr/0017-scaled-panels.md)）を順に試行し、それでも不可または入力に NaN/Inf が含まれる場合は自動的にネイティブ cuBLAS へフォールバックします。定義は [contracts](docs/contracts.md) を参照。
 - **`df64` ヘッダ**：[df64.cuh](include/residuum/df64.cuh)。加算・乗算・FMA・除算・平方根・逆平方根・指数関数をすべて FP32 命令で実装。
 - **内部 CPU リファレンスライブラリ**：固定小数点量子化・剰余エンコード・厳密 CRT を備え、GPU 結果のビット単位照合に使用。
 
 ## 行列積の性能詳細
 
-RTX 5090、デフォルト契約、実効 FP64 TFLOP/s（括弧内は cuBLAS 13.8.0 FP64 エミュレーション比）：
+RTX 5090、`NATIVE_COMPAT` 契約、実効 FP64 TFLOP/s（括弧内は cuBLAS 13.8.0 FP64 エミュレーション比）：
 
 | データ分布 | 2048³ | 4096³ | 8192³ | 16384³ |
 |---|---|---|---|---|

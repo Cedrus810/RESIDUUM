@@ -6,15 +6,33 @@
 
 ## RTX 5090 性能实测
 
-### 矩阵乘 · 24 组测试中有 23 组快于 cuBLAS FP64 模拟
+### 矩阵乘 · 误差不比原生大，速度是原生 FP64 的 12–24 倍
 
-默认精度契约下，**DGEMM 吞吐量比 cuBLAS 模拟高 14%–121%**。ZGEMM 有 11 组更快，唯一较慢的是 N = 8192、φ = 4，吞吐量低 5.8%。
+默认 `NativeLevel` 设置下（Top-32 Cauchy–Schwarz 抽样 + 单趟扫描），12 组测试的抽样误差全部不比原生 FP64 大，**DGEMM 是原生的 12–24 倍（`uniform`/`normal` 上 16.3–24.4 倍），比 cuBLAS 模拟快 42%–158%**（[数据](experiments/2027-01-01_dgemm_p2/summary.md)）。在 `uniform` 与 `normal` 上，相对 GEMMul8（15 模）在 **4096 上快 18.0%–18.2%、8192 上快 16.7%** 且 `[p10, p90]` 区间完全不重叠（2048 上快 0.5%–0.8%）。
 
-![RTX 5090 上 DGEMM 和 ZGEMM 在四种输入分布下的有效 FP64 吞吐量](docs/figures/gemm.png)
+ZGEMM 仍用更严的 `NATIVE_COMPAT` 契约（[图](docs/figures/gemm_proved.png)），对 cuBLAS 模拟，12 组测试中有 11 组更快，唯一较慢的是 N = 8192、φ = 4，吞吐量低 5.8%。
 
-空心点表示抽样误差超过本项目的阈值。GEMMul8 取事后满足阈值的最快配置，缺失的两个点没有合格配置。RESIDUUM 根据输入自动选模数，在计算前认证量化误差。
+![RTX 5090 上 DGEMM 的有效 FP64 吞吐量：上排误差不比原生大，下排两边都用 15 个模数](docs/figures/gemm.png)
 
-[矩阵乘数据](experiments/2026-12-23_opt_protocol/summary.md) · [PDF](docs/figures/gemm.pdf) · [SVG](docs/figures/gemm.svg)
+上排的数字是对原生 FP64 的倍数。空心点表示 16384 个抽样元素的最大误差超过原生 FP64：同为 15 模时，φ = 2 上只有 GEMMul8 超过，φ = 4 上两边都超过。上排由 RESIDUUM 根据输入自动选模数。
+
+[数据](experiments/2027-01-01_dgemm_p2/summary.md) · [`NATIVE_COMPAT` 数据](experiments/2026-12-23_opt_protocol/summary.md) · [PDF](docs/figures/gemm.pdf) · [SVG](docs/figures/gemm.svg)
+
+### FP32 SGEMM · 融合 6×INT8 加速 1.8–2.2 倍
+
+![RTX 5090 上 FP32 SGEMM 融合 6×INT8 相对原生 FP32 与单次 TF32 的加速与误差对比](docs/figures/fp32_gemm.png)
+
+融合 6×INT8 的 FP32 内核（D3）在大方阵（2048³–8192³）上达到**原生 FP32 的 1.78–2.15 倍**，中等宽度形状（如 16384×1024×1024，权重预打包）最高 **2.26 倍**；相对 FP64 的 RMS 误差为 5.4×10⁻⁷–1.1×10⁻⁶，比单次 TF32（2.7×10⁻⁴–3.1×10⁻⁴）**低 280–550 倍**。宽动态范围输入会自动退回原生 cuBLAS SGEMM。
+
+[数据](experiments/2026-12-29_fp32_d3/summary.md) · [PDF](docs/figures/fp32_gemm.pdf) · [SVG](docs/figures/fp32_gemm.svg) · [绘图脚本](docs/figures/performance.py)
+
+### STRATA FP32 尾项内核 · non-FFT 三级折叠 Hartley（`fold3`）
+
+![RTX 5090 上 96³、128³、192³、256³ 网格的 STRATA FP32 尾项内核延迟与相对 FP64 RMS 误差](experiments/2026-12-28_hartley_fold/tail_kernels.png)
+
+在二级折叠基础上引入 N/8 三级空间折叠与频率配对（`m ↔ H−m`）及 6-warp 负载均衡（`hartley_fold3.cuh`，C++17 / NVRTC 兼容，0 寄存器溢出），相对旧折叠版减少 2.2–2.45 倍 FMA。RTX 5090 实测：**96³ 仅 12.7 µs**（cuBLAS 的 2.78×、cuFFT 的 1.86×），**128³ 为 23.7 µs**（3.12× cuBLAS、1.53× cuFFT），**192³ 为 76.0 µs**（3.92× cuBLAS、1.39× cuFFT），**256³ 为 325.9 µs**（2.80× cuBLAS、0.96× cuFFT），且相对 FP64 的 RMS 误差（1.38×10⁻⁷–2.21×10⁻⁷）在所有方法中最低。
+
+[数据](experiments/2026-12-28_hartley_fold/summary.md) · [PDF](experiments/2026-12-28_hartley_fold/tail_kernels.pdf) · [SVG](experiments/2026-12-28_hartley_fold/tail_kernels.svg) · [绘图脚本](experiments/2026-12-28_hartley_fold/figure.py)
 
 ### 直接积分 · 相同任务切分下，df64 加速 1.8–2.3 倍
 
@@ -37,13 +55,13 @@
 
 - **`dgemm`**（SM120，实测 RTX 5090）：NN / NT / TN / TT、任意 ld、α/β、退化形状。
 - **`zgemm`**：复数乘法，N / T / C 任意组合，保证同样对实部、虚部成立。
-- **误差有证明**：默认契约保证量化误差不超过 2⁻⁵³·|A||B|。一种缩放证明不了时，依次试离群分离、逐元素修补和沿 K 切段（[ADR-0017](docs/adr/0017-scaled-panels.md)）；还是不行，或输入含 NaN/Inf 时，自动交给原生 cuBLAS。定义见 [contracts](docs/contracts.md)。
+- **误差可选证明**：默认按抽样估算，误差不比原生 DGEMM 大，不是证明。选 `NATIVE_COMPAT` 则保证量化误差不超过 2⁻⁵³·|A||B|。一种缩放证明不了时，依次试离群分离、逐元素修补和沿 K 切段（[ADR-0017](docs/adr/0017-scaled-panels.md)）；还是不行，或输入含 NaN/Inf 时，自动交给原生 cuBLAS。定义见 [contracts](docs/contracts.md)。
 - **`df64` 头文件**：[df64.cuh](include/residuum/df64.cuh)，加、乘、FMA、除、平方根、倒数平方根、指数，全部用 FP32 指令。
 - **内部 CPU 参考库**：定点量化、余数编码、精确 CRT，供 GPU 结果逐位核对。
 
 ## 矩阵乘性能明细
 
-RTX 5090，默认契约，有效 FP64 TFLOP/s，括号内是对 cuBLAS 13.8.0 的 FP64 模拟：
+RTX 5090，`NATIVE_COMPAT` 契约，有效 FP64 TFLOP/s，括号内是对 cuBLAS 13.8.0 的 FP64 模拟：
 
 | 数据分布 | 2048³ | 4096³ | 8192³ | 16384³ |
 |---|---|---|---|---|

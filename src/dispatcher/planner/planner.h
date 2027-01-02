@@ -6,6 +6,7 @@
 #include "kernels/common/device_caps.h"
 #include "dispatcher/planner/contract.h"
 #include <map>
+#include <memory>
 #include <tuple>
 #include <utility>
 namespace residuum::dispatch {
@@ -50,6 +51,7 @@ struct KernelPlan {
                     // the panel with the most moduli. Only reported: such a plan is never certified or fixed.
   int32_t gaussian; // 1 = 2M complex product (ADR-0015): basis_s moduli of kGaussianTables.
                     // Only reported, never serialized or passed in.
+  int32_t cs_scaling; // 1 = per-vector Cauchy-Schwarz scaling (NativeLevel)
   uint64_t workspace_bytes;
   RejectReason fallback_reason; // why, when scheme == Native
 };
@@ -117,9 +119,9 @@ int plan_select_prepared(const ProblemDesc &, const Contract &, const ProblemSta
 // columns of op(A) contiguously, so the other storage order is transposed.
 int64_t outlier_copies(const ProblemDesc &, int outliers);
 
-// Strassen is planned when M, N and K all reach this size: measured gain 1.6% at
-// 8192 and 13% at 16384, loss at 4096 (experiments/2026-12-22_strassen_probe).
-constexpr int64_t kStrassenMin = 8192;
+// Strassen is planned when M, N and K all reach this size: measured loss -3.1% at
+// 8192 (experiments/2027-01-01_dgemm_p1) and +13% gain at 16384.
+constexpr int64_t kStrassenMin = 16384;
 
 // Strassen takes 7/4 of the planes; if they do not fit, two or three groups of moduli one after
 // the other, else p.strassen is dropped. Then
@@ -147,9 +149,14 @@ constexpr uint32_t kPlanVersion = 8;
 size_t plan_serialize(const KernelPlan &, void *buf, size_t cap);
 int plan_deserialize(const void *buf, size_t len, KernelPlan *out);
 
-// ProductStats of pairs of prepared operands. The statistics describe the data, not a contract,
-// and prepared data do not change, so an entry stays valid.
-using BoundCache = std::map<std::pair<uint64_t, uint64_t>, ProductStats>;
+// ProductStats of pairs of prepared operands, by generation. The statistics describe the data,
+// not a contract, and prepared data do not change, so an entry stays valid until one of the two
+// operands is released. A new entry takes the place of those.
+struct BoundEntry {
+  ProductStats stats;
+  std::weak_ptr<const int> a, b; // Prepared::alive
+};
+using BoundCache = std::map<std::pair<uint64_t, uint64_t>, BoundEntry>;
 
 // Remembers the basis size chosen for similar problems. A hit replaces the
 // search by two certificates on the current statistics (s proves the contract,

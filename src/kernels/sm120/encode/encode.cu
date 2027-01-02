@@ -124,18 +124,17 @@ __global__ void encode_packed_kernel(ShiftedModuli mod, int64_t k, int64_t count
   }
 }
 
-// Vectors are rows: tiles of 32 rows x 64 columns. One word holds an element's residues of
-// four moduli, so there are two barriers per four moduli. Blocks that are neighbours along K
-// run together: they fill the same cache lines of the planes.
+// Vectors are rows: tiles of 32 rows x 64 columns. Four byte tiles hold four moduli
+// at a time so each thread writes one coalesced uint2 per modulus with no byte_perm.
 template <int kDigits>
 __global__ void encode_turned_kernel(ShiftedModuli mod, int64_t m, int64_t k,
                                      const uint64_t *__restrict__ A, int64_t lda,
                                      const int32_t *__restrict__ exp,
                                      int8_t *__restrict__ planes, int cut) {
-  __shared__ uint32_t tile[32][65]; // odd rows: no bank conflicts while filling it
+  __shared__ alignas(8) int8_t tile[4][32][72]; // 72 = 8-byte aligned for uint2 reads
   const int tid = threadIdx.x, lane = tid & 31, warp = tid >> 5;
   const int64_t k0 = int64_t(blockIdx.x) * 64;
-  const int row = tid / 8, q = tid % 8 * 8; // written by this thread
+  const int row = tid / 8, q = (tid & 7) * 8; // written by this thread
   for (int64_t m0 = int64_t(blockIdx.y) * 32; m0 < m; m0 += int64_t(gridDim.y) * 32) {
     const int64_t r = m0 + lane;
     const int32_t a = r < m ? exp[r] : 0;
@@ -149,37 +148,24 @@ __global__ void encode_turned_kernel(ShiftedModuli mod, int64_t m, int64_t k,
       signed_digits(limb, neg, d[i]);
     }
     for (int l = 0; l < mod.s; l += 4) {
-      uint32_t center = 0;
 #pragma unroll
-      for (int j = 0; j < 4; ++j)
-        if (l + j < mod.s)
-          center |= mod.center[l + j] << (8 * j);
+      for (int j = 0; j < 4; ++j) {
+        if (l + j >= mod.s)
+          break;
+        const int32_t center = int32_t(mod.center[l + j]);
 #pragma unroll
-      for (int i = 0; i < 8; ++i) {
-        uint32_t w = 0;
-#pragma unroll
-        for (int j = 0; j < 4; ++j)
-          if (l + j < mod.s)
-            w += shifted_residue(d[i], mod, l + j) << (8 * j);
-        tile[lane][warp + i * 8] = sub_bytes(w, center);
+        for (int i = 0; i < 8; ++i)
+          tile[j][lane][warp + i * 8] =
+              int8_t(int32_t(shifted_residue(d[i], mod, l + j)) - center);
       }
       __syncthreads();
       if (m0 + row < m && k0 + q < k) {
-        uint32_t w[8];
-#pragma unroll
-        for (int i = 0; i < 8; ++i)
-          w[i] = tile[row][q + i];
 #pragma unroll
         for (int j = 0; j < 4; ++j) {
           if (l + j >= mod.s)
             break;
-          const uint32_t pick = uint32_t(j) | uint32_t(4 + j) << 4; // byte j of two words
-          auto four = [&](int i) {
-            return __byte_perm(__byte_perm(w[i], w[i + 1], pick),
-                               __byte_perm(w[i + 2], w[i + 3], pick), 0x5410);
-          };
           *reinterpret_cast<uint2 *>(planes + (int64_t(l + j) * m + m0 + row) * k + k0 + q) =
-              make_uint2(four(0), four(4));
+              *reinterpret_cast<const uint2 *>(&tile[j][row][q]);
         }
       }
       __syncthreads();

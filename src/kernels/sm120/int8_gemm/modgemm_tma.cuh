@@ -36,6 +36,8 @@ inline int block_rows(int64_t m, int64_t n, int planes, double extra) {
 
 struct Moduli {
   uint32_t p[24];
+  uint32_t inv[24];    // floor(2^32 / p)
+  uint32_t off[24];    // (2^31) % p
   int chunk_tiles[24]; // K tiles between reductions
   int batch = 1;       // plane z belongs to modulus z / batch, member z % batch
   int group = kGroupM; // M blocks that run side by side while N advances
@@ -84,7 +86,7 @@ kernel(Moduli mod, const __grid_constant__ CUtensorMap map_a,
   constexpr int WM = BM / 64, WN = 2, H = BK / 32;
   constexpr int TM = BM / WM / 16, TN = BN / WN / 8;
   const int z = blockIdx.z, l = z / mod.batch, gm = gridDim.x, gn = gridDim.y;
-  const uint32_t p = mod.p[l];
+  const uint32_t p = mod.p[l], inv = mod.inv[l], off = mod.off[l];
   const int lin = blockIdx.x + blockIdx.y * gm;
   const int group = lin / (mod.group * gn), rem = lin % (mod.group * gn);
   const int width = min(gm - group * mod.group, mod.group);
@@ -207,7 +209,7 @@ kernel(Moduli mod, const __grid_constant__ CUtensorMap map_a,
           for (int j = 0; j < TN; ++j)
 #pragma unroll
             for (int c = 0; c < 4; ++c)
-              acc[i][j][c] = int32_t(arith::reduce_acc(acc[i][j][c], p));
+              acc[i][j][c] = int32_t(arith::reduce_acc_fast(acc[i][j][c], p, inv, off));
       }
   }
 
@@ -232,7 +234,7 @@ kernel(Moduli mod, const __grid_constant__ CUtensorMap map_a,
 #pragma unroll
         for (int c = 0; c < 4; ++c)
           smem[col(j, c) * BM + row(i, c)] =
-              int8_t(arith::reduce_acc(acc[i][j][c], p));
+              int8_t(arith::reduce_acc_fast(acc[i][j][c], p, inv, off));
     __syncthreads();
 #pragma unroll
     for (int v = tid; v < BM * BN / 16; v += Threads) {
@@ -250,7 +252,7 @@ kernel(Moduli mod, const __grid_constant__ CUtensorMap map_a,
       for (int c = 0; c < 4; ++c)
         if (m0 + row(i, c) < m && n0 + col(j, c) < n)
           R[(n0 + col(j, c)) * ldr + m0 + row(i, c)] =
-              uint8_t(arith::reduce_acc(acc[i][j][c], p));
+              uint8_t(arith::reduce_acc_fast(acc[i][j][c], p, inv, off));
 #endif
 }
 

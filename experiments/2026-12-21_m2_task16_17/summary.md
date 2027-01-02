@@ -2,7 +2,7 @@
 
 2026-12-21。按计划进入 M2，本次只做不需要用户拍板的 B 册 Task 16 与 Task 17（U4 取 B 册默认：rounded product + native FP64 epilogue）。只做正确性，**没有测速**。
 
-**平台：** `fulda` RTX 5090，驱动 620.70.10，nvcc 13.4.92（`/usr/local/cuda-13.4`），`-O3 -std=c++20 -arch=sm_120`，构建命令见 [build.sh](build.sh)。CPU 侧在 181 本机（`build/m2-cpu`，GCC + GMP/MPFR）。
+**平台：** `gpu-host` RTX 5090，驱动 620.70.10，nvcc 13.4.92（`/usr/local/cuda-13.4`），`-O3 -std=c++20 -arch=sm_120`，构建命令见 [build.sh](build.sh)。CPU 侧在 181 本机（`build/m2-cpu`，GCC + GMP/MPFR）。
 
 ## 1. 交付
 

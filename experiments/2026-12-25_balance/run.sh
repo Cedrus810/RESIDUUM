@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# fulda: run.sh SCRIPT ARGS. Waits until the GPU has been free for 30 s, with nobody's Python starting, then runs it.
+# gpu-host: run.sh SCRIPT ARGS. Waits until the GPU has been free for 30 s, with nobody's Python starting, then runs it.
 cd "$(dirname "$0")"; free=0
 while [ $free -lt 10 ]; do
   if [ -n "$(nvidia-smi --query-compute-apps=pid --format=csv,noheader)" ] || pgrep -f 'envs/[A-Za-z0-9_.-]*/bin/python' > /dev/null; then free=0; else free=$((free+1)); fi

@@ -1,0 +1,25 @@
+exports: 28 symbols, all residuum_*
+tests/abi/test_api.cu: In function ‘void test_early_batch(residuum_handle)’:
+tests/abi/test_api.cu:427:50: warning: comparison between ‘cudaError_t’ {aka ‘enum cudaError’} and ‘enum residuum_status’ [-Wenum-compare]
+  427 |   OK(cudaMalloc(&x, 2 * 64 * 64 * 8));
+      |            ~~~~~~~~~~~~~~~~~~~~~~~~~~~           ^                           
+tests/abi/test_api.cu:428:52: warning: comparison between ‘cudaError_t’ {aka ‘enum cudaError’} and ‘enum residuum_status’ [-Wenum-compare]
+  428 |   OK(cudaMemset(x, 0, 2 * 64 * 64 * 8));
+      |            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~           ^                           
+built build_fix/abi (0.0.0)
+In file included from src/dispatcher/planner/planner.h:5,
+                 from src/dispatcher/planner/tuning.h:5,
+                 from src/interpose/cublas/interpose.cpp:11:
+src/dispatcher/features/stats.h: In function ‘residuum::dispatch::ProblemStats residuum::dispatch::problem_stats_host(int64_t, int64_t, int64_t, const uint64_t*, const uint64_t*, uint32_t, int)’:
+src/dispatcher/features/stats.h:306:62: warning: missing initializer for member ‘residuum::dispatch::ProblemStats::sample’ [-Wmissing-field-initializers]
+  306 |                   side_stats_host(1, k, n, B, k, &nb), {}, {}};
+      |                                                              ^
+In file included from src/dispatcher/planner/planner.h:5,
+                 from src/dispatcher/planner/tuning.h:5,
+                 from src/dispatcher/planner/tuning.cpp:1:
+src/dispatcher/features/stats.h: In function ‘residuum::dispatch::ProblemStats residuum::dispatch::problem_stats_host(int64_t, int64_t, int64_t, const uint64_t*, const uint64_t*, uint32_t, int)’:
+src/dispatcher/features/stats.h:306:62: warning: missing initializer for member ‘residuum::dispatch::ProblemStats::sample’ [-Wmissing-field-initializers]
+  306 |                   side_stats_host(1, k, n, B, k, &nb), {}, {}};
+      |                                                              ^
+built build_fix/abi
+built build_fix/abi

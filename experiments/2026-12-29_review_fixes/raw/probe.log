@@ -1,0 +1,6 @@
+== build_nl
+plain     : C(128) = 0x0p+0, moduli 15, bits_a 57, contract_proved 1
+B prepared: C(128) = 0x0p+0, moduli 15, bits_a 57, contract_proved 1
+== build_fix
+plain     : C(128) = 0x0p+0, moduli 15, bits_a 57, contract_proved 0
+B prepared: C(128) = 0x1p-70, moduli 19, bits_a 72, contract_proved 1

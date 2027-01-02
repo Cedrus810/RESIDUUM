@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# On fulda (CPU only): libgvhf_md_{base,df64}.so from source, and check_base / check_df64.
+# On gpu-host (CPU only): libgvhf_md_{base,df64}.so from source, and check_base / check_df64.
 # build.sh [MAXNREG]: register limit of the df64 kernels, default 128 like upstream, or none.
 set -eo pipefail
 HERE=$(cd "$(dirname "$0")" && pwd); G=/path/to/gpu4pyscf_df64; L=$G/gpu4pyscf/lib; N=/usr/local/cuda-13.4/bin/nvcc

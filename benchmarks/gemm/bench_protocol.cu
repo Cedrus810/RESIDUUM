@@ -3,7 +3,10 @@
 //   bench_protocol OUT.csv N PROCESS [heat seconds | -] [distribution index | -1] [z]
 // z: complex products (ZGEMM, 8 n^3 operations) into a file of their own.
 // PROCESS (0, 1, 2) rotates the order of the methods. One line per method is appended to
-// OUT.csv when it is done; lines already there are skipped, so the same command resumes.
+// OUT.csv (1024 samples as ever, and 16384: wide_*) when it is done; lines already there are skipped, so the same command resumes.
+// PROTOCOL_METHODS="name[:moduli:fast] ..." keeps only these methods.
+// The last column tells d from z, so that a file holding both by mistake skips nothing. A line that
+// was cut off when the program was killed is removed and measured again.
 // Failures become lines too (status). tools/report/bench_table.py makes the tables.
 #include "../common/matrices.h"
 #include "../common/protocol.h"
@@ -12,10 +15,12 @@
 #include <algorithm>
 #include <cstring>
 #include <cublasLt.h>
+#include <filesystem>
 #include <fstream>
 #include <gemmul8.hpp>
 #include <memory>
 #include <set>
+#include <sstream>
 using namespace residuum;
 #define OK(x)                                                                  \
   do {                                                                         \
@@ -86,8 +91,10 @@ struct Ours : Method {
   Problem p;
   runtime::Handle *h = nullptr;
   bool four; // ZGEMM by the 4M method only, for comparison
+  Contract contract;
   int rc;
-  explicit Ours(const Problem &p, bool four = false) : p(p), four(four), rc(runtime::create(&h)) {}
+  explicit Ours(const Problem &p, bool four = false, Contract c = {Accuracy::NativeLevel})
+      : p(p), four(four), contract(c), rc(runtime::create(&h)) {}
   ~Ours() override {
     if (h)
       runtime::destroy(h);
@@ -95,8 +102,8 @@ struct Ours : Method {
   int call() override {
     const int64_t n = int64_t(p.n);
     if (!rc && p.z)
-      return runtime::zgemm(h, nullptr, {}, {'N', 'N', n, n, n, {1, 0}, p.A, n, p.B, n, {0, 0}, p.C, n, four});
-    return rc ? rc : runtime::dgemm(h, nullptr, {}, 'N', 'N', n, n, n, 1, p.A, n, p.B, n, 0, p.C, n);
+      return runtime::zgemm(h, nullptr, contract, {'N', 'N', n, n, n, {1, 0}, p.A, n, p.B, n, {0, 0}, p.C, n, four});
+    return rc ? rc : runtime::dgemm(h, nullptr, contract, 'N', 'N', n, n, n, 1, p.A, n, p.B, n, 0, p.C, n);
   }
   dispatch::KernelPlan plan() {
     dispatch::KernelPlan k{};
@@ -108,7 +115,7 @@ struct Ours : Method {
     const auto k = plan();
     if (k.scheme == dispatch::Scheme::Native)
       return "native reason=" + std::to_string(int(k.fallback_reason));
-    return (p.z ? k.gaussian ? "2M " : "4M " : "") + ("s=" + std::to_string(k.basis_s)) + " strassen=" + std::to_string(k.strassen) +
+    return (p.z ? k.gaussian ? "2M " : "4M " : "") + ("s=" + std::to_string(k.basis_s)) + " q=" + std::to_string(k.qa) + "+" + std::to_string(k.qb) + " windows=" + std::to_string(k.windows) + " strassen=" + std::to_string(k.strassen) +
            " outliers=" + std::to_string(k.outliers) + " repaired=" + std::to_string(k.repaired) +
            " block=" + std::to_string(k.block_m) + "x" + std::to_string(k.block_n) + "x" +
            std::to_string(k.block_k) + (p.z ? stages() : "");
@@ -184,6 +191,16 @@ struct Entry {
 static std::vector<Entry> entries(size_t n, bool complex) {
   std::vector<Entry> e;
   e.push_back({"residuum", 0, 0, 20, [](const Problem &p) { return std::make_unique<Ours>(p); }});
+  if (!complex) {
+    e.push_back({"residuum_fixed", 15, 0, 20, [](const Problem &p) {
+                   Contract c{Accuracy::FixedModuli};
+                   c.moduli = 15;
+                   return std::make_unique<Ours>(p, false, c);
+                 }});
+    e.push_back({"residuum_proved", 0, 0, 20, [](const Problem &p) {
+                   return std::make_unique<Ours>(p, false, Contract{Accuracy::NativeCompat});
+                 }});
+  }
   if (complex)
     e.push_back({"residuum_4m", 0, 0, 20, [](const Problem &p) { return std::make_unique<Ours>(p, true); }});
   e.push_back({"cublas_emulated", 0, 0, 20,
@@ -195,8 +212,19 @@ static std::vector<Entry> entries(size_t n, bool complex) {
       for (bool fast : {true, false})
         e.push_back({int8 ? "gemmul8_int8" : "gemmul8_fp8", moduli, fast, 20,
                      [=](const Problem &p) { return std::make_unique<Gemmul8>(p, int8, moduli, fast); }});
+  if (const char *only = getenv("PROTOCOL_METHODS")) {
+    std::set<std::string> keep;
+    std::istringstream in(only);
+    for (std::string x; in >> x;)
+      keep.insert(x);
+    std::erase_if(e, [&](const Entry &x) {
+      return !keep.count(x.name) &&
+             !keep.count(x.name + ":" + std::to_string(x.moduli) + ":" + std::to_string(x.fast));
+    });
+  }
   return e;
 }
+constexpr int kWide = 16384;
 // Real and imaginary parts are elements of the real 2n x n matrix C = [Re -Im; Im Re] B, rows
 // interleaved as they are stored.
 static SampleTruth complex_truth(const std::vector<double> &A, const std::vector<double> &B, int64_t n) {
@@ -207,7 +235,7 @@ static SampleTruth complex_truth(const std::vector<double> &A, const std::vector
       double *left = &X[size_t(2 * i + 2 * k * 2 * n)], *right = left + 2 * n;
       left[0] = re, left[1] = im, right[0] = -im, right[1] = re;
     }
-  return sample_truth(X.data(), 1, 2 * n, B.data(), 1, 2 * n, 2 * n, n, 2 * n, 1024);
+  return sample_truth(X.data(), 1, 2 * n, B.data(), 1, 2 * n, 2 * n, n, 2 * n, kWide);
 }
 int main(int argc, char **argv) {
   if (argc < 4)
@@ -222,22 +250,34 @@ int main(int argc, char **argv) {
     return std::to_string(process) + "," + kDist[d] + "," + std::to_string(n) + "," + e.name + "," +
            std::to_string(e.moduli) + "," + std::to_string(e.fast) + ",";
   };
+  const std::string type = complex ? "z" : "d";
   std::vector<std::string> lines;
   {
     std::ifstream in(path);
+    size_t whole = 0;
+    bool cut = false;
     for (std::string l; std::getline(in, l);)
-      lines.push_back(l);
+      if (in.eof()) // no newline
+        cut = true;
+      else
+        whole += l.size() + 1, lines.push_back(l);
+    in.close();
+    if (cut)
+      std::filesystem::resize_file(path, whole);
   }
+  constexpr int kType = 15; // commas before the type; files from before 2026-12-29 have no such column
   const auto done = [&](const std::string &k) {
-    return std::any_of(lines.begin(), lines.end(),
-                       [&](const std::string &l) { return l.compare(0, k.size(), k) == 0; });
+    return std::any_of(lines.begin(), lines.end(), [&](const std::string &l) {
+      return l.compare(0, k.size(), k) == 0 && (std::count(l.begin(), l.end(), ',') < kType ||
+                                                l.substr(l.rfind(',') + 1) == type);
+    });
   };
   FILE *out = fopen(path.c_str(), "a");
   if (!out)
     return fprintf(stderr, "cannot write %s\n", path.c_str()), 1;
   if (lines.empty())
     fprintf(out, "process,dist,n,method,moduli,fast,status,contract_ratio,max_ulp,max_e_elem,"
-                 "workspace_bytes,note,ms\n"), fflush(out);
+                 "workspace_bytes,note,wide_e_elem,wide_e_rms,ms,type\n"), fflush(out);
   const std::vector<Entry> all = entries(n, complex);
   // Data and reference values first: the GPU must not cool down while the host computes.
   struct Data {
@@ -266,7 +306,7 @@ int main(int argc, char **argv) {
       fill(x.A, int64_t(n), d, 2 * d + 1); // the seeds of bench_gemmul8 and bench_contract
       fill(x.B, int64_t(n), d, 2 * d + 2);
       x.truth = std::make_unique<SampleTruth>(
-          sample_truth(x.A.data(), x.B.data(), int64_t(n), 1024));
+          sample_truth(x.A.data(), x.B.data(), int64_t(n), kWide));
     }
     data.push_back(std::move(x));
   }
@@ -316,24 +356,28 @@ int main(int argc, char **argv) {
         return v;
       });
       std::string status = "ok", note;
-      double ulp = 0, elem = 0, ratio = 0;
+      double ulp = 0, elem = 0, ratio = 0, wide = 0, rms = 0;
       size_t work = 0;
       if (rc)
         status = "failed rc=" + std::to_string(rc);
       else {
         OK(cudaMemcpy(hC.data(), C, bytes, cudaMemcpyDeviceToHost));
-        sample_error(*x.truth, hC.data(), &ulp, &elem);
-        ratio = sample_contract(*x.truth, hC.data());
+        const SampleTruth few = first_samples(*x.truth, 1024);
+        sample_error(few, hC.data(), &ulp, &elem);
+        ratio = sample_contract(few, hC.data());
+        double unused;
+        sample_error(*x.truth, hC.data(), &unused, &wide);
+        rms = sample_rms(*x.truth, hC.data());
         work = m->workspace();
         note = m->note();
       }
       m.reset();
       cudaGetLastError(); // the next method starts clean
-      fprintf(out, "%s%s,%.4g,%.3g,%.3e,%zu,%s,", key(x.dist, e).c_str(), status.c_str(), ratio,
-              ulp, elem, work, note.c_str());
+      fprintf(out, "%s%s,%.17g,%.3g,%.3e,%zu,%s,%.3e,%.3e,", key(x.dist, e).c_str(), status.c_str(), ratio,
+              ulp, elem, work, note.c_str(), wide, rms);
       for (size_t r = 0; r < ms.size(); ++r)
         fprintf(out, "%s%.4f", r ? " " : "", ms[r]);
-      fprintf(out, "\n");
+      fprintf(out, ",%s\n", type.c_str());
       fflush(out);
     }
   }

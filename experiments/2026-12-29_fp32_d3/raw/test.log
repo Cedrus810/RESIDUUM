@@ -1,0 +1,4 @@
+PASS slices and exponents == host, 98 matrices, 487 thresholds; 8 times Inf or NaN seen
+PASS spread: normal data accepted, wide data refused
+PASS fused product == host, 69 products
+ALL FP32 SLICE TESTS PASSED

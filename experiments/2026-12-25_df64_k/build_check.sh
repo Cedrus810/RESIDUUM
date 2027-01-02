@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Builds check_base and check_df64 on fulda. Run build.sh first. Then:
+# Builds check_base and check_df64 on gpu-host. Run build.sh first. Then:
 #   ./check_base write ref.bin 16 && ./check_df64 compare ref.bin 16      (16 atoms)
 set -eo pipefail
 HERE=$(cd "$(dirname "$0")" && pwd); G=/path/to/gpu4pyscf_df64; N=/usr/local/cuda-13.4/bin/nvcc; O=$G/build_rys_df64_k2

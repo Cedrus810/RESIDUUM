@@ -1,4 +1,4 @@
-# U1 放宽：bound ≤ u·|A||B| · fulda RTX 5090 · 2026-12-22
+# U1 放宽：bound ≤ u·|A||B| · gpu-host RTX 5090 · 2026-12-22
 
 2026-12-22 决定放宽，附 4 条约束。阈值取 c = 1，即 `bound_ij ≤ u·S_ij`，u = 2⁻⁵³，S = |op(A)||op(B)|。构建 [build.sh](build.sh)（在 modgemm 升级的目标文件基础上），cuBLAS 13.8.0，独占 GPU。
 

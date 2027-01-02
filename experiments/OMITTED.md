@@ -35,3 +35,6 @@
 | `2026-12-24_apps/raw/mp2_16w/0_residuum@cutensor.jsonl` | 原始数据 | 1130 | `0eb615755d58fb6efc0f7c49d47aff468d3bdbb292f4f215eb3170b3a3b5c254` |
 | `2026-12-24_apps/raw/mp2_16w/1_residuum@cutensor.jsonl` | 原始数据 | 1130 | `53df0fdf387a5c9c3efbfc4ee0460f90ac5038ee1b68deed94b6cd866001c8f8` |
 | `2026-12-24_apps/raw/mp2_16w/2_residuum@cutensor.jsonl` | 原始数据 | 1129 | `a4d9fc7dce62e4a140510bb703aa2257fac5294a644e8ff23a543815e49ba134` |
+| `2026-12-28_fp32_d0a/raw/sass.txt` | 反汇编 | 6 | `43dda2873d64ea1748bc2f510f5b223b24a5d6c2aa21da189627fad8fd1d5297` |
+| `2026-12-28_fp32_d0a/raw2/sass.txt` | 反汇编 | 5 | `c6b1b33c77aa9c96af746e5edc5403f2b5d1dd3f22990a6c82429033a32347f4` |
+| `2026-12-28_fp32_d0a/raw3/sass.txt` | 反汇编 | 5 | `c6b1b33c77aa9c96af746e5edc5403f2b5d1dd3f22990a6c82429033a32347f4` |

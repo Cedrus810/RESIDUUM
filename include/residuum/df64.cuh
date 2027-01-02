@@ -136,11 +136,14 @@ struct alignas(8) df64 {
       lo = 0.0f;
     }
   }
-  RESIDUUM_DF_HD explicit df64(int x) : hi(static_cast<float>(x)), lo(static_cast<float>(x - static_cast<int>(static_cast<float>(x)))) {}
+  RESIDUUM_DF_HD explicit df64(int x)
+      : hi(static_cast<float>(x)), // may round up to 2^31, which is no int
+        lo(static_cast<float>(static_cast<int64_t>(x) - static_cast<int64_t>(static_cast<float>(x)))) {}
 
   RESIDUUM_DF_HD static df64 from_double(double x) { return df64(x); }
   RESIDUUM_DF_HD double to_double() const { return static_cast<double>(hi) + static_cast<double>(lo); }
-  RESIDUUM_DF_HD float to_float() const { return hi; }
+  // Rounded: hi alone is cut, not rounded, after the conversion from double.
+  RESIDUUM_DF_HD float to_float() const { return detail::fadd_rn(hi, lo); }
 
   RESIDUUM_DF_HD df64 operator-() const { return {-hi, -lo}; }
   RESIDUUM_DF_HD df64 operator+() const { return *this; }
@@ -210,12 +213,30 @@ RESIDUUM_DF_HD df64 &operator-=(df64 &a, df64 b) { a = a - b; return a; }
 RESIDUUM_DF_HD df64 &operator*=(df64 &a, df64 b) { a = a * b; return a; }
 RESIDUUM_DF_HD df64 &operator/=(df64 &a, df64 b) { a = a / b; return a; }
 
-RESIDUUM_DF_HD bool operator==(df64 a, df64 b) { return a.hi == b.hi && a.lo == b.lo; }
+// Comparisons are those of the values hi + lo. Several pairs can hold one value (the conversion
+// from double cuts hi, arithmetic rounds it), so both sides are brought to hi = RN(hi + lo) first.
+namespace detail {
+RESIDUUM_DF_HD df64 rounded(df64 a) {
+  float s, e;
+  quick_two_sum(a.hi, a.lo, s, e);
+  return {s, s - s == 0.0f ? e : 0.0f}; // Inf and NaN have no remainder
+}
+} // namespace detail
+RESIDUUM_DF_HD bool operator==(df64 a, df64 b) {
+  a = detail::rounded(a), b = detail::rounded(b);
+  return a.hi == b.hi && a.lo == b.lo;
+}
 RESIDUUM_DF_HD bool operator!=(df64 a, df64 b) { return !(a == b); }
-RESIDUUM_DF_HD bool operator<(df64 a, df64 b) { return a.hi < b.hi || (a.hi == b.hi && a.lo < b.lo); }
-RESIDUUM_DF_HD bool operator<=(df64 a, df64 b) { return !(b < a); }
+RESIDUUM_DF_HD bool operator<(df64 a, df64 b) {
+  a = detail::rounded(a), b = detail::rounded(b);
+  return a.hi < b.hi || (a.hi == b.hi && a.lo < b.lo);
+}
+RESIDUUM_DF_HD bool operator<=(df64 a, df64 b) { // not !(b < a), which holds for NaN
+  a = detail::rounded(a), b = detail::rounded(b);
+  return a.hi < b.hi || (a.hi == b.hi && a.lo <= b.lo);
+}
 RESIDUUM_DF_HD bool operator>(df64 a, df64 b) { return b < a; }
-RESIDUUM_DF_HD bool operator>=(df64 a, df64 b) { return !(a < b); }
+RESIDUUM_DF_HD bool operator>=(df64 a, df64 b) { return b <= a; }
 
 RESIDUUM_DF_HD df64 fabs(df64 a) { return a.hi < 0.0f ? -a : a; }
 
@@ -231,7 +252,7 @@ RESIDUUM_DF_HD df64 rsqrt(df64 a) {
   return x + mul_f(err, 0.5f * x0);
 }
 
-// Square root: sqrt(a) = a * rsqrt(a) for a > 0, 0 for a == 0.
+// Square root for a > 0. By convention 0 for a <= 0, negative arguments included: no NaN.
 RESIDUUM_DF_HD df64 sqrt(df64 a) {
   if (a.hi <= 0.0f)
     return {0.0f, 0.0f};
@@ -248,15 +269,17 @@ RESIDUUM_DF_HD df64 sqrt(df64 a) {
 
 // Exponential: exp(a) via range reduction a = k * ln(2) + r, |r| <= ln(2)/2,
 // degree-11 Horner polynomial in df64, and ldexpf scaling (~47 bits, 0 FP64 ops).
+// Range: Inf where the result exceeds the largest float (a > 88.72). 0 for a < -88 by convention,
+// although floats go on down to e^-103. Below a = -70 or so lo is subnormal and bits are lost.
 RESIDUUM_DF_HD df64 exp(df64 a) {
   // Constants in double-float (exact split of binary64 ln(2) and 1/ln(2))
   // Not constexpr: nvcc -rdc would put them in weak symbols numbered per file, which nvlink merges wrongly.
   constexpr float kInvLn2 = 1.4426950408889634f;
   const df64 kLn2{0.693147182464599609375f, -1.90465429995776804525e-09f};
 
-  if (a.hi < -88.0f)
-    return {0.0f, 0.0f};
-  if (a.hi > 88.0f)
+  if (!(a.hi >= -88.0f)) // also NaN
+    return {a.hi < -88.0f ? 0.0f : a.hi, 0.0f};
+  if (a.hi > 89.0f)
     return {INFINITY, 0.0f};
 
   int k = static_cast<int>(std::rintf(a.hi * kInvLn2));
@@ -285,7 +308,8 @@ RESIDUUM_DF_HD df64 exp(df64 a) {
   p = fma(r, p, c1);
   p = fma(r, p, c1);
 
-  return {ldexpf(p.hi, k), ldexpf(p.lo, k)};
+  const float hi = ldexpf(p.hi, k);
+  return {hi, hi == INFINITY ? 0.0f : ldexpf(p.lo, k)};
 }
 
 } // namespace residuum

@@ -1,0 +1,6 @@
+name,op,M,N,K,source
+k43648_nt,NT,2048,1024,43648,one segment
+k43648_nn,NN,2048,1024,43648,one segment
+k65536_nt,NT,2048,1024,65536,two segments
+k65536_nn,NN,2048,1024,65536,two segments
+k131072_nt,NT,2048,1024,131072,four segments

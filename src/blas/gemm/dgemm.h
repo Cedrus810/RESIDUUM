@@ -65,13 +65,15 @@ struct DgemmPlan {
   // unchanged and only *fixed_status tells. Allowed in graph capture if ws
   // already has the memory (fixed_workspace).
   const dispatch::KernelPlan *fixed = nullptr;
-  int *fixed_status = nullptr; // pinned host int, written in stream order: 1 = proved
+  // Pinned host int, written in stream order: 1 = proved, 2 = estimated (NativeLevel), 0 = neither.
+  int *fixed_status = nullptr;
   // FixedPlan only: alpha and beta in device memory, read when the call executes.
   // The arguments alpha and beta are then ignored, and alpha == 0 is no shortcut:
   // A and B are read, D = fma(0, T, beta * C).
   const double *alpha_at = nullptr, *beta_at = nullptr;
   // Operands encoded beforehand; A / lda or B / ldb are then taken from them. If
-  // the contract cannot be proved with their bits, the call runs without them.
+  // the contract cannot be proved with their bits, the call runs without them, still under
+  // the contract of prepared calls: NativeLevel means NativeCompat.
   const runtime::Prepared *prep_a = nullptr, *prep_b = nullptr;
   // Optional: lower bounds of |A||B| found for pairs of prepared operands, by generation.
   dispatch::BoundCache *bounds = nullptr;
@@ -96,6 +98,8 @@ struct DgemmDiag {
   dispatch::KernelPlan kernel_plan{}; // contract mode only
   dispatch::ProblemStats stats{};     // contract mode only
   float product_ms = 0; // |A||B| lower bound, 0 if it was not needed
+  bool estimated = false; // NativeLevel by its sample: not proved. FixedPlan: see fixed_status
+  size_t head_bytes = 0;  // statistics (M1Workspace::head), not part of stages.workspace_bytes
   size_t real_form_bytes = 0; // ComplexSource: operands written out as real matrices
 };
 

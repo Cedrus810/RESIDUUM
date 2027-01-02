@@ -32,7 +32,8 @@ typedef enum {
 typedef struct residuum_context *residuum_handle;
 /* A plan taken from an earlier call, for calls that never wait (residuum_set_plan). */
 typedef struct residuum_plan_object *residuum_plan;
-/* An operand that was scanned and encoded once (residuum_prepare). */
+/* An operand that was scanned and encoded once (residuum_prepare). Handles of the same device
+ * may share it, also from several threads at once. */
 typedef struct residuum_prepared_object *residuum_prepared;
 
 typedef enum { RESIDUUM_OP_N = 0, RESIDUUM_OP_T = 1, RESIDUUM_OP_C = 2 } residuum_op;
@@ -80,8 +81,9 @@ RESIDUUM_API residuum_status residuum_get_last_error(residuum_handle h, int *par
                                                      const char **msg);
 
 /* Reads a file of measured times (tools/autotune), with which small problems go to native
- * DGEMM because that is faster. Only calls with RESIDUUM_ACCURACY_NATIVE_COMPAT and
- * allow_native_fallback are affected. NULL turns the rule off, which is the default.
+ * DGEMM because that is faster. Only calls with RESIDUUM_ACCURACY_NATIVE_COMPAT or
+ * RESIDUUM_ACCURACY_NATIVE_LEVEL and allow_native_fallback are affected. NULL turns the rule
+ * off, which is the default.
  * RESIDUUM_STATUS_NOT_SUPPORTED: the file was measured on another GPU model or with
  * another version of this library; the rule is then off. */
 RESIDUUM_API residuum_status residuum_load_tuning(residuum_handle h, const char *path);
@@ -89,7 +91,8 @@ RESIDUUM_API residuum_status residuum_load_tuning(residuum_handle h, const char 
 typedef enum {
   RESIDUUM_PATH_NONE = 0,
   RESIDUUM_PATH_TRIVIAL = 1,  /* empty, or beta * C only */
-  RESIDUUM_PATH_EMULATED = 2, /* modular arithmetic, contract proved */
+  RESIDUUM_PATH_EMULATED = 2, /* modular arithmetic, contract proved or, for
+                                 RESIDUUM_ACCURACY_NATIVE_LEVEL, estimated */
   RESIDUUM_PATH_NATIVE = 3,   /* native DGEMM */
   RESIDUUM_PATH_FIXED = 4     /* fixed plan: residuum_get_diagnostics tells which */
 } residuum_path;
@@ -112,10 +115,10 @@ typedef struct {
   int64_t block_m, block_n, block_k;
   int strassen, outliers, windows; /* windows: number of |A||B| estimates */
   int prepared;                    /* bit 0: A, bit 1: B */
-  size_t workspace_bytes;
+  size_t workspace_bytes;          /* of the plan */
   int64_t repaired; /* elements computed by dot products, the emulation being unproved */
   int64_t scaled_k; /* > 0: K was cut into panels with scales of their own, the shortest of this
-                       length; moduli and bits are those of the panel that needs most */
+                       length, but for the last one; moduli and bits are those of the panel that needs most */
 } residuum_plan_info;
 /* What the last call decided when it was enqueued; PATH_NONE if it failed. Never waits. */
 RESIDUUM_API residuum_status residuum_get_plan_info(residuum_handle h,
@@ -124,13 +127,17 @@ RESIDUUM_API residuum_status residuum_get_plan_info(residuum_handle h,
 typedef struct {
   size_t struct_size;
   int path, fallback_reason;
-  int contract_proved; /* 0: C holds the native result or, without fallback, was
-                          left unchanged */
-  size_t workspace_bytes;
+  int contract_proved; /* 1: proved for every element. 0: see contract_estimated */
+  size_t workspace_bytes; /* with the staging buffers of a fixed plan */
   double scan_ms, sync_ms, bound_ms, encode_ms, multiply_ms, reconstruct_ms, native_ms,
       total_ms;
+  int contract_estimated;  /* 1: RESIDUUM_ACCURACY_NATIVE_LEVEL by its sample, not proved. Both 0:
+                              C holds the native result or, without fallback, was left unchanged */
+  size_t statistics_bytes; /* device memory next to workspace_bytes, for the norms of rows and
+                              columns; workspace_limit does not include it. The handle keeps both
+                              for later calls */
 } residuum_diagnostics;
-/* Waits for the last call of this handle, not for the stream or the device. Not
+/* PATH_NONE and zeros if the last call failed. Waits for that call, not for the stream or the device. Not
  * available for a call that was captured into a graph. */
 RESIDUUM_API residuum_status residuum_get_diagnostics(residuum_handle h,
                                                       residuum_diagnostics *d);
@@ -141,7 +148,9 @@ RESIDUUM_API residuum_status residuum_get_diagnostics(residuum_handle h,
  * on demand, so it is computed on EVERY call and dominates the time. With
  * allow_native_fallback = 0 the call is about as fast as an ordinary one; after a
  * failed proof C is unchanged and only residuum_get_diagnostics reports it.
- * An ordinary call waits once, after reading the operands. */
+ * An ordinary call waits once, after reading the operands.
+ * RESIDUUM_STATUS_NOT_SUPPORTED: the last call proved or repaired single elements, or cut K into
+ * panels (repaired, scaled_k of residuum_plan_info). Such a plan holds for its own data only. */
 RESIDUUM_API residuum_status residuum_get_plan(residuum_handle h, residuum_plan *plan);
 /* NULL returns to ordinary calls. The handle keeps its own copy. */
 RESIDUUM_API residuum_status residuum_set_plan(residuum_handle h, residuum_plan plan);
@@ -163,7 +172,7 @@ RESIDUUM_API residuum_status residuum_prepare(residuum_handle h, residuum_role r
  * of residuum_prepare. 1 is no proof that the data are the same. */
 RESIDUUM_API residuum_status residuum_prepared_validate(residuum_handle h,
                                                         residuum_prepared p, int *unchanged);
-/* Waits for the last use. */
+/* Waits for the last use. No other thread may be in a call that takes p. */
 RESIDUUM_API residuum_status residuum_release(residuum_handle h, residuum_prepared p);
 
 #ifdef __cplusplus
